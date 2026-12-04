@@ -185,6 +185,9 @@
 
 ### Pokémon
 
+* Pichu, Pikachu, Raichu
+  - Ganharam Overload como habilidade secundária.
+
 * Mega Mewtwo X
   - Steadfast foi substituído por Inner Focus.
 
