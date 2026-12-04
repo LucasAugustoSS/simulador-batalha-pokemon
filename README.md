@@ -14,12 +14,8 @@ Um simulador de batalhas Pokémon escrito em Java.<br/>
   * Item
   * Movimentos
   * IVs, EVs e Natureza
-* Batalhas em formato Singles (um Pokémon no campo para cada jogador, equipes de 6 Pokémon)
+* Batalhas em formato Singles e Doubles
 
 ## Mudanças
 
 As mudanças nesse simulador de batalha estão no [próprio arquivo](NEWFEATURES.md).
-
-## Funcionalidades Futuras
-
-* Batalhas em formato Doubles (dois Pokémon no campo para cada jogador, equipes de 4 Pokémon)
