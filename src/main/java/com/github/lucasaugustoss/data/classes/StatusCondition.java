@@ -116,11 +116,11 @@ public class StatusCondition {
         return effects;
     }
 
-    public Object activate(Pokemon pokemon, Pokemon opponent, Move move, Damage damage, boolean showMessages, StatusActivation activation) {
+    public Object activate(Pokemon pokemon, Pokemon opponent, Move move, Damage damage, int hit, boolean showMessages, StatusActivation activation) {
         if (App.battleStarted) {
             for (StatusConditionEffect effect : effects) {
                 if (effect.shouldActivate(activation)) {
-                    Object result = effect.activate(this, pokemon, opponent, move, damage, showMessages, activation);
+                    Object result = effect.activate(this, pokemon, opponent, move, damage, hit, showMessages, activation);
 
                     if (activation == StatusActivation.EndOfTurn) {
                         continue;
@@ -236,18 +236,18 @@ public class StatusCondition {
 
     public boolean targetProtected(Pokemon target, Pokemon causer, Move causingMove, boolean showMessages) {
         if (Battle.getWeather(causingMove).shouldActivate(FieldActivation.TryStatus) &&
-            (boolean) Battle.getWeather(causingMove).activate(target, null, null, null, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
+            (boolean) Battle.getWeather(causingMove).activate(target, null, null, null, 0, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
             return true;
         }
 
         if (Battle.getTerrain().shouldActivate(FieldActivation.TryStatus) &&
-            (boolean) Battle.getTerrain().activate(target, null, null, null, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
+            (boolean) Battle.getTerrain().activate(target, null, null, null, 0, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
             return true;
         }
 
         for (FieldCondition condition : Battle.generalField) {
             if (condition.shouldActivate(FieldActivation.TryStatus) &&
-                (boolean) condition.activate(target, null, null, null, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
+                (boolean) condition.activate(target, null, null, null, 0, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
                 return true;
             }
         }
@@ -255,7 +255,7 @@ public class StatusCondition {
         for (FieldCondition condition : Battle.teams.get(target.getTeam()).getFieldConditions()) {
             if (target != causer &&
                 condition.shouldActivate(FieldActivation.TryStatus) &&
-                (boolean) condition.activate(target, null, null, null, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
+                (boolean) condition.activate(target, null, null, null, 0, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {
                 return true;
             }
         }
@@ -382,7 +382,7 @@ public class StatusCondition {
                     }
 
                     if (Arrays.asList(copiedCondition.getActivation()).contains(StatusActivation.Start)) {
-                        copiedCondition.activate(target, causer, causingMove, null, true, StatusActivation.Start);
+                        copiedCondition.activate(target, causer, causingMove, null, 0, true, StatusActivation.Start);
                     }
 
                     if (causer != null && causer != target) {
@@ -413,7 +413,7 @@ public class StatusCondition {
 
                 if (repeatedCondition != null) {
                     if (Arrays.asList(repeatedCondition.getActivation()).contains(StatusActivation.Repeat)) {
-                        repeatedCondition.activate(target, null, null, null, true, StatusActivation.Repeat);
+                        repeatedCondition.activate(target, null, null, null, 0, true, StatusActivation.Repeat);
                         return new boolean[] {true, true, true};
                     }
 
@@ -438,7 +438,7 @@ public class StatusCondition {
         }
 
         if (Arrays.asList(getActivation()).contains(StatusActivation.End)) {
-            activate(target, causer, causingMove, null, showMessages, StatusActivation.End);
+            activate(target, causer, causingMove, null, 0, showMessages, StatusActivation.End);
         }
 
         if (messages != null && showMessages) {

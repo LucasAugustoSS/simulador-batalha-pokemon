@@ -55,6 +55,8 @@ public enum MoveEffectActivation {
     FinalDamage,
     FixedDamage,
     HitGuarantee,
+    HitImmunity,
+    ImmunityChecks,
     OneHitKOAccuracy,
     Recoil,
     RedirectTarget,

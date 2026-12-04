@@ -35,7 +35,7 @@
   - 70 HP. 115 Ata. 75 Def. 70 AtS. 85 DeS. 105 Vel.
 
 * Blasnake
-  - Tipo Fogo/Veneno.
+  - Tipo Fogo.
   - Habilidades: Blaze, White Smoke.
   - 60 HP. 45 Ata. 60 Def. 45 AtS. 60 DeS. 50 Vel.
 
@@ -45,7 +45,7 @@
   - 85 HP. 60 Ata. 70 Def. 75 AtS. 70 DeS. 60 Vel.
 
 * Boitabright
-  - Tipo Fogo/Fantasma.
+  - Tipo Fogo/Veneno.
   - Habilidades: Blaze, White Smoke.
   - 90 HP. 85 Ata. 85 Def. 105 AtS. 85 DeS. 70 Vel.
 
@@ -55,12 +55,12 @@
   - 55 HP. 45 Ata. 60 Def. 60 AtS. 45 DeS. 55 Vel.
 
 * Cetaqua
-  - Tipo Água/Fada.
+  - Tipo Água/Psíquico.
   - Habilidades: Torrent, Storm Drain.
   - 70 HP. 55 Ata. 75 Def. 80 AtS. 65 DeS. 75 Vel.
 
 * Botempest
-  - Tipo Água/Fada.
+  - Tipo Água/Psíquico.
   - Habilidades: Torrent, Storm Drain.
   - 80 HP. 70 Ata. 85 Def. 115 AtS. 75 DeS. 95 Vel.
 
@@ -117,10 +117,10 @@
   - Causa Geladura no oponente.
   - Ao ser empoderado por Icium Z, aumenta a Defesa do usuário em +1 estágio.
 
-* Guardian Flame
+* Noxious Flame
   - Movimento exclusivo de Boitabright.
-  - Tipo Fogo. Especial. 10 PP. 70 Poder. 100% Precisão.
-  - Dá dano e diminui a Defesa e Defesa Especial do oponente em -1 estágio para cada 100 de dano que causou para a equipe do usuário.
+  - Tipo Veneno. Especial. 10 PP. 40 Poder. 100% Precisão.
+  - Acerta duas vezes. O primeiro golpe é tipo Veneno e o segundo tipo Fogo.
 
 * Hydrokinesis
   - Movimento exclusivo de Botempest.

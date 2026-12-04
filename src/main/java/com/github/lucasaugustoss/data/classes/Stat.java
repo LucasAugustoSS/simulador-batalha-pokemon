@@ -96,7 +96,7 @@ public class Stat {
                 }
 
                 if (pokemon.getItem().shouldActivate(ItemActivation.AttackCalc)) {
-                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, true, ItemActivation.AttackCalc));
+                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, 0, true, ItemActivation.AttackCalc));
                 }
             } else if (move.getCategory() == Category.Special) {
                 if (pokemon.getAbility().shouldActivate(AbilityActivation.SpecialAttackCalc)) {
@@ -107,7 +107,7 @@ public class Stat {
                 }
 
                 if (pokemon.getItem().shouldActivate(ItemActivation.SpecialAttackCalc)) {
-                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, true, ItemActivation.SpecialAttackCalc));
+                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, 0, true, ItemActivation.SpecialAttackCalc));
                 }
             }
         } else if (treatedAs == StatType.Defensive) {
@@ -123,11 +123,11 @@ public class Stat {
                 }
 
                 if (Battle.getWeather(move).shouldActivate(FieldActivation.DefenseCalc)) {
-                    effectiveValue *= (double) Battle.getWeather(move).activate(pokemon, opponent, move, null, null, null, 0, false, true, FieldActivation.DefenseCalc);
+                    effectiveValue *= (double) Battle.getWeather(move).activate(pokemon, opponent, move, null, 0, null, null, 0, false, true, FieldActivation.DefenseCalc);
                 }
 
                 if (pokemon.getItem().shouldActivate(ItemActivation.DefenseCalc)) {
-                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, true, ItemActivation.DefenseCalc));
+                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, 0, true, ItemActivation.DefenseCalc));
                 }
             } else if (nameShort == StatName.SpD) {
                 if (pokemon.getAbility().shouldActivate(AbilityActivation.SpecialDefenseCalc)) {
@@ -135,11 +135,11 @@ public class Stat {
                 }
 
                 if (Battle.getWeather(move).shouldActivate(FieldActivation.SpecialDefenseCalc)) {
-                    effectiveValue *= (double) Battle.getWeather(move).activate(pokemon, opponent, move, null, null, null, 0, false, true, FieldActivation.SpecialDefenseCalc);
+                    effectiveValue *= (double) Battle.getWeather(move).activate(pokemon, opponent, move, null, 0, null, null, 0, false, true, FieldActivation.SpecialDefenseCalc);
                 }
 
                 if (pokemon.getItem().shouldActivate(ItemActivation.SpecialDefenseCalc)) {
-                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, true, ItemActivation.SpecialDefenseCalc));
+                    effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, 0, true, ItemActivation.SpecialDefenseCalc));
                 }
             }
         } else if (treatedAs == StatType.Speed) {
@@ -158,12 +158,12 @@ public class Stat {
             }
 
             if (pokemon.getItem().shouldActivate(ItemActivation.SpeedCalc)) {
-                effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, true, ItemActivation.SpeedCalc));
+                effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, 0, true, ItemActivation.SpeedCalc));
             }
 
             for (FieldCondition condition : Battle.teams.get(pokemon.getTeam()).getFieldConditions()) {
                 if (condition.shouldActivate(FieldActivation.SpeedCalc)) {
-                    effectiveValue = (int) (effectiveValue*((double) condition.activate(pokemon, null, null, null, null, null, 0, false, true, FieldActivation.SpeedCalc)));
+                    effectiveValue = (int) (effectiveValue*((double) condition.activate(pokemon, null, null, null, 0, null, null, 0, false, true, FieldActivation.SpeedCalc)));
                 }
             }
         }
@@ -231,7 +231,7 @@ public class Stat {
 
             for (FieldCondition condition : Battle.teams.get(pokemon.getTeam()).getFieldConditions()) {
                 if (condition.shouldActivate(FieldActivation.TryStatChange) &&
-                    (boolean) condition.activate(pokemon, null, null, null, null, this, newStages, false, true, FieldActivation.TryStatChange)) {
+                    (boolean) condition.activate(pokemon, null, null, null, 0, null, this, newStages, false, true, FieldActivation.TryStatChange)) {
                     return false;
                 }
             }

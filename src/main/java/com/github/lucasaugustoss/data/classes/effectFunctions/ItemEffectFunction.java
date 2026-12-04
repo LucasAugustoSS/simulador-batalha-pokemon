@@ -15,6 +15,7 @@ public interface ItemEffectFunction {
         Pokemon opponent,
         Move move,
         Damage damage,
+        int hit,
         boolean showMessages,
         ItemActivation activation
     );

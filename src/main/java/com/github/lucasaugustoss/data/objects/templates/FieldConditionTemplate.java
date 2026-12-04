@@ -172,7 +172,7 @@ public class FieldConditionTemplate extends Template {
                         if (test) {
                             success = true;
                         } else {
-                            success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                            success = (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.Repeat);
                         }
 
                         return new boolean[] {success, true};
@@ -189,7 +189,7 @@ public class FieldConditionTemplate extends Template {
                             if (test) {
                                 success = true;
                             } else {
-                                success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                                success = (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.Repeat);
                             }
 
                             return new boolean[] {success, true};
@@ -240,7 +240,7 @@ public class FieldConditionTemplate extends Template {
 
                     for (FieldConditionEffect effect : newCondition.getEffects()) {
                         if (effect.shouldActivate(FieldActivation.Start)) {
-                            newCondition.activate(null, null, null, null, null, null, 0, false, true, FieldActivation.Start);
+                            newCondition.activate(null, null, null, null, 0, null, null, 0, false, true, FieldActivation.Start);
                         }
                     }
 

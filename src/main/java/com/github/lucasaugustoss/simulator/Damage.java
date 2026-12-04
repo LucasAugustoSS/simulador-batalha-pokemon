@@ -61,7 +61,7 @@ public class Damage {
         }
         for (StatusCondition condition : user.getVolatileStatusList()) {
             if (Arrays.asList(condition.getActivation()).contains(StatusActivation.CritRatioCalc)) {
-                critStage += (int) condition.activate(user, null, null, null, true, StatusActivation.CritRatioCalc);
+                critStage += (int) condition.activate(user, null, null, null, hit, true, StatusActivation.CritRatioCalc);
             }
         }
 
@@ -87,7 +87,7 @@ public class Damage {
         }
         for (FieldCondition condition : Battle.generalField) {
             if (condition.shouldActivate(FieldActivation.CallAttackingStat)) {
-                statA = (Stat) condition.activate(user, target, move, null, null, statA, 0, false, true, FieldActivation.CallAttackingStat);
+                statA = (Stat) condition.activate(user, target, move, null, hit, null, statA, 0, false, true, FieldActivation.CallAttackingStat);
             }
         }
         Stat statD = move.getCategory() == Category.Physical ? target.getStat(StatName.Def) : target.getStat(StatName.SpD);
@@ -96,7 +96,7 @@ public class Damage {
         }
         for (FieldCondition condition : Battle.generalField) {
             if (condition.shouldActivate(FieldActivation.CallDefendingStat)) {
-                statD = (Stat) condition.activate(user, target, move, null, null, statD, 0, false, true, FieldActivation.CallDefendingStat);
+                statD = (Stat) condition.activate(user, target, move, null, hit, null, statD, 0, false, true, FieldActivation.CallDefendingStat);
             }
         }
 
@@ -109,13 +109,13 @@ public class Damage {
 
         // clima/terreno
         if (Battle.getWeather(move).shouldActivate(FieldActivation.DamageCalcAtk)) {
-            damage *= (double) Battle.getWeather(move).activate(user, target, move, null, null, null, 0, false, true, FieldActivation.DamageCalcAtk);
+            damage *= (double) Battle.getWeather(move).activate(user, target, move, null, hit, null, null, 0, false, true, FieldActivation.DamageCalcAtk);
         }
         if (Battle.getTerrain().shouldActivate(user, FieldActivation.DamageCalcAtk)) {
-            damage *= (double) Battle.getTerrain().activate(user, target, move, null, null, null, 0, false, true, FieldActivation.DamageCalcAtk);
+            damage *= (double) Battle.getTerrain().activate(user, target, move, null, hit, null, null, 0, false, true, FieldActivation.DamageCalcAtk);
         }
         if (Battle.getTerrain().shouldActivate(target, FieldActivation.DamageCalcDef)) {
-            damage *= (double) Battle.getTerrain().activate(user, target, move, null, null, null, 0, false, true, FieldActivation.DamageCalcDef);
+            damage *= (double) Battle.getTerrain().activate(user, target, move, null, hit, null, null, 0, false, true, FieldActivation.DamageCalcDef);
         }
 
         // crítico
@@ -137,11 +137,11 @@ public class Damage {
             (boolean) user.getAbility().activate(user, target, move, null, new Damage(damage, move, damageSource), hit, null, null, null, 0, true, AbilityActivation.CallSTAB)) {
             isSTAB = true;
         }
-        if (!move.getType(false, false).compare(Data.get().getType("typeless")) &&
+        if (!move.getType(false, false, hit).compare(Data.get().getType("typeless")) &&
             (
-                move.getType(false, false).compare(user.getType(0)) ||
-                move.getType(false, false).compare(user.getType(1)) ||
-                move.getType(false, false).compare(user.getType(2))
+                move.getType(false, false, hit).compare(user.getType(0)) ||
+                move.getType(false, false, hit).compare(user.getType(1)) ||
+                move.getType(false, false, hit).compare(user.getType(2))
             )) {
             isSTAB = true;
         }
@@ -156,11 +156,11 @@ public class Damage {
         }
 
         // eficácia de tipo
-        if (!move.getType(false, false).compare(Data.get().getType("typeless"))) {
+        if (!move.getType(false, false, hit).compare(Data.get().getType("typeless"))) {
             double effectivenessMultiplier = 1;
 
-            effectivenessMultiplier *= superEffective(move, target);
-            effectivenessMultiplier /= notVeryEffective(move, target);
+            effectivenessMultiplier *= superEffective(move, target, hit);
+            effectivenessMultiplier /= notVeryEffective(move, target, hit);
 
             if (effectivenessMessage) {
                 String key = "";
@@ -223,25 +223,25 @@ public class Damage {
         if (!confusionDamage) {
             if (!confusionDamage &&
                 user.getItem().shouldActivate(ItemActivation.DamageCalc)) {
-                damage *= (double) user.getItem().activate(user, user, target, move, null, true, ItemActivation.DamageCalc);
+                damage *= (double) user.getItem().activate(user, user, target, move, null, hit, true, ItemActivation.DamageCalc);
             }
 
             for (StatusCondition condition : user.getVolatileStatusList()) {
                 if (Arrays.asList(condition.getActivation()).contains(StatusActivation.DamageCalc)) {
-                    damage *= (double) condition.activate(user, target, move, new Damage(damage, move, damageSource), true, StatusActivation.DamageCalc);
+                    damage *= (double) condition.activate(user, target, move, new Damage(damage, move, damageSource), hit, true, StatusActivation.DamageCalc);
                 }
             }
 
             for (StatusCondition condition : target.getVolatileStatusList()) {
                 if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentDamageCalc)) {
-                    damage *= (double) condition.activate(target, user, move, new Damage(damage, move, damageSource), true, StatusActivation.OpponentDamageCalc);
+                    damage *= (double) condition.activate(target, user, move, new Damage(damage, move, damageSource), hit, true, StatusActivation.OpponentDamageCalc);
                 }
             }
         }
 
         for (FieldCondition condition : Battle.teams.get(target.getTeam()).getFieldConditions()) {
             if (condition.shouldActivate(FieldActivation.DamageCalcDef)) {
-                damage *= (double) condition.activate(user, target, move, null, null, null, 0, criticalHit, true, FieldActivation.DamageCalcDef);
+                damage *= (double) condition.activate(user, target, move, null, hit, null, null, 0, criticalHit, true, FieldActivation.DamageCalcDef);
             }
         }
 
@@ -303,6 +303,7 @@ public class Damage {
 
             List<Pokemon> hitTargets = new ArrayList<>(targets);
             int i = 0;
+            int hitNumber = 0;
             while (i < maxHits) {
                 if (move.multiHitIsAccuracy() && i != 0) {
                     hitTargets.removeIf(p -> !Battle.accuracyCheck(move, user, p));
@@ -322,13 +323,19 @@ public class Damage {
                         move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)
                     )) {
                     if (move.primaryShouldActivate(MoveEffectActivation.BeforeDamage)) {
-                        move.activatePrimary(user, null, null, damage, 0, null, true, MoveEffectActivation.BeforeDamage);
+                        move.activatePrimary(user, null, null, damage, i, null, true, MoveEffectActivation.BeforeDamage);
                     }
 
                     for (Pokemon target : new ArrayList<>(targets)) {
+                        if (move.primaryShouldActivate(MoveEffectActivation.HitImmunity) &&
+                            !((boolean) move.activatePrimary(user, target, move.getType(false, false, i), damage, i, null, true, MoveEffectActivation.HitImmunity))) {
+                            hitNumber--;
+                            continue;
+                        }
+
                         if (i != 0 &&
                             move.primaryShouldActivate(MoveEffectActivation.RedirectTarget) &&
-                            (boolean) move.activatePrimary(user, target, null, null, 0, null, true, MoveEffectActivation.RedirectTarget)) {
+                            (boolean) move.activatePrimary(user, target, null, null, i, null, true, MoveEffectActivation.RedirectTarget)) {
                             ActionTarget newTarget = Battle.successfulTarget(move, user, new ActionTarget(target.getTeam(), Battle.getAllySlot(target)), new boolean[] {true, true}, false);
 
                             if (newTarget != null && newTarget.convertTarget() != null) {
@@ -339,7 +346,7 @@ public class Damage {
                                     move.getTargets().addTarget(newTarget);
 
                                     if (move.primaryShouldActivate(MoveEffectActivation.FixedDamage)) {
-                                        fixedDamage.put(target, (int) move.activatePrimary(user, target, null, damage, 0, null, true, MoveEffectActivation.FixedDamage));
+                                        fixedDamage.put(target, (int) move.activatePrimary(user, target, null, damage, i, null, true, MoveEffectActivation.FixedDamage));
                                     } else {
                                         fixedDamage.put(target, -1);
                                     }
@@ -350,7 +357,7 @@ public class Damage {
                         }
 
                         damage.trueAmount = fixedDamage.get(target) != null && fixedDamage.get(target) != -1 ?
-                            fixedDamage.get(target) : calcDamage(move, user, target, i, DamageSource.Move, confusionDamage, i == 0);
+                            fixedDamage.get(target) : calcDamage(move, user, target, i, DamageSource.Move, confusionDamage, i == 0 ^ move.primaryShouldActivate(MoveEffectActivation.HitImmunity));
                         damage.amount = damage.trueAmount;
 
                         if (damage.trueAmount > 0) {
@@ -362,7 +369,7 @@ public class Damage {
                             if (!confusionDamage) {
                                 for (StatusCondition condition : target.getVolatileStatusList()) {
                                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.BeforeHit)) {
-                                        substituteProtected.put(target, (boolean) condition.activate(target, user, move, damage, true, StatusActivation.BeforeHit));
+                                        substituteProtected.put(target, (boolean) condition.activate(target, user, move, damage, i, true, StatusActivation.BeforeHit));
                                     }
                                 }
                             }
@@ -370,17 +377,17 @@ public class Damage {
                             if (!substituteProtected.get(target)) {
                                 for (StatusCondition condition : target.getVolatileStatusList()) {
                                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.DeductHP)) {
-                                        endured.put(target, (boolean) condition.activate(target, user, move, damage, true, StatusActivation.DeductHP));
+                                        endured.put(target, (boolean) condition.activate(target, user, move, damage, i, true, StatusActivation.DeductHP));
                                     }
                                 }
                                 if (!endured.get(target)) {
                                     if (target.getAbility().shouldActivate(move, AbilityActivation.DeductHP)) {
-                                        endured.put(target, (boolean) target.getAbility().activate(target, user, move, null, damage, 0, null, null, null, 0, true, AbilityActivation.DeductHP));
+                                        endured.put(target, (boolean) target.getAbility().activate(target, user, move, null, damage, i, null, null, null, 0, true, AbilityActivation.DeductHP));
                                     }
                                 }
                                 if (!endured.get(target)) {
                                     if (target.getItem().shouldActivate(ItemActivation.DeductHP)) {
-                                        endured.put(target, (boolean) target.getItem().activate(target, target, user, move, damage, true, ItemActivation.DeductHP));
+                                        endured.put(target, (boolean) target.getItem().activate(target, target, user, move, damage, i, true, ItemActivation.DeductHP));
                                     }
                                 }
 
@@ -399,12 +406,12 @@ public class Damage {
 
                                 if (!Battle.faintCheck(target, null, false) &&
                                     target.getItem().shouldActivate(ItemActivation.Pinch)) {
-                                    target.getItem().activate(target, target, user, move, damage, true, ItemActivation.Pinch);
+                                    target.getItem().activate(target, target, user, move, damage, i, true, ItemActivation.Pinch);
                                 }
 
                                 if (target.getItem().isConsumed() &&
                                     target.getItem().shouldActivate(ItemActivation.Consumed)) {
-                                    target.getItem().activate(target, target, user, move, damage, true, ItemActivation.Consumed);
+                                    target.getItem().activate(target, target, user, move, damage, i, true, ItemActivation.Consumed);
                                 }
                             }
                         }
@@ -415,37 +422,37 @@ public class Damage {
                     if (!substituteProtected.get(target)) {
                         for (StatusCondition condition : target.getVolatileStatusList()) {
                             if (Arrays.asList(condition.getActivation()).contains(StatusActivation.PostHitMessage)) {
-                                condition.activate(target, user, move, damage, true, StatusActivation.PostHitMessage);
+                                condition.activate(target, user, move, damage, i, true, StatusActivation.PostHitMessage);
                             }
                         }
 
                         if (target.getAbility().shouldActivate(move, AbilityActivation.PostHitMessage)) {
-                            target.getAbility().activate(target, user, move, null, damage, 0, null, null, null, 0, true, AbilityActivation.PostHitMessage);
+                            target.getAbility().activate(target, user, move, null, damage, i, null, null, null, 0, true, AbilityActivation.PostHitMessage);
                         }
 
                         if (!confusionDamage && move.getCategory() != Category.Status &&
                             target.getAbility().shouldActivate(move, AbilityActivation.HitUser)) {
-                            target.getAbility().activate(target, user, move, null, damage, 0, null, null, null, 0, true, AbilityActivation.HitUser);
+                            target.getAbility().activate(target, user, move, null, damage, i, null, null, null, 0, true, AbilityActivation.HitUser);
                         }
 
                         if (target.getItem().shouldActivate(ItemActivation.HitUser)) {
-                            target.getItem().activate(target, target, user, move, damage, true, ItemActivation.HitUser);
+                            target.getItem().activate(target, target, user, move, damage, i, true, ItemActivation.HitUser);
                         }
 
                         if (!confusionDamage && !Battle.faintCheck(target, null, false)) {
                             if (Arrays.asList(target.getNonVolatileStatus().getActivation()).contains(StatusActivation.Hit)) {
-                                target.getNonVolatileStatus().activate(target, user, move, damage, true, StatusActivation.Hit);
+                                target.getNonVolatileStatus().activate(target, user, move, damage, i, true, StatusActivation.Hit);
                             }
                             for (StatusCondition condition : target.getVolatileStatusList()) {
                                 if (Arrays.asList(condition.getActivation()).contains(StatusActivation.Hit)) {
-                                    condition.activate(target, user, move, damage, true, StatusActivation.Hit);
+                                    condition.activate(target, user, move, damage, i, true, StatusActivation.Hit);
                                 }
                             }
                         }
 
                         if (!confusionDamage &&
                             user.getAbility().shouldActivate(AbilityActivation.HitTarget)) {
-                            user.getAbility().activate(user, target, move, null, damage, 0, null, null, null, 0, true, AbilityActivation.HitTarget);
+                            user.getAbility().activate(user, target, move, null, damage, i, null, null, null, 0, true, AbilityActivation.HitTarget);
                         }
                     }
                 }
@@ -460,7 +467,7 @@ public class Damage {
                 for (int j = 0; j < user.getVolatileStatusList().size(); j++) {
                     StatusCondition condition = user.getVolatileStatusList().get(j);
                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.UseMove)) {
-                        condition.activate(user, null, move, damage, true, StatusActivation.UseMove);
+                        condition.activate(user, null, move, damage, i, true, StatusActivation.UseMove);
                     }
                 }
 
@@ -469,16 +476,17 @@ public class Damage {
                 }
 
                 i++;
+                hitNumber++;
 
                 hitTargets.removeIf(p -> Battle.faintCheck(p, null, false));
                 if (hitTargets.isEmpty() || Battle.faintCheck(user, null, false)) break;
             }
 
-            if (maxHits > 1) {
-                String key = "hit " + (i == 1 ? "one" : "multi");
+            if (maxHits > 1 && hitNumber > 0) {
+                String key = "hit " + (hitNumber == 1 ? "one" : "multi");
 
                 MessageHandler.add("modify_health", key, Map.of(
-                    "Number", String.valueOf(i)
+                    "Number", String.valueOf(hitNumber)
                 ));
             }
 
@@ -503,7 +511,7 @@ public class Damage {
 
         if (!Battle.battleIsOver() && !confusionDamage) {
             if (user.getItem().shouldActivate(ItemActivation.AfterMove)) {
-                user.getItem().activate(user, user, null, move, damage, true, ItemActivation.AfterMove);
+                user.getItem().activate(user, user, null, move, damage, 0, true, ItemActivation.AfterMove);
             }
         }
 
@@ -637,7 +645,7 @@ public class Damage {
         return false;
     }
 
-    public static double superEffective(Move move, Pokemon target) {
+    public static double superEffective(Move move, Pokemon target, int hit) {
         int typeCount = 0;
         for (Type targetType : target.getTypes()) {
             if (!targetType.compare(Data.get().getType("typeless")) &&
@@ -647,7 +655,7 @@ public class Damage {
                     if (move.primaryShouldActivate(MoveEffectActivation.EffectivenessCalc)) {
                         moveTypes = (Type[]) move.activatePrimary(move.getUser(), target, null, null, 0, null, true, MoveEffectActivation.EffectivenessCalc);
                     } else {
-                        moveTypes = new Type[] {move.getType(false, false)};
+                        moveTypes = new Type[] {move.getType(false, false, hit)};
                     }
 
                     for (Type type : moveTypes) {
@@ -678,7 +686,7 @@ public class Damage {
         return Math.pow(2, typeCount);
     }
 
-    public static double notVeryEffective(Move move, Pokemon target) {
+    public static double notVeryEffective(Move move, Pokemon target, int hit) {
         int typeCount = 0;
         for (Type targetType : target.getTypes()) {
             if (!targetType.compare(Data.get().getType("typeless")) &&
@@ -688,7 +696,7 @@ public class Damage {
                     if (move.primaryShouldActivate(MoveEffectActivation.EffectivenessCalc)) {
                         moveTypes = (Type[]) move.activatePrimary(move.getUser(), target, null, null, 0, null, true, MoveEffectActivation.EffectivenessCalc);
                     } else {
-                        moveTypes = new Type[] {move.getType(false, false)};
+                        moveTypes = new Type[] {move.getType(false, false, hit)};
                     }
 
                     for (Type type : moveTypes) {
@@ -719,8 +727,8 @@ public class Damage {
         return Math.pow(2, typeCount);
     }
 
-    public static boolean ineffective(Move move, Pokemon target) {
-        if (move.getType(false, false).compare(Data.get().getType("ground")) && !target.isGrounded(move)) {
+    public static boolean ineffective(Move move, Pokemon target, int hit) {
+        if (move.getType(false, false, hit).compare(Data.get().getType("ground")) && !target.isGrounded(move)) {
             return true;
         }
 
@@ -728,7 +736,7 @@ public class Damage {
             if (!targetType.compare(Data.get().getType("typeless")) &&
                 !targetType.isSuppressed()) {
                 for (TypeTemplate immunity : targetType.getIneffective(move, false)) {
-                    for (Type type : move.getTypeList()) {
+                    for (Type type : move.getTypeList(hit)) {
                         boolean immunityIgnored = false;
 
                         if (type.compare(Data.get().getType("ground")) && target.isGrounded(move)) {

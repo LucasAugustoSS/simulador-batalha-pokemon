@@ -205,11 +205,11 @@ public class FieldCondition {
         return effects;
     }
 
-    public Object activate(Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) {
+    public Object activate(Pokemon pokemon, Pokemon opponent, Move move, Type type, int hit, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) {
         if (App.battleStarted) {
             for (FieldConditionEffect effect : effects) {
                 if (effect.shouldActivate(activation)) {
-                    return effect.activate(this, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation);
+                    return effect.activate(this, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation);
                 }
             }
         }
@@ -352,7 +352,7 @@ public class FieldCondition {
                         if (test) {
                             success = true;
                         } else {
-                            success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                            success = (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.Repeat);
                         }
 
                         return new boolean[] {success, true};
@@ -369,7 +369,7 @@ public class FieldCondition {
                             if (test) {
                                 success = true;
                             } else {
-                                success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                                success = (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.Repeat);
                             }
 
                             return new boolean[] {success, true};
@@ -417,7 +417,7 @@ public class FieldCondition {
                 }
 
                 if (shouldActivate(FieldActivation.Start)) {
-                    activate(null, null, null, null, null, null, 0, false, true, FieldActivation.Start);
+                    activate(null, null, null, null, 0, null, null, 0, false, true, FieldActivation.Start);
                 }
 
                 List<Pokemon> activationList;

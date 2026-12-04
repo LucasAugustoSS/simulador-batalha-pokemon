@@ -2080,9 +2080,6 @@ public class MoveEffectFactory {
             case "recharge":
                 return OtherMoveEffects.recharge;
 
-            case "guardian_flame":
-                return OtherMoveEffects.guardian_flame;
-
             case "speed_power_scale_calc":
                 return OtherMoveEffects.speed_power_scale_calc;
 
@@ -2109,6 +2106,9 @@ public class MoveEffectFactory {
 
             case "nature_power":
                 return OtherMoveEffects.nature_power;
+
+            case "noxious_flame":
+                return OtherMoveEffects.noxious_flame;
 
             case "pain_split":
                 return OtherMoveEffects.pain_split;

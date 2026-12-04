@@ -93,7 +93,7 @@ public class Type {
                 }
 
                 if (Battle.getWeather(move).shouldActivate(FieldActivation.CallSuperEffective)) {
-                    typeCopy.setSuperEffective((TypeTemplate[]) Battle.getWeather(move).activate(move.getUser(), pokemon, move, typeCopy, null, null, 0, false, true, FieldActivation.CallSuperEffective));
+                    typeCopy.setSuperEffective((TypeTemplate[]) Battle.getWeather(move).activate(move.getUser(), pokemon, move, typeCopy, 0, null, null, 0, false, true, FieldActivation.CallSuperEffective));
                 }
             }
         }

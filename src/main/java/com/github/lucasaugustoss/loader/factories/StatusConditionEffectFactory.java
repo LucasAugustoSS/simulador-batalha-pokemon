@@ -112,7 +112,7 @@ public class StatusConditionEffectFactory {
         final boolean damageIncreases = dto.damageIncreases;
         final boolean drain = dto.drain;
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             double totalDamage = damageValue;
             if (damageIncreases) {
                 totalDamage *= thisCondition.getCounter();
@@ -144,7 +144,7 @@ public class StatusConditionEffectFactory {
     private static StatusConditionEffectFunction buildChipHeal(StatusConditionEffectDTO dto) {
         final double healValue = FactoryTools.convertFraction(dto.damageFraction);
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (pokemon.getCurrentHP() < pokemon.getHP()) {
                 int healedDamage = Integer.max((int) Math.floor(pokemon.getHP()*healValue), 1);
 
@@ -170,7 +170,7 @@ public class StatusConditionEffectFactory {
         final boolean confusionHit = dto.confusionHit;
         final String specialStop = dto.specialStop != null ? dto.specialStop : "";
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             MessageHandler.add(thisCondition.getMessages().getName(), "try move", Map.of(
                 "Pokemon", pokemon.getName(true, false),
                 "Causer", thisCondition.getCauser() != null ? thisCondition.getCauser().getName(true, false) : ""
@@ -258,7 +258,7 @@ public class StatusConditionEffectFactory {
     ) {
         final String lastTurnEffect = dto.lastTurnEffect != null ? dto.lastTurnEffect : "";
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (thisCondition.getCounter() <= 0) {
                 switch (lastTurnEffect) {
                     case "drowsiness":
@@ -294,7 +294,7 @@ public class StatusConditionEffectFactory {
                 ));
 
                 if (Arrays.asList(thisCondition.getActivation()).contains(StatusActivation.AfterCountDown)) {
-                    Object result = thisCondition.activate(pokemon, opponent, move, damage, showMessages, StatusActivation.AfterCountDown);
+                    Object result = thisCondition.activate(pokemon, opponent, move, damage, hit, showMessages, StatusActivation.AfterCountDown);
                     if ((activation == StatusActivation.TryAct || activation == StatusActivation.TryMove) &&
                         result instanceof Boolean) {
                         return (boolean) result;
@@ -312,7 +312,7 @@ public class StatusConditionEffectFactory {
     ) {
         final String specialStop = dto.specialStop != null ? dto.specialStop : "";
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             Move printedMove = move;
 
             boolean willBlock;
@@ -379,7 +379,7 @@ public class StatusConditionEffectFactory {
     ) {
         final boolean fatigue = dto.fatigue;
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (move.getTemporaryProperties().contains(TemporaryProperty.Copied)) {
                 return null;
             }
@@ -410,7 +410,7 @@ public class StatusConditionEffectFactory {
     ) {
         final String stealType = dto.stealType != null ? dto.stealType : "";
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             boolean willSteal = !move.isZPowered() &&
                                 !move.hasInherentProperty(InherentProperty.NotSnatchable) &&
                                 !move.getTemporaryProperties().contains(TemporaryProperty.Snatched);
@@ -418,7 +418,7 @@ public class StatusConditionEffectFactory {
             if (willSteal) {
                 switch (stealType) {
                     case "hydrokinesis":
-                        willSteal = move.getType(false, false).compare(typeMap.get("water")) && !move.isZMove();
+                        willSteal = move.getType(false, false, hit).compare(typeMap.get("water")) && !move.isZMove();
                         break;
 
                     case "snatch":
@@ -463,7 +463,7 @@ public class StatusConditionEffectFactory {
     ) {
         final StatusConditionTemplate status = FactoryTools.convertObject(dto.status, statusConditionMap);
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (pokemon.getVolatileStatus(status) != null) {
                 pokemon.endVolatileStatus(status, true);
             }
@@ -475,7 +475,7 @@ public class StatusConditionEffectFactory {
         final String target = dto.target;
         final String faintCondition = dto.faintCondition;
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             boolean willFaint;
             switch (faintCondition) {
                 case "timer":
@@ -509,7 +509,7 @@ public class StatusConditionEffectFactory {
         final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
         final int[] stages = dto.stages;
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             for (int i = 0; i < stats.length; i++) {
                 StatName changedStat = stats[i];
                 int changeStages = stages[i];
@@ -523,7 +523,7 @@ public class StatusConditionEffectFactory {
     private static StatusConditionEffectFunction buildFixedInt(StatusConditionEffectDTO dto) {
         final int intValue = dto.intValue;
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             return intValue;
         };
     }
@@ -531,7 +531,7 @@ public class StatusConditionEffectFactory {
     private static StatusConditionEffectFunction buildFixedDouble(StatusConditionEffectDTO dto) {
         final double doubleValue = dto.doubleValue;
 
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             return doubleValue;
         };
     }

@@ -189,11 +189,11 @@ public class Item {
         return effects;
     }
 
-    public Object activate(Pokemon holder, Pokemon user, Pokemon opponent, Move move, Damage damage, boolean showMessages, ItemActivation activation) {
+    public Object activate(Pokemon holder, Pokemon user, Pokemon opponent, Move move, Damage damage, int hit, boolean showMessages, ItemActivation activation) {
         if (App.battleStarted) {
             for (ItemEffect effect : effects) {
                 if (effect.shouldActivate(move, activation)) {
-                    return effect.activate(this, holder, user, opponent, move, damage, showMessages, activation);
+                    return effect.activate(this, holder, user, opponent, move, damage, hit, showMessages, activation);
                 }
             }
         }
@@ -227,7 +227,7 @@ public class Item {
 
         for (FieldCondition fieldCondition : Battle.generalField) {
             if (Arrays.asList(fieldCondition.getFieldActivation()).contains(FieldActivation.TryUseItem) &&
-                !((boolean) fieldCondition.activate(holder, null, null, null, null, null, 0, false, true, FieldActivation.TryUseItem))) {
+                !((boolean) fieldCondition.activate(holder, null, null, null, 0, null, null, 0, false, true, FieldActivation.TryUseItem))) {
                 return false;
             }
         }
@@ -258,7 +258,7 @@ public class Item {
     public Object activateFlingEffect(Pokemon holder, Pokemon user, Pokemon opponent, Move move) {
         if (App.battleStarted) {
             if (flingEffect != null) {
-                return flingEffect.activate(this, holder, user, opponent, move, null, true, null);
+                return flingEffect.activate(this, holder, user, opponent, move, null, 0, true, null);
             }
         }
         return null;

@@ -20,10 +20,10 @@ import com.github.lucasaugustoss.simulator.actions.Action;
 
 public class OtherFieldConditionEffects {
     public static final FieldConditionEffectFunction delta_stream =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (type.compare(Data.get().getType("flying"))) {
                 boolean weakToMove = false;
-                for (Type moveType : move.getTypeList()) {
+                for (Type moveType : move.getTypeList(hit)) {
                     for (TypeTemplate weakness : type.getSuperEffective(null, true)) {
                         if (moveType.compare(weakness)) {
                             weakToMove = true;
@@ -42,7 +42,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction chip_heal =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (pokemon.getCurrentHP() < pokemon.getHP()) {
                 int healedDamage = Integer.max(pokemon.getHP()/16, 1);
 
@@ -62,7 +62,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction spikes =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (activation == FieldActivation.Entry) {
                 if (pokemon.isGrounded(null)) {
                     int damageAmount = 8-2*(thisCondition.getCounter()-1);
@@ -93,7 +93,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction stealth_rock =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             int damageAmount = 8;
 
             damageAmount /= Damage.superEffective(Data.get().getType("rock"), pokemon);
@@ -113,7 +113,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction sticky_web =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (pokemon.isGrounded(null)) {
                 MessageHandler.add(thisCondition.getMessages().getName(), "activate", Map.of(
                     "Pokemon", pokemon.getName(true, false)
@@ -124,7 +124,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction block_stat_drops =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (move.getUser().getAbility().compare(Data.get().getAbility("infiltrator"))) {
                 return false;
             }
@@ -143,18 +143,18 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction cancel =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             thisCondition.end();
             return true;
         };
 
     public static final FieldConditionEffectFunction magic_room =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             return false;
         };
 
     public static final FieldConditionEffectFunction wonder_room =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             Pokemon statOwner = activation == FieldActivation.CallAttackingStat ? pokemon : opponent;
 
             if (stat.compare(Data.get().getStat("Def"))) {
@@ -166,7 +166,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction uproar_countdown =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (pokemon == thisCondition.getCauser()) {
                 if (pokemon.getVolatileStatus(Data.get().getStatusCondition("locked")) != null) {
                     MessageHandler.add(thisCondition.getMessages().getName(), "continue", Map.of(
@@ -180,7 +180,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction gravity =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (activation == FieldActivation.Start) {
                 for (Pokemon activePokemon : Battle.orderActivePokemonList()) {
                     StatusCondition chargeCondition = activePokemon.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"));
@@ -217,7 +217,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction echoed_voice =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (Battle.findAction(Data.get().getMove("echoed_voice")) != null) {
                 if (thisCondition.getCounter() < 5) {
                     thisCondition.setCounter(thisCondition.getCounter() + 1);
@@ -229,7 +229,7 @@ public class OtherFieldConditionEffects {
         };
 
     public static final FieldConditionEffectFunction ion_deluge =
-        (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (type.compare(Data.get().getType("normal"))) {
                 return new Type(Data.get().getType("electric"), move);
             }

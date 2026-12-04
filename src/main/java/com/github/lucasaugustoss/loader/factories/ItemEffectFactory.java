@@ -93,14 +93,14 @@ public class ItemEffectFactory {
         final TypeTemplate[] boostedTypes = FactoryTools.convertObjectArray(dto.boostedTypes, typeMap).toArray(new TypeTemplate[0]);
         final double modifier = dto.modifier;
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             if (validUserOnly && !thisItem.heldByValidUser(true)) {
                 return 1.0;
             }
 
             if (boostedTypes.length > 0) {
                 for (TypeTemplate type : boostedTypes) {
-                    if (move.getType(false, false).compare(type)) {
+                    if (move.getType(false, false, hit).compare(type)) {
                         return modifier;
                     }
                 }
@@ -116,7 +116,7 @@ public class ItemEffectFactory {
         final String eatCondition = dto.eatCondition;
         final double pinchHP = dto.pinchHP != null ? FactoryTools.convertFraction(dto.pinchHP) : 0;
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             boolean willEat = activation == ItemActivation.ForceUse;
             if (!willEat) {
                 switch (eatCondition) {
@@ -135,7 +135,7 @@ public class ItemEffectFactory {
             }
 
             if (willEat) {
-                thisItem.activate(holder, user, opponent, move, damage, showMessages, ItemActivation.Eat);
+                thisItem.activate(holder, user, opponent, move, damage, hit, showMessages, ItemActivation.Eat);
                 if (thisItem.getType() == ItemType.Berry &&
                     user.getAbility().shouldActivate(AbilityActivation.EatBerry)) {
                     user.getAbility().activate(user, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.EatBerry);
@@ -152,7 +152,7 @@ public class ItemEffectFactory {
         final int healSet = dto.healSet;
         final double healFraction = dto.healFraction != null ? FactoryTools.convertFraction(dto.healFraction) : 0;
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             MessageHandler.add("modify_health", "heal item", Map.of(
                 "Pokemon", user.getName(true, true),
                 "Item", thisItem.getName()
@@ -180,7 +180,7 @@ public class ItemEffectFactory {
         final double damageValue = dto.damageFraction != null ? FactoryTools.convertFraction(dto.damageFraction) : 0;
         final String specialCondition = dto.specialCondition != null ? dto.specialCondition : "";
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             Pokemon itemTarget = target.equals("user") ? user : opponent;
 
             boolean rightSpecial = false;
@@ -222,7 +222,7 @@ public class ItemEffectFactory {
         final StatName stat = FactoryTools.convertEnum(dto.stat, StatName.class);
         final int stages = dto.stages;
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             int stagesValue = stages;
             if (thisItem.getType() == ItemType.Berry &&
                 user.getAbility().shouldActivate(AbilityActivation.ModifyBerryEffect)) {
@@ -238,7 +238,7 @@ public class ItemEffectFactory {
         final double modifier = dto.modifier;
         final String specialCondition = dto.specialCondition != null ? dto.specialCondition : "";
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             boolean rightSpecial;
             switch (specialCondition) {
                 case "eviolite":
@@ -262,13 +262,13 @@ public class ItemEffectFactory {
         final double modifier = dto.modifier;
         final String specialCondition = dto.specialCondition != null ? dto.specialCondition : "";
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             boolean willModify;
             switch (specialCondition) {
                 case "super_effective":
                     double effectivenessMultiplier = 1;
-                    effectivenessMultiplier *= Damage.superEffective(move, opponent);
-                    effectivenessMultiplier /= Damage.notVeryEffective(move, opponent);
+                    effectivenessMultiplier *= Damage.superEffective(move, opponent, hit);
+                    effectivenessMultiplier /= Damage.notVeryEffective(move, opponent, hit);
 
                     willModify = effectivenessMultiplier > 1;
                     break;
@@ -289,7 +289,7 @@ public class ItemEffectFactory {
     private static ItemEffectFunction buildBlockMoveSelection(ItemEffectDTO dto) {
         final String specialCondition = dto.specialCondition != null ? dto.specialCondition : "";
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             Move printedMove = move;
 
             boolean willBlock;
@@ -330,7 +330,7 @@ public class ItemEffectFactory {
         final StatusConditionTemplate statusCondition = FactoryTools.convertObject(dto.statusCondition, statusConditionMap);
         final String target = dto.target;
 
-        return (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        return (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             Pokemon itemTarget = target.equals("user") ? user : opponent;
             if (!Battle.faintCheck(itemTarget, null, false) &&
                 itemTarget.getNonVolatileStatus().compare(statusConditionMap.get("none"))) {

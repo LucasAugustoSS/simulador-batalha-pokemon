@@ -362,41 +362,41 @@ public class Move {
             return newMove;
         }
 
-        if (getType(true, false).compare(Data.get().getType("normal"))) {
+        if (getType(true, false, 0).compare(Data.get().getType("normal"))) {
             return new Move(Data.get().getMove("breakneck_blitz"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("fighting"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("fighting"))) {
             return new Move(Data.get().getMove("all_out_pummeling"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("flying"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("flying"))) {
             return new Move(Data.get().getMove("supersonic_skystrike"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("poison"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("poison"))) {
             return new Move(Data.get().getMove("acid_downpour"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("ground"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("ground"))) {
             return new Move(Data.get().getMove("tectonic_rage"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("rock"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("rock"))) {
             return new Move(Data.get().getMove("continental_crush"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("bug"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("bug"))) {
             return new Move(Data.get().getMove("savage_spin_out"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("ghost"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("ghost"))) {
             return new Move(Data.get().getMove("never_ending_nightmare"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("steel"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("steel"))) {
             return new Move(Data.get().getMove("corkscrew_crash"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("fire"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("fire"))) {
             return new Move(Data.get().getMove("inferno_overdrive"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("water"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("water"))) {
             return new Move(Data.get().getMove("hydro_vortex"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("grass"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("grass"))) {
             return new Move(Data.get().getMove("bloom_doom"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("electric"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("electric"))) {
             return new Move(Data.get().getMove("gigavolt_havoc"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("psychic"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("psychic"))) {
             return new Move(Data.get().getMove("shattered_psyche"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("ice"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("ice"))) {
             return new Move(Data.get().getMove("subzero_slammer"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("dragon"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("dragon"))) {
             return new Move(Data.get().getMove("devastating_drake"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("dark"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("dark"))) {
             return new Move(Data.get().getMove("black_hole_eclipse"), this, user);
-        } else if (getType(true, false).compare(Data.get().getType("fairy"))) {
+        } else if (getType(true, false, 0).compare(Data.get().getType("fairy"))) {
             return new Move(Data.get().getMove("twinkle_tackle"), this, user);
         } else {
             // failsafe
@@ -404,28 +404,28 @@ public class Move {
         }
     }
 
-    public Type getType(boolean zMoveConversion, boolean ignoreAbility) {
+    public Type getType(boolean zMoveConversion, boolean ignoreAbility, int hit) {
         Type currentType = type;
 
         if (!zMoveConversion) {
             if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.CallType)) {
-                currentType = new Type((Type) activatePrimary(user, null, currentType, null, 0, null, true, MoveEffectActivation.CallType), this);
+                currentType = new Type((Type) activatePrimary(user, null, currentType, null, hit, null, true, MoveEffectActivation.CallType), this);
             }
 
             if (!ignoreAbility) {
                 if (Arrays.asList(user.getAbility().getConditions()).contains(AbilityActivation.CallMoveType)) {
-                    currentType = new Type((Type) user.getAbility().activate(user, null, this, currentType, null, 0, null, null, null, 0, true, AbilityActivation.CallMoveType), this);
+                    currentType = new Type((Type) user.getAbility().activate(user, null, this, currentType, null, hit, null, null, null, 0, true, AbilityActivation.CallMoveType), this);
                 }
             }
         } else {
             if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.ZCallType)) {
-                currentType = new Type((Type) activatePrimary(user, null, currentType, null, 0, null, true, MoveEffectActivation.ZCallType), this);
+                currentType = new Type((Type) activatePrimary(user, null, currentType, null, hit, null, true, MoveEffectActivation.ZCallType), this);
             }
         }
 
         for (FieldCondition condition : Battle.generalField) {
             if (condition.shouldActivate(FieldActivation.CallType)) {
-                currentType = new Type((Type) condition.activate(user, null, this, currentType, null, null, 0, false, true, FieldActivation.CallType), this);
+                currentType = new Type((Type) condition.activate(user, null, this, currentType, 0, null, null, 0, false, true, FieldActivation.CallType), this);
             }
         }
 
@@ -436,12 +436,12 @@ public class Move {
         this.type = type;
     }
 
-    public Type[] getTypeList() {
+    public Type[] getTypeList(int hit) {
         if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.EffectivenessCalc)) {
-            return (Type[]) activatePrimary(user, user, null, null, 0, null, true, MoveEffectActivation.EffectivenessCalc);
+            return (Type[]) activatePrimary(user, user, null, null, hit, null, true, MoveEffectActivation.EffectivenessCalc);
         }
 
-        return new Type[] {getType(false, false)};
+        return new Type[] {getType(false, false, hit)};
     }
 
     public Type getTrueType() {
@@ -494,7 +494,7 @@ public class Move {
 
         for (StatusCondition vol : user.getVolatileStatusList()) {
             if (Arrays.asList(vol.getActivation()).contains(StatusActivation.PPChange)) {
-                vol.activate(user, user, this, null, true, StatusActivation.PPChange);
+                vol.activate(user, user, this, null, 0, true, StatusActivation.PPChange);
             }
         }
     }
@@ -525,7 +525,7 @@ public class Move {
             }
 
             if (user.getItem().shouldActivate(ItemActivation.PowerCalc)) {
-                power *= (double) user.getItem().activate(user, user, target, this, null, true, ItemActivation.PowerCalc);
+                power *= (double) user.getItem().activate(user, user, target, this, null, 0, true, ItemActivation.PowerCalc);
             }
         }
         return power;
@@ -729,7 +729,7 @@ public class Move {
             if (user != target && target != null) {
                 for (StatusCondition vol : target.getVolatileStatusList()) {
                     if (Arrays.asList(vol.getActivation()).contains(StatusActivation.PrimaryEffectActivation)) {
-                        MoveEffect[] blockedEffects = (MoveEffect[]) vol.activate(target, user, this, null, true, StatusActivation.PrimaryEffectActivation);
+                        MoveEffect[] blockedEffects = (MoveEffect[]) vol.activate(target, user, this, null, 0, true, StatusActivation.PrimaryEffectActivation);
                         if (Arrays.asList(blockedEffects).contains(effect)) {
                             return effect.activateDefault(this, user, target, type, damage, hit, stat, showMessages, condition);
                         }
@@ -835,7 +835,7 @@ public class Move {
             if (user != target && target != null) {
                 for (StatusCondition vol : target.getVolatileStatusList()) {
                     if (Arrays.asList(vol.getActivation()).contains(StatusActivation.SecondaryEffectActivation)) {
-                        MoveEffect[] blockedEffects = (MoveEffect[]) vol.activate(target, user, this, null, true, StatusActivation.PrimaryEffectActivation);
+                        MoveEffect[] blockedEffects = (MoveEffect[]) vol.activate(target, user, this, null, 0, true, StatusActivation.PrimaryEffectActivation);
                         if (Arrays.asList(blockedEffects).contains(effect)) {
                             return effect.activateDefault(this, user, target, type, damage, hit, stat, showMessages, condition);
                         }

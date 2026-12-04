@@ -9,7 +9,7 @@ import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
 
 public class OtherItemEffects {
     public static final ItemEffectFunction focus_sash =
-        (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == ItemActivation.DeductHP) {
                 if (damage.amount >= user.getHP() &&
                     user.getCurrentHP() == user.getHP()) {
@@ -31,7 +31,7 @@ public class OtherItemEffects {
         };
 
     public static final ItemEffectFunction choice_lock =
-        (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == ItemActivation.UseMove) {
                 thisItem.setAffectedMove(move);
             }
@@ -53,12 +53,12 @@ public class OtherItemEffects {
         };
 
     public static final ItemEffectFunction force_use =
-        (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
-            return thisItem.activate(holder, opponent, user, move, damage, showMessages, ItemActivation.ForceUse);
+        (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
+            return thisItem.activate(holder, opponent, user, move, damage, hit, showMessages, ItemActivation.ForceUse);
         };
 
     public static final ItemEffectFunction primal_reversion =
-        (thisItem, holder, user, opponent, move, damage, showMessages, activation) -> {
+        (thisItem, holder, user, opponent, move, damage, hit, showMessages, activation) -> {
             PokemonTemplate baseForm = thisItem.getUsers()[0].getBaseForm();
 
             if (holder.compare(baseForm, true) && holder.compareWithForm(baseForm)) {

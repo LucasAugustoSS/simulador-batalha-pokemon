@@ -26,7 +26,7 @@ import com.github.lucasaugustoss.simulator.actions.Action;
 
 public class OtherStatusConditionEffects {
     public static final StatusConditionEffectFunction freeze =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == StatusActivation.Start) {
                 if (pokemon.compare(Data.get().getPokemon("shaymin"), true) &&
                     pokemon.compareWithForm(Data.get().getPokemon("shaymin_sky"))) {
@@ -60,7 +60,7 @@ public class OtherStatusConditionEffects {
             }
 
             if (activation == StatusActivation.Hit) {
-                if (move.getType(false, false).compare(Data.get().getType("fire")) ||
+                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) ||
                     move.hasInherentProperty(InherentProperty.ThawsTarget)) {
                     pokemon.endNonVolatileStatus(false);
                     MessageHandler.add(thisCondition.getMessages().getName(), "end by move", Map.of(
@@ -74,13 +74,13 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction end =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             pokemon.endVolatileStatus(thisCondition, showMessages);
             return null;
         };
 
     public static final StatusConditionEffectFunction block_switch =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             thisCondition.getMessages().print("block switch", Map.of(
                 "Pokemon", pokemon.getTrueName(false, false),
                 "Move", move.getName()
@@ -89,7 +89,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction block_forced_switch =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             MessageHandler.add(thisCondition.getMessages().getName(), "block forced switch", Map.of(
                 "Pokemon", pokemon.getName(true, false)
             ));
@@ -97,7 +97,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction semi_invulnerable_charging_turn =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             // Bounce/Fly/Sky Drop: Gust, Sky Uppercut, Smack Down, Thousand Arrows, Thunder, Twister
             if ((
                     thisCondition.getCausingMove().compare(Data.get().getMove("bounce")) ||
@@ -160,17 +160,17 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction end_rampage =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (thisCondition.getCounter() > 0) {
                 pokemon.endVolatileStatus(thisCondition, true);
             } else {
-                thisCondition.activate(pokemon, opponent, move, damage, showMessages, StatusActivation.UseMove);
+                thisCondition.activate(pokemon, opponent, move, damage, hit, showMessages, StatusActivation.UseMove);
             }
             return null;
         };
 
     public static final StatusConditionEffectFunction protection =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             boolean affected = move != null && move.targetsOpponent();
 
             if (affected) {
@@ -182,7 +182,7 @@ public class OtherStatusConditionEffects {
             if (activation == StatusActivation.OpponentTryUseMoveTargeted) {
                 if (!thisCondition.getCausingMove().compare(Data.get().getMove("max_guard")) &&
                     opponent.getAbility().shouldActivate(AbilityActivation.OpponentTryProtect) &&
-                    !((boolean) opponent.getAbility().activate(opponent, pokemon, move, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentTryProtect))) {
+                    !((boolean) opponent.getAbility().activate(opponent, pokemon, move, null, null, hit, null, null, null, 0, true, AbilityActivation.OpponentTryProtect))) {
                     return new boolean[] {true, true};
                 }
 
@@ -231,7 +231,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction substitute =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == StatusActivation.BeforeHit) {
                 Pokemon user = move.getUser();
 
@@ -286,7 +286,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction countering =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (thisCondition.getCausingMove().compare(Data.get().getMove("counter")) && move.getCategory() == Category.Physical ||
                 thisCondition.getCausingMove().compare(Data.get().getMove("mirror_coat")) && move.getCategory() == Category.Special ||
                 thisCondition.getCausingMove().compare(Data.get().getMove("metal_burst"))) {
@@ -297,7 +297,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction endure =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == StatusActivation.DeductHP) {
                 thisCondition.setCounter(1);
                 return true;
@@ -316,7 +316,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction roost =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (pokemon.hasType(Data.get().getType("flying"))) {
                 pokemon.getType(Data.get().getType("flying")).setSuppressed(false);
             }
@@ -325,7 +325,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction encore =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == StatusActivation.ChangeMove) {
                 if (!move.isZMove() && !move.isZPowered() && !move.compare(Data.get().getMove("struggle"))) {
                     return thisCondition.getAffectedMove();
@@ -343,8 +343,8 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction charge =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
-            if (move.getType(false, false).compare(Data.get().getType("electric"))) {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
+            if (move.getType(false, false, hit).compare(Data.get().getType("electric"))) {
                 pokemon.endVolatileStatus(thisCondition, true);
                 return 2.0;
             }
@@ -352,7 +352,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction focus_break =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (move.getCategory() != Category.Status) {
                 thisCondition.setCounter(1);
             }
@@ -360,17 +360,17 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction ability_removal =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             AbilityActivation abilityActivation = activation == StatusActivation.Start ? AbilityActivation.Removed : AbilityActivation.AbilityUpdate;
 
             if (pokemon.getAbility().shouldActivate(abilityActivation)) {
-                pokemon.getAbility().activate(pokemon, opponent, move, null, null, 0, null, null, null, 0, showMessages, abilityActivation);
+                pokemon.getAbility().activate(pokemon, opponent, move, null, null, hit, null, null, null, 0, showMessages, abilityActivation);
             }
             return null;
         };
 
     public static final StatusConditionEffectFunction taking_aim =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (thisCondition.getCauser() == opponent &&
                 move.getUser() == opponent &&
                 opponent.getVolatileStatus(thisCondition) != null) {
@@ -380,7 +380,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction magic_coat =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (move.getCategory() == Category.Status && move.targetsOpponent() &&
                 !move.hasInherentProperty(InherentProperty.NotReflectable) &&
                 !move.getTemporaryProperties().contains(TemporaryProperty.Reflected)) {
@@ -403,13 +403,13 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction glaive_rush =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             move.addProperty(TemporaryProperty.IgnoresAccuracy);
             return null;
         };
 
     public static final StatusConditionEffectFunction grudge =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (move != null && move.getUser() != pokemon && !move.compare(Data.get().getMove("struggle"))) {
                 move.setCurrentPP(0);
 
@@ -422,7 +422,7 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction power_trick =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             int atkValue = pokemon.getStat(StatName.Atk).getValue();
             int defValue = pokemon.getStat(StatName.Def).getValue();
 
@@ -433,13 +433,13 @@ public class OtherStatusConditionEffects {
         };
 
     public static final StatusConditionEffectFunction center_of_attention =
-        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (Damage.ineffectiveStatus(thisCondition.getCausingMove(), opponent)) {
                 return move.getTargets().getTargets().get(0).convertTarget();
             }
 
             if (move.primaryShouldActivate(MoveEffectActivation.Redirected)) {
-                move.activatePrimary(opponent, pokemon, null, null, 0, null, true, MoveEffectActivation.Redirected);
+                move.activatePrimary(opponent, pokemon, null, null, hit, null, true, MoveEffectActivation.Redirected);
             }
 
             return pokemon;

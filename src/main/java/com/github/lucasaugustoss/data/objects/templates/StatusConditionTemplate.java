@@ -176,18 +176,18 @@ public class StatusConditionTemplate extends Template {
 
     public boolean targetProtected(Pokemon target, Pokemon causer, Move causingMove, boolean showMessages) {
         if (Battle.getWeather(causingMove).shouldActivate(FieldActivation.TryStatus) &&
-            (boolean) Battle.getWeather(causingMove).activate(target, null, null, null, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
+            (boolean) Battle.getWeather(causingMove).activate(target, null, null, null, 0, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
             return true;
         }
 
         if (Battle.getTerrain().shouldActivate(FieldActivation.TryStatus) &&
-            (boolean) Battle.getTerrain().activate(target, null, null, null, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
+            (boolean) Battle.getTerrain().activate(target, null, null, null, 0, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
             return true;
         }
 
         for (FieldCondition condition : Battle.generalField) {
             if (condition.shouldActivate(FieldActivation.TryStatus) &&
-                (boolean) condition.activate(target, null, null, null, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
+                (boolean) condition.activate(target, null, null, null, 0, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
                 return true;
             }
         }
@@ -195,7 +195,7 @@ public class StatusConditionTemplate extends Template {
         for (FieldCondition condition : Battle.teams.get(target.getTeam()).getFieldConditions()) {
             if (target != causer &&
                 condition.shouldActivate(FieldActivation.TryStatus) &&
-                (boolean) condition.activate(target, null, null, null, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
+                (boolean) condition.activate(target, null, null, null, 0, new StatusCondition(this, null, 0, null, null), null, 0, false, showMessages, FieldActivation.TryStatus)) {
                 return true;
             }
         }
@@ -322,7 +322,7 @@ public class StatusConditionTemplate extends Template {
                     }
 
                     if (Arrays.asList(createdCondition.getActivation()).contains(StatusActivation.Start)) {
-                        createdCondition.activate(target, causer, causingMove, null, true, StatusActivation.Start);
+                        createdCondition.activate(target, causer, causingMove, null, 0, true, StatusActivation.Start);
                     }
 
                     if (causer != null && causer != target) {
@@ -353,7 +353,7 @@ public class StatusConditionTemplate extends Template {
 
                 if (repeatedCondition != null) {
                     if (Arrays.asList(repeatedCondition.getActivation()).contains(StatusActivation.Repeat)) {
-                        repeatedCondition.activate(target, null, null, null, true, StatusActivation.Repeat);
+                        repeatedCondition.activate(target, null, null, null, 0, true, StatusActivation.Repeat);
                         return new boolean[] {true, true, true};
                     }
 

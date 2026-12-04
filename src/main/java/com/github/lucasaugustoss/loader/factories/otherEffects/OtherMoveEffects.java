@@ -234,10 +234,10 @@ public class OtherMoveEffects {
                     "Item", target.getItem().getName()
                 ));
 
-                target.getItem().activate(target, user, target, thisMove, damage, showMessages, ItemActivation.ForceUse);
+                target.getItem().activate(target, user, target, thisMove, damage, hit, showMessages, ItemActivation.ForceUse);
 
                 if (target.getItem().shouldActivate(ItemActivation.Consumed)) {
-                    target.getItem().activate(target, user, target, thisMove, damage, showMessages, ItemActivation.Consumed);
+                    target.getItem().activate(target, user, target, thisMove, damage, hit, showMessages, ItemActivation.Consumed);
                 }
             }
             return null;
@@ -320,8 +320,8 @@ public class OtherMoveEffects {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
             double effectivenessMultiplier = 1;
 
-            effectivenessMultiplier *= Damage.superEffective(thisMove, target);
-            effectivenessMultiplier /= Damage.notVeryEffective(thisMove, target);
+            effectivenessMultiplier *= Damage.superEffective(thisMove, target, hit);
+            effectivenessMultiplier /= Damage.notVeryEffective(thisMove, target, hit);
 
             if (effectivenessMultiplier > 1) {
                 return 5461.0/4096.0;
@@ -700,7 +700,7 @@ public class OtherMoveEffects {
 
             for (StatusCondition statusCondition : target.getVolatileStatusList()) {
                 if (Arrays.asList(statusCondition.getActivation()).contains(StatusActivation.TryForceSwitch) &&
-                    !(boolean) statusCondition.activate(target, user, thisMove, damage, showMessages, StatusActivation.TryForceSwitch)) {
+                    !(boolean) statusCondition.activate(target, user, thisMove, damage, hit, showMessages, StatusActivation.TryForceSwitch)) {
                     willSwitch = false;
                     printMessage = false;
                 }
@@ -1034,14 +1034,14 @@ public class OtherMoveEffects {
     public static final MoveEffectFunction[] flying_press = new MoveEffectFunction[] {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
             return new Type[] {
-                thisMove.getType(false, false),
+                thisMove.getType(false, false, hit),
                 new Type(Data.get().getType("flying"), thisMove)
             };
         },
 
         // default
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-            return new Type[] {thisMove.getType(false, false)};
+            return new Type[] {thisMove.getType(false, false, hit)};
         }
     };
 
@@ -1053,14 +1053,14 @@ public class OtherMoveEffects {
 
                     boolean alreadyWeak = false;
                     for (TypeTemplate weakness : newWeaknesses) {
-                        if (weakness.compare(thisMove.getType(false, false))) {
+                        if (weakness.compare(thisMove.getType(false, false, hit))) {
                             alreadyWeak = true;
                             break;
                         }
                     }
 
                     if (!alreadyWeak) {
-                        Type newWeakness = thisMove.getType(false, false);
+                        Type newWeakness = thisMove.getType(false, false, hit);
                         newWeaknesses.add(Data.get().getType(newWeakness.getName().toLowerCase()));
                     }
 
@@ -1075,7 +1075,7 @@ public class OtherMoveEffects {
                     List<TypeTemplate> newResistances = new ArrayList<>(Arrays.asList(type.getNotVeryEffective(null, true)));
 
                     for (TypeTemplate resistance : newResistances) {
-                        if (resistance.compare(thisMove.getType(false, false))) {
+                        if (resistance.compare(thisMove.getType(false, false, hit))) {
                             newResistances.remove(resistance);
                             break;
                         }
@@ -1132,19 +1132,6 @@ public class OtherMoveEffects {
                 user.endVolatileStatus(rechargeCondition, true);
             }
 
-            return null;
-        },
-
-        // default
-        null
-    };
-
-    public static final MoveEffectFunction[] guardian_flame = new MoveEffectFunction[] {
-        (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-            int stages = target.getDamageDealt()/100;
-
-            target.getStat(StatName.Def).change(-stages, thisMove, user, true, false);
-            target.getStat(StatName.SpD).change(-stages, thisMove, user, true, false);
             return null;
         },
 
@@ -1222,7 +1209,7 @@ public class OtherMoveEffects {
                     ineffective = true;
                 }
                 if (Battle.getWeather(testMove).shouldActivate(target, FieldActivation.TryUseMove) &&
-                    !((boolean) Battle.getWeather(testMove).activate(target, user, testMove, null, null, null, 0, false, false, FieldActivation.TryUseMove))) {
+                    !((boolean) Battle.getWeather(testMove).activate(target, user, testMove, null, 0, null, null, 0, false, false, FieldActivation.TryUseMove))) {
                     ineffective = true;
                 }
 
@@ -1445,6 +1432,40 @@ public class OtherMoveEffects {
 
         // default
         null
+    };
+
+    public static final MoveEffectFunction[] noxious_flame = new MoveEffectFunction[] {
+        (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+            if (condition == MoveEffectActivation.ImmunityChecks) {
+                return 2;
+            }
+
+            if (condition == MoveEffectActivation.CallType) {
+                return hit > 0 ? new Type(Data.get().getType("fire"), thisMove) : type;
+            }
+
+            if (condition == MoveEffectActivation.HitImmunity) {
+                Move newMove = new Move(thisMove, user);
+                newMove.setType(type);
+
+                return Battle.successCheckUser(newMove, user, hit, true)[0] &&
+                       Battle.successCheckTarget(newMove, user, target, hit, showMessages)[0];
+            }
+
+            return null;
+        },
+
+        // default
+        (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+            if (condition == MoveEffectActivation.ImmunityChecks) {
+                return 1;
+            } else if (condition == MoveEffectActivation.CallType) {
+                return type;
+            } else if (condition == MoveEffectActivation.HitImmunity) {
+                return false;
+            }
+            return null;
+        }
     };
 
     public static final MoveEffectFunction[] pain_split = new MoveEffectFunction[] {
@@ -2432,7 +2453,7 @@ public class OtherMoveEffects {
 
             // dano fixo não passa por cálculo, então OpponentDamageCalc tem que ser ativado aqui
             if (target.getVolatileStatus(Data.get().getStatusCondition("protection")) != null) {
-                moveDamage *= (double) target.getVolatileStatus(Data.get().getStatusCondition("protection")).activate(target, user, thisMove, new Damage(moveDamage, thisMove, DamageSource.Move), true, StatusActivation.OpponentDamageCalc);
+                moveDamage *= (double) target.getVolatileStatus(Data.get().getStatusCondition("protection")).activate(target, user, thisMove, new Damage(moveDamage, thisMove, DamageSource.Move), 0, true, StatusActivation.OpponentDamageCalc);
             }
 
             return Integer.max(moveDamage, 1);

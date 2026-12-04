@@ -99,8 +99,8 @@ public class OtherAbilityEffects {
 
                     double effectivenessMultiplier = 1;
 
-                    effectivenessMultiplier *= Damage.superEffective(opponentMove, self);
-                    effectivenessMultiplier /= Damage.notVeryEffective(opponentMove, self);
+                    effectivenessMultiplier *= Damage.superEffective(opponentMove, self, hit);
+                    effectivenessMultiplier /= Damage.notVeryEffective(opponentMove, self, hit);
 
                     if (effectivenessMultiplier > 1) {
                         triggered = true;
@@ -363,7 +363,7 @@ public class OtherAbilityEffects {
     public static final AbilityEffectFunction flash_fire =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             if (condition == AbilityActivation.TryHitUser) {
-                if (move.getType(false, false).compare(Data.get().getType("fire")) && move.targetsOpponent()) {
+                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) && move.targetsOpponent()) {
                     if (!thisAbility.persistentIsActive()) {
                         MessageHandler.add(thisAbility.getMessages().getName(), "activate", Map.of(
                             "Pokemon", self.getName(true, false)
@@ -380,7 +380,7 @@ public class OtherAbilityEffects {
             }
 
             if (condition == AbilityActivation.TryHitUserTest) {
-                if (move.getType(false, false).compare(Data.get().getType("fire")) && move.targetsOpponent()) {
+                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) && move.targetsOpponent()) {
                     return false;
                 }
                 return true;
@@ -388,7 +388,7 @@ public class OtherAbilityEffects {
 
             if (condition == AbilityActivation.AttackCalc || condition == AbilityActivation.SpecialAttackCalc) {
                 if (thisAbility.persistentIsActive() &&
-                    move.getType(false, false).compare(Data.get().getType("fire"))) {
+                    move.getType(false, false, hit).compare(Data.get().getType("fire"))) {
                     return 1.5;
                 }
                 return 1.0;
@@ -518,7 +518,7 @@ public class OtherAbilityEffects {
     public static final AbilityEffectFunction protean =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             if (!thisAbility.persistentIsActive()) {
-                Type newType = move.getType(false, false);
+                Type newType = move.getType(false, false, hit);
                 self.setTypes(new Type[] {newType});
 
                 MessageHandler.add(thisAbility.getMessages().getName(), "change type", Map.of(
@@ -883,9 +883,9 @@ public class OtherAbilityEffects {
             boolean sameTypeAsUser = false;
             Type ultimateType = null;
             for (Type userType : self.getTypes()) {
-                if (move.getType(false, false).compare(userType)) {
+                if (move.getType(false, false, hit).compare(userType)) {
                     sameTypeAsUser = true;
-                    ultimateType = move.getType(false, false);
+                    ultimateType = move.getType(false, false, hit);
                     break;
                 }
             }

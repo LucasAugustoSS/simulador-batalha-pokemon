@@ -14,6 +14,7 @@ public interface StatusConditionEffectFunction {
         Pokemon opponent,
         Move move,
         Damage damage,
+        int hit,
         boolean showMessages,
         StatusActivation activation
     );

@@ -228,7 +228,7 @@ public class AbilityEffectFactory {
             if (types.length > 0) {
                 for (TypeTemplate affectedType : types) {
                     if (move != null &&
-                        move.getType(false, false).compare(affectedType)) {
+                        move.getType(false, false, hit).compare(affectedType)) {
                         rightType = true;
                         break;
                     }
@@ -374,7 +374,7 @@ public class AbilityEffectFactory {
             boolean rightType = false;
             if (types.length > 0) {
                 for (TypeTemplate affectedType : types) {
-                    if (move.getType(false, trueTypes).compare(affectedType)) {
+                    if (move.getType(false, trueTypes, hit).compare(affectedType)) {
                         rightType = true;
                         break;
                     }
@@ -481,8 +481,8 @@ public class AbilityEffectFactory {
 
             double effectivenessMultiplier = 1;
 
-            effectivenessMultiplier *= Damage.superEffective(move, opposingPokemon);
-            effectivenessMultiplier /= Damage.notVeryEffective(move, opposingPokemon);
+            effectivenessMultiplier *= Damage.superEffective(move, opposingPokemon, hit);
+            effectivenessMultiplier /= Damage.notVeryEffective(move, opposingPokemon, hit);
 
             boolean willModify;
             switch (modifyDamageType) {
@@ -554,7 +554,7 @@ public class AbilityEffectFactory {
             boolean rightType = false;
             if (types.length > 0) {
                 for (TypeTemplate affectedType : types) {
-                    if (move.getType(false, false).compare(affectedType)) {
+                    if (move.getType(false, false, hit).compare(affectedType)) {
                         rightType = true;
                         break;
                     }
@@ -588,8 +588,8 @@ public class AbilityEffectFactory {
 
                     double effectivenessMultiplier = 1;
 
-                    effectivenessMultiplier *= Damage.superEffective(move, self);
-                    effectivenessMultiplier /= Damage.notVeryEffective(move, self);
+                    effectivenessMultiplier *= Damage.superEffective(move, self, hit);
+                    effectivenessMultiplier /= Damage.notVeryEffective(move, self, hit);
 
                     rightSpecial = effectivenessMultiplier <= 1;
                     break;
@@ -732,7 +732,7 @@ public class AbilityEffectFactory {
 
                     case "hit user":
                         for (TypeTemplate affectedType : types) {
-                            if (move.getType(false, false).compare(affectedType)) {
+                            if (move.getType(false, false, hit).compare(affectedType)) {
                                 rightSpecial = true;
                                 break;
                             }
@@ -1359,7 +1359,7 @@ public class AbilityEffectFactory {
         final MoveType moveType = FactoryTools.convertEnum(dto.moveType, MoveType.class);
 
         return (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            boolean rightType = oldType == null || move.getType(false, true).compare(oldType);
+            boolean rightType = oldType == null || move.getType(false, true, hit).compare(oldType);
             boolean rightMoveType = moveType == null || move.isMoveType(moveType);
 
             if (!rightType || !rightMoveType) {

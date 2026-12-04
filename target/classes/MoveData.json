@@ -5342,27 +5342,6 @@
         "messages": "guard_swap"
     },
 
-    "guardian_flame": {
-        "index": 225,
-        "id": "guardian_flame",
-        "name": "Guardian Flame",
-        "type": "fire",
-        "category": "Special",
-        "PP": 10,
-        "power": 70,
-        "accuracy": 100,
-        "critRatio": 1,
-        "moveTarget": "Normal",
-        "secondaryEffect": [
-            {
-                "type": "other",
-                "effectTarget": "Target",
-                "otherID": "guardian_flame",
-                "activation": ["AfterHit"]
-            }
-        ]
-    },
-
     "guillotine": {
         "index": 226,
         "id": "guillotine",
@@ -8194,6 +8173,32 @@
         },
         "moveTypes": ["Sound"],
         "inherentProperties": ["IgnoresSubstitute"]
+    },
+
+    "noxious_flame": {
+        "index": 225,
+        "id": "noxious_flame",
+        "name": "Noxious Flame",
+        "type": "poison",
+        "category": "Special",
+        "PP": 10,
+        "power": 40,
+        "accuracy": 100,
+        "critRatio": 1,
+        "hits": [2],
+        "moveTarget": "Normal",
+        "primaryEffect": [
+            {
+                "type": "other",
+                "effectTarget": "User",
+                "otherID": "noxious_flame",
+                "activation": [
+                    "ImmunityChecks",
+                    "CallType",
+                    "HitImmunity"
+                ]
+            }
+        ]
     },
 
     "nuzzle": {

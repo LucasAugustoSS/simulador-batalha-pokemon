@@ -38,9 +38,9 @@ public class StatusConditionEffect {
         return condition != null && Arrays.asList(activation).contains(condition);
     }
 
-    public Object activate(StatusCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Damage damage, boolean showMessages, StatusActivation activation) {
+    public Object activate(StatusCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Damage damage, int hit, boolean showMessages, StatusActivation activation) {
         if (effect != null) {
-            return effect.activate(thisCondition, pokemon, opponent, move, damage, showMessages, activation);
+            return effect.activate(thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation);
         }
         return null;
     }

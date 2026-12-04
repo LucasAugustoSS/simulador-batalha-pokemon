@@ -40,9 +40,9 @@ public class FieldConditionEffect {
         return condition != null && Arrays.asList(activation).contains(condition);
     }
 
-    public Object activate(FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) {
+    public Object activate(FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, int hit, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) {
         if (effect != null) {
-            return effect.activate(thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation);
+            return effect.activate(thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation);
         }
         return null;
     }

@@ -62,9 +62,9 @@ public class ItemEffect {
         return true;
     }
 
-    public Object activate(Item item, Pokemon holder, Pokemon user, Pokemon opponent, Move move, Damage damage, boolean showMessages, ItemActivation activation) {
+    public Object activate(Item item, Pokemon holder, Pokemon user, Pokemon opponent, Move move, Damage damage, int hit, boolean showMessages, ItemActivation activation) {
         if (effect != null) {
-            return effect.activate(item, holder, user, opponent, move, damage, showMessages, activation);
+            return effect.activate(item, holder, user, opponent, move, damage, hit, showMessages, activation);
         }
         return null;
     }

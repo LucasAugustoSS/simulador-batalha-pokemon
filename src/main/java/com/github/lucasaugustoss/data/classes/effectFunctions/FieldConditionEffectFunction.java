@@ -15,6 +15,7 @@ public interface FieldConditionEffectFunction {
         Pokemon opponent,
         Move move,
         Type type,
+        int hit,
         StatusCondition statusCondition,
         Stat stat,
         int statChangeStages,
