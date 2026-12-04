@@ -17,6 +17,7 @@ public class MoveEffect {
     private String type;
     private EffectTarget target;
     private int counter;
+    private boolean active;
     private PokemonTemplate exclusiveUser;
     private boolean exclusiveForm;
     private double chance;
@@ -38,6 +39,7 @@ public class MoveEffect {
         this.type = type;
         this.target = target;
         this.counter = counter;
+        this.active = true;
         this.exclusiveUser = exclusiveUser;
         this.exclusiveForm = exclusiveForm;
         this.chance = chance;
@@ -50,6 +52,7 @@ public class MoveEffect {
         this.type = original.type;
         this.target = original.target;
         this.counter = original.counter;
+        this.active = true;
         this.exclusiveUser = original.exclusiveUser;
         this.exclusiveForm = original.exclusiveForm;
         this.chance = original.chance;
@@ -79,6 +82,14 @@ public class MoveEffect {
 
     public void countDown() {
         counter--;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public PokemonTemplate getExclusiveUser() {

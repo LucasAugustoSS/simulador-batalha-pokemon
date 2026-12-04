@@ -174,6 +174,14 @@
         }
     },
 
+    "ally_switch": {
+        "name": "ally_switch",
+        "type": "move",
+        "messages": {
+            "use": "(Pokemon) and (Target) switched places!"
+        }
+    },
+
     "aromatherapy": {
         "name": "aromatherapy",
         "type": "move",
@@ -2091,6 +2099,23 @@
         "messages": {
             "start": "(Pokemon) got covered in sticky candy syrup!",
             "end": "(Pokemon) is no longer covered in syrup!"
+        }
+    },
+
+    "helping_hand": {
+        "name": "helping_hand",
+        "type": "status",
+        "messages": {
+            "start": "(Causer) is ready to help (Pokemon)!"
+        }
+    },
+
+    "center_of_attention": {
+        "name": "center_of_attention",
+        "type": "status",
+        "messages": {
+            "start": "(Pokemon) became the center of attention!",
+            "start Z": "(Pokemon) became the center of attention using its Z-Power!"
         }
     }
 }

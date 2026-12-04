@@ -13,6 +13,7 @@ public enum StatusActivation {
     FailMove,
     Faint,
     PPChange,
+    RedirectMove,
     Repeat,
     Start,
     UseMove,

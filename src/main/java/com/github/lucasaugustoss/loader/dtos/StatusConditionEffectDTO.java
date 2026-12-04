@@ -12,12 +12,13 @@ public class StatusConditionEffectDTO {
     public boolean fatigue;
     public String stealType;
     public String lastTurnEffect;
-    public int modifier;
     public String status;
     public String[] stats;
     public int[] stages;
     public String target;
     public String faintCondition;
+    public int intValue;
+    public double doubleValue;
     public String otherID;
     public String[] activation;
 }

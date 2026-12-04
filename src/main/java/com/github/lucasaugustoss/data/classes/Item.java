@@ -232,12 +232,12 @@ public class Item {
             }
         }
 
-        Pokemon opponent = Battle.getOpposingPokemon(holder.getTeam());
-
-        if (type == ItemType.Berry &&
-            opponent.getAbility().shouldActivate(AbilityActivation.OpponentTryUseBerry) &&
-            !((boolean) opponent.getAbility().activate(opponent, holder, null, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentTryUseBerry))) {
-            return false;
+        for (Pokemon opponent : Battle.getOpposingPokemon(holder.getTeam())) {
+            if (type == ItemType.Berry &&
+                opponent.getAbility().shouldActivate(AbilityActivation.OpponentTryUseBerry) &&
+                !((boolean) opponent.getAbility().activate(opponent, holder, null, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentTryUseBerry))) {
+                return false;
+            }
         }
 
         return true;

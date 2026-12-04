@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.github.lucasaugustoss.data.activationConditions.AbilityActivation;
+import com.github.lucasaugustoss.data.activationConditions.MoveEffectActivation;
 import com.github.lucasaugustoss.data.activationConditions.StatusActivation;
 import com.github.lucasaugustoss.data.classes.Move;
 import com.github.lucasaugustoss.data.classes.Pokemon;
@@ -188,9 +189,11 @@ public class OtherStatusConditionEffects {
                 if (affected &&
                     !move.isZMove() &&
                     (!move.hasInherentProperty(InherentProperty.IgnoresProtection) || thisCondition.getCausingMove().compare(Data.get().getMove("max_guard")))) {
-                    MessageHandler.add(thisCondition.getMessages().getName(), "block move", Map.of(
-                        "Pokemon", pokemon.getName(true, false)
-                    ));
+                    if (showMessages) {
+                        MessageHandler.add(thisCondition.getMessages().getName(), "block move", Map.of(
+                            "Pokemon", pokemon.getName(true, false)
+                        ));
+                    }
 
                     if (thisCondition.getCausingMove().compare(Data.get().getMove("spiky_shield")) &&
                         move.makesContact(false)) {
@@ -205,17 +208,21 @@ public class OtherStatusConditionEffects {
                 }
                 if (move.hasInherentProperty(InherentProperty.BreaksProtection) && !thisCondition.getCausingMove().compare(Data.get().getMove("max_guard"))) {
                     pokemon.endVolatileStatus(thisCondition, true);
-                    MessageHandler.add(move.getMessages().getName(), "break protect", Map.of(
-                        "Target", pokemon.getName(true, false)
-                    ));
+                    if (showMessages) {
+                        MessageHandler.add(move.getMessages().getName(), "break protect", Map.of(
+                            "Target", pokemon.getName(true, false)
+                        ));
+                    }
                 }
                 return new boolean[] {true, true};
             }
             if (activation == StatusActivation.OpponentDamageCalc) {
                 if (affected && move.isZMove()) {
-                    MessageHandler.add(thisCondition.getMessages().getName(), "fail part", Map.of(
-                        "Pokemon", pokemon.getName(true, false)
-                    ));
+                    if (showMessages) {
+                        MessageHandler.add(thisCondition.getMessages().getName(), "fail part", Map.of(
+                            "Pokemon", pokemon.getName(true, false)
+                        ));
+                    }
                     return 0.25;
                 }
                 return 1.0;
@@ -397,12 +404,7 @@ public class OtherStatusConditionEffects {
 
     public static final StatusConditionEffectFunction glaive_rush =
         (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
-            if (activation == StatusActivation.OpponentDamageCalc) {
-                return 2.0;
-            }
-            if (activation == StatusActivation.OpponentHitGuarantee) {
-                move.addProperty(TemporaryProperty.IgnoresAccuracy);
-            }
+            move.addProperty(TemporaryProperty.IgnoresAccuracy);
             return null;
         };
 
@@ -428,5 +430,18 @@ public class OtherStatusConditionEffects {
             pokemon.getStat(StatName.Def).setValue(atkValue);
 
             return null;
+        };
+
+    public static final StatusConditionEffectFunction center_of_attention =
+        (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+            if (Damage.ineffectiveStatus(thisCondition.getCausingMove(), opponent)) {
+                return move.getTargets().getTargets().get(0).convertTarget();
+            }
+
+            if (move.primaryShouldActivate(MoveEffectActivation.Redirected)) {
+                move.activatePrimary(opponent, pokemon, null, null, 0, null, true, MoveEffectActivation.Redirected);
+            }
+
+            return pokemon;
         };
 }

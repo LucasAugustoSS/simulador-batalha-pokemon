@@ -3,6 +3,7 @@ package com.github.lucasaugustoss.data.activationConditions;
 public enum MoveEffectActivation {
 /* MOMENTO */
 
+    ActionEnd,
     AfterCharge,
     AfterHit,
     AfterMove,
@@ -16,8 +17,10 @@ public enum MoveEffectActivation {
     OpponentMove,
     OpponentSwitch,
     PrimarySuccess,
+    Redirected,
     TryActivate,
-    TryUse,
+    TryUseSelf,
+    TryUseTarget,
     TurnStart,
 
 
@@ -38,6 +41,7 @@ public enum MoveEffectActivation {
     CallIneffective,
     CallMoveData,
     CallMoveTarget,
+    CallMoveTargetTrue,
     CallNotVeryEffective,
     CallPower,
     CallSuperEffective,
@@ -53,6 +57,7 @@ public enum MoveEffectActivation {
     HitGuarantee,
     OneHitKOAccuracy,
     Recoil,
+    RedirectTarget,
     TestImmunities,
 
 

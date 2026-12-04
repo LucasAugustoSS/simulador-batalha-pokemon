@@ -9,6 +9,7 @@ public class FieldConditionEffectDTO {
     public String[] moves;
     public String[] moveProperties;
     public String[] modifiers;
+    public String[] doublesModifiers;
     public String modifier;
     public String damageFraction;
     public String stages;

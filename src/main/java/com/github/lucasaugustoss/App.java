@@ -14,11 +14,14 @@ import com.github.lucasaugustoss.data.objects.templates.ItemTemplate;
 import com.github.lucasaugustoss.data.objects.templates.MoveTemplate;
 import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
 import com.github.lucasaugustoss.data.properties.items.ItemCategory;
+import com.github.lucasaugustoss.data.properties.other.BattleFormat;
 import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.simulator.Battle;
 
 public class App {
     private static final Scanner sc = new Scanner(System.in);
+
+    public static BattleFormat format = null;
 
     public static List<Pokemon> playerTeam = new ArrayList<>();
     public static List<Pokemon> opposingTeam = new ArrayList<>();
@@ -33,7 +36,31 @@ public class App {
     public static void main(String[] args) throws Exception {
         Data.get();
 
-        System.out.println("- Your Team -\n");
+        System.out.println("- Format -\n");
+
+        System.out.println("1. Singles");
+        System.out.println("2. Doubles");
+
+        int option;
+        do {
+            System.out.println();
+            option = readOption("> ");
+            switch (option) {
+                case 1:
+                    format = BattleFormat.Singles;
+                    break;
+
+                case 2:
+                    format = BattleFormat.Doubles;
+                    break;
+
+                default:
+                    System.out.println("!- There is no option with this number -!");
+                    break;
+            }
+        } while (option < 1 || option > 2);
+
+        System.out.println("\n- Your Team -\n");
 
         playerTeam = teamBuilder(0);
 
@@ -75,7 +102,7 @@ public class App {
         System.out.println("\n");
 
         battleStarted = true;
-        Battle.start(playerTeam, opposingTeam);
+        Battle.start(playerTeam, opposingTeam, format);
 
         sc.close();
     }
@@ -342,8 +369,8 @@ public class App {
                         int gender;
 
                         System.out.println("\n" + pokemon.getTrueName(false, false) + "'s possible genders:\n");
-                        System.out.println("1- Male");
-                        System.out.println("2- Female");
+                        System.out.println("1. Male");
+                        System.out.println("2. Female");
 
                         do {
                             gender = readOption("\nGender (0 to cancel): ");

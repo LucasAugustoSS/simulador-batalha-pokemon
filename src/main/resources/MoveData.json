@@ -108,7 +108,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["freeze"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -158,7 +158,7 @@
                 "stats": ["Def"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -257,7 +257,7 @@
                 "effectTarget": "User",
                 "otherID": "after_you",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -291,7 +291,7 @@
                 "stats": ["Spe"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -353,10 +353,16 @@
         "moveTarget": "User",
         "primaryEffect": [
             {
-                "type": "doubles_placeholder",
+                "type": "fail_alone",
                 "effectTarget": "User",
+                "activation": ["TryUseSelf"]
+            },
+            {
+                "type": "other",
+                "effectTarget": "User",
+                "otherID": "ally_switch",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -367,7 +373,8 @@
             "stages": [2],
             "activation": ["ZNormal"]
         },
-        "inherentProperties": ["NotSnatchable"]
+        "inherentProperties": ["NotSnatchable"],
+        "messages": "ally_switch"
     },
 
     "amnesia": {
@@ -385,7 +392,7 @@
                 "stats": ["SpD"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -484,7 +491,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["aqua_ring"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -562,7 +569,7 @@
         "primaryEffect": [
             {
                 "type": "other",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "otherID": "remove_status_team",
                 "activation": ["AfterMove"]
             }
@@ -585,10 +592,17 @@
         "moveTarget": "Ally",
         "primaryEffect": [
             {
-                "type": "doubles_placeholder",
+                "type": "fail_alone",
                 "effectTarget": "User",
+                "activation": ["TryUseSelf"]
+            },
+            {
+                "type": "stat_change",
+                "effectTarget": "Target",
+                "stats": ["SpD"],
+                "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -675,7 +689,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["infatuation"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -772,7 +786,7 @@
                 "fieldCondition": "aurora_veil",
                 "fieldConditions": ["snow"],
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -856,7 +870,7 @@
                 "stats": ["Atk"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -962,7 +976,7 @@
                 "stats": ["Atk"],
                 "stages": [12],
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -1143,7 +1157,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["trapped"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -1549,7 +1563,7 @@
                 "stats": ["Atk", "Def"],
                 "stages": [1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -1631,7 +1645,7 @@
                 "stats": ["SpA", "SpD"],
                 "stages": [1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -1656,7 +1670,7 @@
                 "effectTarget": "User",
                 "otherID": "camouflage",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -1731,7 +1745,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["charge"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             },
@@ -1741,7 +1755,7 @@
                 "stats": ["SpD"],
                 "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -1793,7 +1807,7 @@
                 "stats": ["Atk"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -1846,7 +1860,7 @@
                 "stats": ["Atk", "Def", "SpA", "SpD", "Spe"],
                 "stages": [1, 1, 1, 1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -1916,7 +1930,7 @@
                 "stats": ["Atk", "Def", "Acc"],
                 "stages": [1, 1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -1964,7 +1978,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["confusion"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -2014,7 +2028,7 @@
                 "effectTarget": "User",
                 "otherID": "copycat",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -2070,7 +2084,7 @@
                 "stats": ["Def", "SpD"],
                 "stages": [1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -2108,7 +2122,7 @@
                 "modifier": 2,
                 "activation": [
                     "ChangeTarget",
-                    "TryUse",
+                    "TryUseTarget",
                     "FixedDamage"
                 ]
             }
@@ -2281,16 +2295,16 @@
         "type": "ghost",
         "category": "Status",
         "PP": 10,
-        "moveTarget": "Normal",
+        "moveTarget": "User",
         "primaryEffect": [
             {
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "curse",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
-                    "CallMoveTarget",
+                    "CallMoveTargetTrue",
                     "CallEffectTarget"
                 ]
             }
@@ -2360,7 +2374,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["sleep"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -2416,7 +2430,7 @@
                 "stats": ["Def"],
                 "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             },
@@ -2425,7 +2439,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["defense_curl"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -2500,13 +2514,14 @@
                 "effectTarget": "User",
                 "statusConditions": ["destiny_bond"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
         ],
         "zEffect": {
-            "type": "z_doubles_placeholder",
+            "type": "z_status_condition",
+            "statusConditions": ["center_of_attention"],
             "activation": ["ZNormal"]
         },
         "inherentProperties": ["NotSnatchable"]
@@ -2526,7 +2541,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "try_protect",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",
@@ -2620,7 +2635,7 @@
                 "effectTarget": "Target",
                 "otherID": "disable",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -2714,7 +2729,7 @@
                 "counter": 3,
                 "otherID": "future_attack",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove",
                     "DelayedTurnEnd"
                 ]
@@ -2824,7 +2839,7 @@
                 "effectTarget": "User",
                 "pokemonType": "electric",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -2847,7 +2862,7 @@
                 "stats": ["Eva"],
                 "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -2932,7 +2947,7 @@
                 "stats": ["Atk", "Spe"],
                 "stages": [1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -2958,9 +2973,14 @@
         "moveTarget": "Normal",
         "primaryEffect": [
             {
-                "type": "doubles_placeholder",
+                "type": "other",
                 "effectTarget": "User",
-                "activation": ["ChangeTarget"]
+                "otherID": "dragon_darts",
+                "activation": [
+                    "RedirectTarget",
+                    "Redirected",
+                    "ActionEnd"
+                ]
             }
         ]
     },
@@ -3109,7 +3129,7 @@
                 "effectTarget": "User",
                 "statusCondition": "sleep",
                 "target": "opponent",
-                "activation": ["TryUse"]
+                "activation": ["TryUseTarget"]
             },
             {
                 "type": "drain",
@@ -3294,7 +3314,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "electric_terrain",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -3417,7 +3437,7 @@
                 "effectTarget": "Target",
                 "otherID": "encore",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -3471,7 +3491,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "try_protect",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",
@@ -3536,7 +3556,7 @@
                 "effectTarget": "Target",
                 "abilityOwner": "user",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -3751,7 +3771,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "first_turn_only",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             }
         ],
         "secondaryEffect": [
@@ -3780,7 +3800,7 @@
                 "stats": ["SpD"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -3831,7 +3851,7 @@
                 "stats": ["Atk"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -4086,7 +4106,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "first_turn_only",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             }
         ]
     },
@@ -4107,7 +4127,7 @@
                 "type": "ohko",
                 "effectTarget": "User",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "OneHitKOAccuracy",
                     "FixedDamage"
                 ]
@@ -4289,7 +4309,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["frostbite"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -4319,7 +4339,7 @@
                 "stats": ["SpA"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             },
@@ -4328,7 +4348,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["confusion"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -4381,7 +4401,7 @@
                 "effectTarget": "User",
                 "otherID": "fling",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "BeforeMove",
                     "CallPower",
                     "AfterMove",
@@ -4520,7 +4540,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["pumped"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -4572,12 +4592,16 @@
         "moveTarget": "User",
         "primaryEffect": [
             {
-                "type": "doubles_placeholder",
+                "type": "fail_alone",
                 "effectTarget": "User",
-                "activation": [
-                    "TryUse",
-                    "AfterMove"
-                ]
+                "singlesOnly": true,
+                "activation": ["TryUseSelf"]
+            },
+            {
+                "type": "status_condition",
+                "effectTarget": "User",
+                "statusConditions": ["center_of_attention"],
+                "activation": ["AfterMove"]
             }
         ],
         "zEffect": {
@@ -4856,7 +4880,7 @@
                 "counter": 3,
                 "otherID": "future_attack",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove",
                     "DelayedTurnEnd"
                 ]
@@ -4881,7 +4905,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["suppressed_ability"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -5049,7 +5073,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["paralysis"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -5107,7 +5131,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "grassy_terrain",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -5163,7 +5187,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "gravity",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -5192,7 +5216,7 @@
                 "stats": ["Atk"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -5217,11 +5241,16 @@
         "moveTarget": "User",
         "primaryEffect": [
             {
-                "type": "other",
+                "type": "stat_change",
                 "effectTarget": "User",
-                "otherID": "growth",
+                "stats": ["Atk", "SpA"],
+                "stages": [1, 1],
+                "goodFieldConditions": [
+                    "sun",
+                    "desolate_land"
+                ],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -5248,13 +5277,14 @@
                 "effectTarget": "User",
                 "statusConditions": ["grudge"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
         ],
         "zEffect": {
-            "type": "z_doubles_placeholder",
+            "type": "z_status_condition",
+            "statusConditions": ["center_of_attention"],
             "activation": ["ZNormal"]
         },
         "inherentProperties": ["NotSnatchable"]
@@ -5350,7 +5380,7 @@
                 "type": "ohko",
                 "effectTarget": "User",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "OneHitKOAccuracy",
                     "FixedDamage"
                 ]
@@ -5435,7 +5465,7 @@
                 "stats": ["Def"],
                 "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -5551,7 +5581,7 @@
         "primaryEffect": [
             {
                 "type": "other",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "otherID": "remove_status_team",
                 "activation": ["AfterMove"]
             }
@@ -5735,10 +5765,16 @@
         "moveTarget": "Ally",
         "primaryEffect": [
             {
-                "type": "doubles_placeholder",
+                "type": "fail_alone",
                 "effectTarget": "User",
+                "activation": ["TryUseSelf"]
+            },
+            {
+                "type": "status_condition",
+                "effectTarget": "Target",
+                "statusConditions": ["helping_hand"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -5790,7 +5826,7 @@
         "primaryEffect": [
             {
                 "type": "other",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "otherID": "hidden_power",
                 "activation": ["CallTypeStart"]
             }
@@ -5838,7 +5874,7 @@
                 "stats": ["Atk", "Acc"],
                 "stages": [1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -5898,11 +5934,11 @@
         "primaryEffect": [
             {
                 "type": "stat_change",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "stats": ["Atk"],
                 "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -6099,7 +6135,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["sleep"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -6297,7 +6333,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["imprison"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -6422,7 +6458,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["ingrain"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -6450,7 +6486,7 @@
                 "stats": ["Def"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -6578,13 +6614,13 @@
         "primaryEffect": [
             {
                 "type": "heal",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "healFraction": "1/4",
                 "activation": ["AfterMove"]
             },
             {
                 "type": "remove_status",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "activation": ["AfterMove"]
             }
         ],
@@ -6608,7 +6644,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "try_protect",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",
@@ -6690,7 +6726,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["laser_focus"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -6720,7 +6756,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "last_resort",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             }
         ]
     },
@@ -6835,7 +6871,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["seed"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -6863,7 +6899,7 @@
                 "stats": ["Def"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -6910,7 +6946,7 @@
         "primaryEffect": [
             {
                 "type": "heal",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "healFraction": "1/4",
                 "activation": ["AfterMove"]
             }
@@ -6935,7 +6971,7 @@
                 "effectTarget": "User",
                 "fieldCondition": "light_screen",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -6986,7 +7022,7 @@
                 "effectTarget": "Target",
                 "otherID": "lock_on",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -7064,13 +7100,13 @@
         "primaryEffect": [
             {
                 "type": "heal",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "healFraction": "1/4",
                 "activation": ["AfterMove"]
             },
             {
                 "type": "remove_status",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "activation": ["AfterMove"]
             }
         ],
@@ -7182,7 +7218,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "fail_last",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",
@@ -7214,7 +7250,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "magic_room",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -7275,7 +7311,7 @@
                 "effectTarget": "User",
                 "statusConditions": ["magnet_rise"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -7300,7 +7336,7 @@
         "primaryEffect": [
             {
                 "type": "other",
-                "effectTarget": "User",
+                "effectTarget": "Target",
                 "otherID": "magnetic_flux",
                 "activation": ["AfterMove"]
             }
@@ -7349,7 +7385,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["trapped"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -7444,7 +7480,7 @@
                 "stats": ["Atk", "SpA"],
                 "stages": [-2, -2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             },
@@ -7491,7 +7527,7 @@
                 "modifier": 1.5,
                 "activation": [
                     "ChangeTarget",
-                    "TryUse",
+                    "TryUseTarget",
                     "FixedDamage"
                 ]
             }
@@ -7542,7 +7578,7 @@
                 "stats": ["SpD"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -7620,7 +7656,7 @@
                 "effectTarget": "Target",
                 "otherID": "lock_on",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -7658,7 +7694,7 @@
                 "modifier": 2,
                 "activation": [
                     "ChangeTarget",
-                    "TryUse",
+                    "TryUseTarget",
                     "FixedDamage"
                 ]
             }
@@ -7683,7 +7719,7 @@
                 "effectTarget": "User",
                 "fieldCondition": "mist",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -7732,7 +7768,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "misty_terrain",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -8018,7 +8054,7 @@
                 "stats": ["SpA"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -8145,7 +8181,7 @@
                 "stats": ["Atk", "SpA"],
                 "stages": [-1, -1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -8347,7 +8383,7 @@
                 "stats": ["Atk", "SpA"],
                 "stages": [-1, -1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             },
@@ -8430,7 +8466,8 @@
         "inherentProperties": [
             "IgnoresProtection",
             "IgnoresSubstitute"
-        ]
+        ],
+        "messages": "perish_song"
     },
 
     "petal_blizzard": {
@@ -8577,7 +8614,7 @@
                 "stats": ["Atk"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -8676,7 +8713,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["poison"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -8728,7 +8765,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["poison"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -9064,7 +9101,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "try_protect",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",
@@ -9176,7 +9213,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "psychic_terrain",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -9348,14 +9385,14 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "fail_last",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "field_condition",
                 "effectTarget": "User",
                 "fieldCondition": "quick_guard",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             },
@@ -9393,7 +9430,7 @@
                 "stats": ["SpA", "SpD", "Spe"],
                 "stages": [1, 1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -9416,12 +9453,16 @@
         "moveTarget": "User",
         "primaryEffect": [
             {
-                "type": "doubles_placeholder",
+                "type": "fail_alone",
                 "effectTarget": "User",
-                "activation": [
-                    "TryUse",
-                    "AfterMove"
-                ]
+                "singlesOnly": true,
+                "activation": ["TryUseSelf"]
+            },
+            {
+                "type": "status_condition",
+                "effectTarget": "User",
+                "statusConditions": ["center_of_attention"],
+                "activation": ["AfterMove"]
             }
         ],
         "zEffect": {
@@ -9472,7 +9513,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "rain",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -9604,7 +9645,7 @@
                 "effectTarget": "User",
                 "otherID": "recycle",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -9632,7 +9673,7 @@
                 "effectTarget": "User",
                 "fieldCondition": "reflect",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -9659,7 +9700,7 @@
                 "effectTarget": "User",
                 "otherID": "reflect_type",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -9721,7 +9762,7 @@
                 "effectTarget": "User",
                 "otherID": "rest",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -9822,7 +9863,7 @@
                 "effectTarget": "User",
                 "otherID": "revival_blessing",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -9849,7 +9890,10 @@
                 "type": "other",
                 "effectTarget": "Target",
                 "otherID": "force_switch",
-                "activation": ["AfterMove"]
+                "activation": [
+                    "TryUseTarget",
+                    "AfterMove"
+                ]
             }
         ],
         "zEffect": {
@@ -9918,7 +9962,7 @@
                 "stats": ["Spe"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10024,7 +10068,7 @@
                 "effectTarget": "User",
                 "abilityOwner": "opponent",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10197,7 +10241,7 @@
                 "effectTarget": "User",
                 "fieldCondition": "safeguard",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -10226,7 +10270,7 @@
                 "stats": ["Acc"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10307,7 +10351,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "sand",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -10363,7 +10407,7 @@
                 "stats": ["Spe"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10406,7 +10450,7 @@
                 "stats": ["Def"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10713,7 +10757,7 @@
                 "effectTarget": "User",
                 "otherID": "shed_tail",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove",
                     "DelayedSwitch"
                 ]
@@ -10745,7 +10789,7 @@
                 "effectTarget": "User",
                 "specialOHKO": "sheer_cold",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "OneHitKOAccuracy",
                     "FixedDamage"
                 ]
@@ -10769,7 +10813,7 @@
                 "stats": ["Def", "SpD", "Atk", "SpA", "Spe"],
                 "stages": [-1, -1, 2, 2, 2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10795,7 +10839,7 @@
                 "stats": ["Def"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10823,7 +10867,7 @@
                 "stats": ["Spe", "Atk"],
                 "stages": [2, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10907,7 +10951,7 @@
                 "effectTarget": "Target",
                 "ability": "simple",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -10935,7 +10979,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["sleep"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -10965,7 +11009,7 @@
                 "effectTarget": "Target",
                 "otherID": "skill_swap",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -11141,7 +11185,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["sleep"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -11261,7 +11305,7 @@
                 "stats": ["Acc"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -11334,7 +11378,8 @@
         "power": 80,
         "accuracy": 100,
         "critRatio": 2,
-        "moveTarget": "Normal"
+        "moveTarget": "Normal",
+        "inherentProperties": ["NotRedirectable"]
     },
 
     "snore": {
@@ -11354,7 +11399,7 @@
                 "effectTarget": "User",
                 "statusCondition": "sleep",
                 "target": "user",
-                "activation": ["TryUse"]
+                "activation": ["TryUseTarget"]
             }
         ],
         "secondaryEffect": [
@@ -11387,7 +11432,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "snow",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -11415,7 +11460,7 @@
                 "effectTarget": "Target",
                 "otherID": "soak",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -11566,7 +11611,7 @@
                 "effectTarget": "Target",
                 "fieldCondition": "spikes",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -11593,7 +11638,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "try_protect",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",
@@ -11657,7 +11702,7 @@
                 "effectTarget": "Target",
                 "ppAmount": 4,
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -11710,7 +11755,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["sleep"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -11773,7 +11818,7 @@
                 "effectTarget": "Target",
                 "fieldCondition": "stealth_rock",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -11826,7 +11871,7 @@
                 "effectTarget": "Target",
                 "fieldCondition": "sticky_web",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -11935,7 +11980,7 @@
                 "effectTarget": "Target",
                 "otherID": "strength_sap",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -11964,7 +12009,7 @@
                 "stats": ["Spe"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12050,7 +12095,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["paralysis"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -12079,7 +12124,7 @@
                 "effectTarget": "User",
                 "otherID": "substitute",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -12108,7 +12153,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "fail_no_attack",
-                "activation": ["TryUse"]
+                "activation": ["TryUseTarget"]
             }
         ]
     },
@@ -12127,7 +12172,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "sun",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -12215,7 +12260,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["confusion"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -12276,7 +12321,7 @@
                 "stats": ["Atk"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             },
@@ -12285,7 +12330,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["confusion"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12311,7 +12356,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["confusion"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -12341,7 +12386,7 @@
                 "stats": ["Eva"],
                 "stages": [-2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12381,7 +12426,7 @@
                 "effectTarget": "Target",
                 "otherID": "swap_items",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12411,7 +12456,7 @@
                 "stats": ["Atk"],
                 "stages": [2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12507,7 +12552,7 @@
                 "stats": ["SpA"],
                 "stages": [3],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12550,7 +12595,7 @@
                 "stats": ["Def"],
                 "stages": [-1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12577,7 +12622,7 @@
                 "effectTarget": "User",
                 "fieldCondition": "tailwind",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -12657,7 +12702,7 @@
                 "effectTarget": "Target",
                 "otherID": "taunt",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12686,7 +12731,7 @@
                 "stats": ["Atk", "SpA"],
                 "stages": [-1, -1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -12736,7 +12781,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["confusion"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -13054,7 +13099,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["paralysis"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -13130,7 +13175,7 @@
                 "stats": ["Atk", "Def"],
                 "stages": [-1, -1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -13224,7 +13269,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["torment"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -13259,7 +13304,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["bad_poison"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -13344,7 +13389,7 @@
                 "effectTarget": "Target",
                 "otherID": "swap_items",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -13374,7 +13419,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "trick_room",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -13605,7 +13650,6 @@
         "power": 70,
         "accuracy": 100,
         "critRatio": 1,
-        "contact": false,
         "moveTarget": "Normal",
         "primaryEffect": [
             {
@@ -13811,7 +13855,10 @@
                 "type": "other",
                 "effectTarget": "Target",
                 "otherID": "force_switch",
-                "activation": ["AfterMove"]
+                "activation": [
+                    "TryUseTarget",
+                    "AfterMove"
+                ]
             }
         ],
         "zEffect": {
@@ -13856,14 +13903,14 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "fail_last",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "field_condition",
                 "effectTarget": "User",
                 "fieldCondition": "wide_guard",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             },
@@ -13969,7 +14016,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["burn"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove",
                     "TestImmunities"
                 ]
@@ -14042,7 +14089,7 @@
                 "stats": ["Def"],
                 "stages": [1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -14069,7 +14116,7 @@
                 "effectTarget": "All",
                 "fieldCondition": "wonder_room",
                 "activation": [
-                    "TryUse",
+                    "TryUseSelf",
                     "AfterMove"
                 ]
             }
@@ -14121,7 +14168,7 @@
                 "stats": ["Atk", "SpA"],
                 "stages": [1, 1],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -14149,7 +14196,7 @@
                 "effectTarget": "Target",
                 "ability": "insomnia",
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -14214,7 +14261,7 @@
                 "effectTarget": "Target",
                 "statusConditions": ["drowsiness"],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -14580,7 +14627,7 @@
                 "stats": ["Atk", "Def", "SpA", "SpD", "Spe"],
                 "stages": [2, 2, 2, 2, 2],
                 "activation": [
-                    "TryUse",
+                    "TryUseTarget",
                     "AfterMove"
                 ]
             }
@@ -14781,7 +14828,7 @@
                 "type": "other",
                 "effectTarget": "User",
                 "otherID": "try_protect",
-                "activation": ["TryUse"]
+                "activation": ["TryUseSelf"]
             },
             {
                 "type": "status_condition",

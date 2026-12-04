@@ -1,5 +1,6 @@
 package com.github.lucasaugustoss.loader.factories;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,7 @@ import com.github.lucasaugustoss.loader.factories.otherEffects.OtherAbilityEffec
 import com.github.lucasaugustoss.loader.factories.tools.FactoryTools;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
+import com.github.lucasaugustoss.simulator.teams.Team;
 
 public class AbilityEffectFactory {
     public static AbilityEffect buildEffect(
@@ -192,13 +194,13 @@ public class AbilityEffectFactory {
 
             MessageHandler.add(thisAbility.getMessages().getName(), key, Map.of(
                 "Pokemon", self.getName(true, false),
-                "Team", String.valueOf(opponent.getTeam())
+                "Team", opponent != null ? String.valueOf(opponent.getTeam()) : ""
             ));
 
             if (otherAbility != null) {
                 MessageHandler.add(otherAbility.getMessages().getName(), key, Map.of(
                     "Pokemon", self.getName(true, false),
-                    "Team", String.valueOf(opponent.getTeam())
+                    "Team", opponent != null ? String.valueOf(opponent.getTeam()) : ""
                 ));
             }
 
@@ -274,7 +276,7 @@ public class AbilityEffectFactory {
                         }
                     }
 
-                    for (FieldCondition field : Battle.teamFields.get(self.getTeam())) {
+                    for (FieldCondition field : Battle.teams.get(self.getTeam()).getFieldConditions()) {
                         if (field.compare(affectedField)) {
                             rightField = true;
                             break;
@@ -415,7 +417,7 @@ public class AbilityEffectFactory {
                         }
                     }
 
-                    for (FieldCondition field : Battle.teamFields.get(self.getTeam())) {
+                    for (FieldCondition field : Battle.teams.get(self.getTeam()).getFieldConditions()) {
                         if (field.compare(affectedField)) {
                             rightField = true;
                             break;
@@ -434,7 +436,7 @@ public class AbilityEffectFactory {
                     break;
 
                 case "technician":
-                    rightSpecial = move.getPower(false, true, 0) <= 60;
+                    rightSpecial = move.getPower(false, true, opponent, 0) <= 60;
                     break;
 
                 case "contact":
@@ -451,9 +453,14 @@ public class AbilityEffectFactory {
             }
 
             if (aura) {
-                // TODO mudar para verificar todos os Pokémon em doubles
-                boolean auraBreak = opponent.getAbility().compare(abilityMap.get("aura_break")) &&
-                                    opponent.getAbility().shouldActivate(null);
+                boolean auraBreak = false;
+                for (Pokemon pokemon : Battle.getAllActivePokemon(self)) {
+                    if (pokemon.getAbility().compare(abilityMap.get("aura_break")) &&
+                        pokemon.getAbility().shouldActivate(null)) {
+                        auraBreak = true;
+                        break;
+                    }
+                }
 
                 if (auraBreak) {
                     return 1/modifier;
@@ -669,113 +676,120 @@ public class AbilityEffectFactory {
                 return null;
             }
 
-            Pokemon targetPokemon = target.equals("self") ? self : opponent;
-
-            boolean rightField = false;
-            if (fieldConditions.length > 0) {
-                for (FieldConditionTemplate affectedField : fieldConditions) {
-                    if (Battle.getWeather(move).compare(affectedField)) {
-                        rightField = true;
-                        break;
-                    }
-
-                    if (Battle.getTerrain().compare(affectedField)) {
-                        rightField = true;
-                        break;
-                    }
-
-                    for (FieldCondition field : Battle.generalField) {
-                        if (field.compare(affectedField)) {
-                            rightField = true;
-                            break;
-                        }
-                    }
-
-                    for (FieldCondition field : Battle.teamFields.get(self.getTeam())) {
-                        if (field.compare(affectedField)) {
-                            rightField = true;
-                            break;
-                        }
-                    }
-                }
+            List<Pokemon> affectedPokemon = new ArrayList<>();
+            if (target.equals("self")) {
+                affectedPokemon.add(self);
             } else {
-                rightField = true;
+                affectedPokemon.addAll(Battle.getOpposingPokemon(self.getTeam()));
             }
 
-            boolean rightSpecial = false;
-            switch (statChangeCondition) {
-                case "pinch":
-                    rightSpecial = targetPokemon.getCurrentHP() <= targetPokemon.getHP()/2.0 &&
-                                   targetPokemon.getCurrentHP() + damage.amount >= targetPokemon.getHP()/2.0;
-                    break;
-
-                case "stat drop":
-                    rightSpecial = statChangeStages < 0;
-                    break;
-
-                case "contact":
-                    rightSpecial = move.makesContact(false);
-                    break;
-
-                case "hit user":
-                    for (TypeTemplate affectedType : types) {
-                        if (move.getType(false, false).compare(affectedType)) {
-                            rightSpecial = true;
-                            break;
-                        }
-                    }
-                    break;
-
-                case "field start":
+            for (Pokemon targetPokemon : Battle.orderPokemon(affectedPokemon)) {
+                boolean rightField = false;
+                if (fieldConditions.length > 0) {
                     for (FieldConditionTemplate affectedField : fieldConditions) {
-                        if (fieldCondition.compare(affectedField)) {
-                            rightSpecial = true;
+                        if (Battle.getWeather(move).compare(affectedField)) {
+                            rightField = true;
                             break;
                         }
+
+                        if (Battle.getTerrain().compare(affectedField)) {
+                            rightField = true;
+                            break;
+                        }
+
+                        for (FieldCondition field : Battle.generalField) {
+                            if (field.compare(affectedField)) {
+                                rightField = true;
+                                break;
+                            }
+                        }
+
+                        for (FieldCondition field : Battle.teams.get(self.getTeam()).getFieldConditions()) {
+                            if (field.compare(affectedField)) {
+                                rightField = true;
+                                break;
+                            }
+                        }
                     }
-                    break;
+                } else {
+                    rightField = true;
+                }
 
-                default:
-                    rightSpecial = true;
-                    break;
-            }
+                boolean rightSpecial = false;
+                switch (statChangeCondition) {
+                    case "pinch":
+                        rightSpecial = targetPokemon.getCurrentHP() <= targetPokemon.getHP()/2.0 &&
+                                    targetPokemon.getCurrentHP() + damage.amount >= targetPokemon.getHP()/2.0;
+                        break;
 
-            boolean intimidateNotBlocked = false;
-            if (intimidate) {
-                if (targetPokemon.getAbility().shouldActivate(AbilityActivation.TryIntimidate) &&
-                    !(boolean) targetPokemon.getAbility().activate(targetPokemon, self, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, AbilityActivation.TryIntimidate)) {
-                    MessageHandler.add(thisAbility.getMessages().getName(), "fail ability", Map.of(
-                        "Pokemon", targetPokemon.getName(true, false),
-                        "Ability", targetPokemon.getAbility().getName()
-                    ));
+                    case "stat drop":
+                        rightSpecial = statChangeStages < 0;
+                        break;
+
+                    case "contact":
+                        rightSpecial = move.makesContact(false);
+                        break;
+
+                    case "hit user":
+                        for (TypeTemplate affectedType : types) {
+                            if (move.getType(false, false).compare(affectedType)) {
+                                rightSpecial = true;
+                                break;
+                            }
+                        }
+                        break;
+
+                    case "field start":
+                        for (FieldConditionTemplate affectedField : fieldConditions) {
+                            if (fieldCondition.compare(affectedField)) {
+                                rightSpecial = true;
+                                break;
+                            }
+                        }
+                        break;
+
+                    default:
+                        rightSpecial = true;
+                        break;
+                }
+
+                boolean intimidateNotBlocked = false;
+                if (intimidate) {
+                    if (targetPokemon.getAbility().shouldActivate(AbilityActivation.TryIntimidate) &&
+                        !(boolean) targetPokemon.getAbility().activate(targetPokemon, self, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, AbilityActivation.TryIntimidate)) {
+                        MessageHandler.add(thisAbility.getMessages().getName(), "fail ability", Map.of(
+                            "Pokemon", targetPokemon.getName(true, false),
+                            "Ability", targetPokemon.getAbility().getName()
+                        ));
+                    } else {
+                        intimidateNotBlocked = true;
+                    }
                 } else {
                     intimidateNotBlocked = true;
                 }
-            } else {
-                intimidateNotBlocked = true;
-            }
 
-            if (rightField && rightSpecial && intimidateNotBlocked) {
-                for (int i = 0; i < stats.length; i++) {
-                    StatName changedStat = stats[i];
-                    int changeStages = stages[i];
+                if (rightField && rightSpecial && intimidateNotBlocked) {
+                    for (int i = 0; i < stats.length; i++) {
+                        StatName changedStat = stats[i];
+                        int changeStages = stages[i];
 
-                    Ability printedAbility = otherAbility != null ?
-                        new Ability(otherAbility, true, thisAbility.getPokemon()) : thisAbility;
+                        Ability printedAbility = otherAbility != null ?
+                            new Ability(otherAbility, true, thisAbility.getPokemon()) : thisAbility;
 
-                    targetPokemon.getStat(changedStat).change(
-                        changeStages,
-                        printedAbility,
-                        self,
-                        true,
-                        false
-                    );
+                        targetPokemon.getStat(changedStat).change(
+                            changeStages,
+                            printedAbility,
+                            self,
+                            true,
+                            false
+                        );
+                    }
                 }
-            }
 
-            if (intimidate) {
-                if (targetPokemon.getAbility().shouldActivate(AbilityActivation.Intimidated)) {
-                    targetPokemon.getAbility().activate(targetPokemon, self, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, AbilityActivation.Intimidated);
+                if (intimidate) {
+                    if (targetPokemon.getAbility().shouldActivate(AbilityActivation.Intimidated)) {
+                        targetPokemon.getAbility().activate(targetPokemon, self, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, AbilityActivation.Intimidated);
+                    }
                 }
             }
 
@@ -863,7 +877,7 @@ public class AbilityEffectFactory {
                             }
                         }
 
-                        for (FieldCondition field : Battle.teamFields.get(self.getTeam())) {
+                        for (FieldCondition field : Battle.teams.get(self.getTeam()).getFieldConditions()) {
                             if (field.compare(affectedField)) {
                                 rightField = true;
                                 break;
@@ -969,11 +983,16 @@ public class AbilityEffectFactory {
             }
 
             if (condition == AbilityActivation.SwitchOut || condition == AbilityActivation.Removed || condition == AbilityActivation.FaintUser) {
-                if (Battle.getTrueWeather().compare(weather) &&
-                    (
-                        !Battle.getActivePokemon(1).getAbility().compare(thisAbility) ||
-                        !Battle.getActivePokemon(1).getAbility().shouldActivate(null)
-                    )) {
+                boolean otherHasAbility = false;
+                for (Pokemon other : Battle.getAllActivePokemon(self)) {
+                    if (other.getAbility().compare(thisAbility) &&
+                        other.getAbility().shouldActivate(null)) {
+                        otherHasAbility = true;
+                        break;
+                    }
+                }
+
+                if (Battle.getTrueWeather().compare(weather) && !otherHasAbility) {
                     Battle.getTrueWeather().end();
                 }
             }
@@ -1069,9 +1088,9 @@ public class AbilityEffectFactory {
             }
 
             if (Arrays.asList(fieldTypes).contains("team_fields")) {
-                for (List<FieldCondition> field : Battle.teamFields) {
-                    for (FieldCondition activeCondition : field) {
-                        activeCondition.end(field);
+                for (Team team : Battle.teams) {
+                    for (FieldCondition activeCondition : team.getFieldConditions()) {
+                        activeCondition.end(team);
                     }
                 }
             }
@@ -1092,84 +1111,95 @@ public class AbilityEffectFactory {
         final String specialCondition = dto.specialCondition != null ? dto.specialCondition : "";
 
         return (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            Pokemon targetPokemon = target.equals("self") ? self : opponent;
+            List<Pokemon> targets = new ArrayList<>();
+            if (target.equals("self")) {
+                targets.add(self);
+            } else {
+                if (opponent != null) {
+                    targets.add(opponent);
+                } else {
+                    targets.addAll(Battle.getOpposingPokemon(self.getTeam()));
+                }
+            }
 
-            boolean rightStatus = false;
-            if (statusConditions.length > 0) {
-                for (StatusConditionTemplate affectedStatus : statusConditions) {
-                    if (targetPokemon.getNonVolatileStatus().compare(affectedStatus)) {
-                        rightStatus = true;
-                        break;
-                    }
-
-                    for (StatusCondition volatileCondition : targetPokemon.getVolatileStatusList()) {
-                        if (volatileCondition.compare(affectedStatus)) {
+            for (Pokemon targetPokemon : targets) {
+                boolean rightStatus = false;
+                if (statusConditions.length > 0) {
+                    for (StatusConditionTemplate affectedStatus : statusConditions) {
+                        if (targetPokemon.getNonVolatileStatus().compare(affectedStatus)) {
                             rightStatus = true;
                             break;
                         }
+
+                        for (StatusCondition volatileCondition : targetPokemon.getVolatileStatusList()) {
+                            if (volatileCondition.compare(affectedStatus)) {
+                                rightStatus = true;
+                                break;
+                            }
+                        }
                     }
+                } else {
+                    rightStatus = true;
                 }
-            } else {
-                rightStatus = true;
-            }
 
-            boolean rightField = false;
-            if (fieldConditions.length > 0) {
-                for (FieldConditionTemplate affectedField : fieldConditions) {
-                    if (Battle.getWeather(null).compare(affectedField)) {
-                        rightField = true;
-                        break;
-                    }
-
-                    if (Battle.getTerrain().compare(affectedField)) {
-                        rightField = true;
-                        break;
-                    }
-
-                    for (FieldCondition field : Battle.generalField) {
-                        if (field.compare(affectedField)) {
+                boolean rightField = false;
+                if (fieldConditions.length > 0) {
+                    for (FieldConditionTemplate affectedField : fieldConditions) {
+                        if (Battle.getWeather(null).compare(affectedField)) {
                             rightField = true;
                             break;
                         }
-                    }
 
-                    for (FieldCondition field : Battle.teamFields.get(targetPokemon.getTeam())) {
-                        if (field.compare(affectedField)) {
+                        if (Battle.getTerrain().compare(affectedField)) {
                             rightField = true;
                             break;
                         }
+
+                        for (FieldCondition field : Battle.generalField) {
+                            if (field.compare(affectedField)) {
+                                rightField = true;
+                                break;
+                            }
+                        }
+
+                        for (FieldCondition field : Battle.teams.get(targetPokemon.getTeam()).getFieldConditions()) {
+                            if (field.compare(affectedField)) {
+                                rightField = true;
+                                break;
+                            }
+                        }
                     }
+                } else {
+                    rightField = true;
                 }
-            } else {
-                rightField = true;
+
+                boolean rightSpecial = false;
+                switch (specialCondition) {
+                    case "contact":
+                        rightSpecial = move.makesContact(false);
+                        break;
+
+                    default:
+                        rightSpecial = true;
+                        break;
+                }
+
+                if (!rightStatus || !rightField || !rightSpecial) {
+                    return null;
+                }
+
+                int chipDamage = (int) Math.floor(targetPokemon.getHP()*damageValue);
+                chipDamage = Integer.max(chipDamage, 1);
+
+                MessageStorage message = new MessageStorage(
+                    thisAbility.getMessages().getName(), "chip damage", Map.of(
+                        "Pokemon", targetPokemon.getName(true, false),
+                        "Causer", self.getName(true, false)
+                    )
+                );
+
+                Damage.indirectDamage(targetPokemon, self, chipDamage, 0, DamageSource.StatusCondition, thisAbility, message);
             }
-
-            boolean rightSpecial = false;
-            switch (specialCondition) {
-                case "contact":
-                    rightSpecial = move.makesContact(false);
-                    break;
-
-                default:
-                    rightSpecial = true;
-                    break;
-            }
-
-            if (!rightStatus || !rightField || !rightSpecial) {
-                return null;
-            }
-
-            int chipDamage = (int) Math.floor(targetPokemon.getHP()*damageValue);
-            chipDamage = Integer.max(chipDamage, 1);
-
-            MessageStorage message = new MessageStorage(
-                thisAbility.getMessages().getName(), "chip damage", Map.of(
-                    "Pokemon", targetPokemon.getName(true, false),
-                    "Causer", self.getName(true, false)
-                )
-            );
-
-            Damage.indirectDamage(targetPokemon, self, chipDamage, 0, DamageSource.StatusCondition, thisAbility, message);
 
             return null;
         };
@@ -1204,7 +1234,7 @@ public class AbilityEffectFactory {
                         }
                     }
 
-                    for (FieldCondition field : Battle.teamFields.get(self.getTeam())) {
+                    for (FieldCondition field : Battle.teams.get(self.getTeam()).getFieldConditions()) {
                         if (field.compare(affectedField)) {
                             rightField = true;
                             break;
@@ -1260,7 +1290,7 @@ public class AbilityEffectFactory {
                         }
                     }
 
-                    for (FieldCondition field : Battle.teamFields.get(self.getTeam())) {
+                    for (FieldCondition field : Battle.teams.get(self.getTeam()).getFieldConditions()) {
                         if (field.compare(affectedField)) {
                             rightField = true;
                             break;

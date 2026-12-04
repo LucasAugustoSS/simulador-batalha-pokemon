@@ -6,7 +6,8 @@ import com.github.lucasaugustoss.data.classes.Pokemon;
 public class Action {
     public Move move;
     public Pokemon user;
-    public Pokemon target;
+    public ActionTargetList targets;
+    public int switchIndex;
 
     public int priorityBracket;
     public int actionSpeed;
@@ -21,7 +22,21 @@ public class Action {
     public Action(Move move, Pokemon user, Pokemon target) {
         this.move = move;
         this.user = user;
-        this.target = target;
+        this.targets = new ActionTargetList(
+            new ActionTarget(target)
+        );
+    }
+
+    public Action(Move move, Pokemon user, ActionTargetList targets) {
+        this.move = move;
+        this.user = user;
+        this.targets = targets;
+    }
+
+    public Action(Move move, Pokemon user, int switchIndex) {
+        this.move = move;
+        this.user = user;
+        this.switchIndex = switchIndex;
     }
 
     public void tether(Action actionBefore) {

@@ -18,6 +18,7 @@ import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
 import com.github.lucasaugustoss.data.properties.moves.*;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
+import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
 public class Move {
     private MoveTemplate template;
@@ -43,6 +44,7 @@ public class Move {
     private int[] hits;
     private boolean multiHitAccuracy;
     private MoveTarget moveTarget;
+    private MoveTarget currentMoveTarget;
 
     private MoveEffect[] primaryEffects;
     private MoveEffect[] secondaryEffects;
@@ -61,7 +63,8 @@ public class Move {
     private boolean used;
     private int consecutiveUses;
 
-    private Pokemon target;
+    private ActionTargetList targets;
+    private ActionTargetList selectedTargets;
 
     public Move( // create
         MoveTemplate template, Pokemon user
@@ -86,6 +89,7 @@ public class Move {
         this.hits = template.getHits();
         this.multiHitAccuracy = template.multiHitIsAccuracy();
         this.moveTarget = template.getMoveTarget();
+        this.currentMoveTarget = moveTarget;
         this.moveTypes = template.getMoveTypes();
         this.inherentProperties = template.getInherentProperties();
         this.temporaryProperties = new ArrayList<>();
@@ -137,6 +141,7 @@ public class Move {
         this.hits = template.getHits();
         this.multiHitAccuracy = template.multiHitIsAccuracy();
         this.moveTarget = template.getMoveTarget();
+        this.currentMoveTarget = moveTarget;
         this.moveTypes = template.getMoveTypes();
         this.inherentProperties = template.getInherentProperties();
         this.temporaryProperties = new ArrayList<>();
@@ -205,6 +210,7 @@ public class Move {
         this.hits = original.hits;
         this.multiHitAccuracy = original.multiHitAccuracy;
         this.moveTarget = original.moveTarget;
+        this.currentMoveTarget = moveTarget;
         this.moveTypes = original.moveTypes;
         this.inherentProperties = original.inherentProperties;
         this.temporaryProperties = new ArrayList<>();
@@ -253,6 +259,7 @@ public class Move {
         this.hits = original.hits;
         this.multiHitAccuracy = original.multiHitAccuracy;
         this.moveTarget = original.moveTarget;
+        this.currentMoveTarget = moveTarget;
         this.moveTypes = original.moveTypes;
         this.inherentProperties = original.inherentProperties;
         this.temporaryProperties = new ArrayList<>();
@@ -402,23 +409,23 @@ public class Move {
 
         if (!zMoveConversion) {
             if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.CallType)) {
-                currentType = new Type((Type) activatePrimary(user, target, currentType, null, 0, null, true, MoveEffectActivation.CallType), this);
+                currentType = new Type((Type) activatePrimary(user, null, currentType, null, 0, null, true, MoveEffectActivation.CallType), this);
             }
 
             if (!ignoreAbility) {
                 if (Arrays.asList(user.getAbility().getConditions()).contains(AbilityActivation.CallMoveType)) {
-                    currentType = new Type((Type) user.getAbility().activate(user, target, this, currentType, null, 0, null, null, null, 0, true, AbilityActivation.CallMoveType), this);
+                    currentType = new Type((Type) user.getAbility().activate(user, null, this, currentType, null, 0, null, null, null, 0, true, AbilityActivation.CallMoveType), this);
                 }
             }
         } else {
             if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.ZCallType)) {
-                currentType = new Type((Type) activatePrimary(user, target, currentType, null, 0, null, true, MoveEffectActivation.ZCallType), this);
+                currentType = new Type((Type) activatePrimary(user, null, currentType, null, 0, null, true, MoveEffectActivation.ZCallType), this);
             }
         }
 
         for (FieldCondition condition : Battle.generalField) {
             if (condition.shouldActivate(FieldActivation.CallType)) {
-                currentType = new Type((Type) condition.activate(user, target, this, currentType, null, null, 0, false, true, FieldActivation.CallType), this);
+                currentType = new Type((Type) condition.activate(user, null, this, currentType, null, null, 0, false, true, FieldActivation.CallType), this);
             }
         }
 
@@ -492,34 +499,33 @@ public class Move {
         }
     }
 
-    public double getPower(boolean truePower, boolean unmodified, int hit) {
+    public double getPower(boolean truePower, boolean unmodified, Pokemon target, int hit) {
         double power = this.power;
-
-        Pokemon opponent = Battle.getOpposingPokemon(user.getTeam());
 
         if (!truePower) {
             if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.CallPower)) {
-                power = (double) activatePrimary(user, opponent, null, null, hit, null, true, MoveEffectActivation.CallPower);
+                power = (double) activatePrimary(user, target, null, null, hit, null, true, MoveEffectActivation.CallPower);
             }
         }
 
         if (!unmodified) {
             if (user.getAbility().shouldActivate(AbilityActivation.UserPowerCalc)) {
-                power *= (double) user.getAbility().activate(user, opponent, this, null, null, 0, null, null, null, 0, true, AbilityActivation.UserPowerCalc);
+                power *= (double) user.getAbility().activate(user, target, this, null, null, 0, null, null, null, 0, true, AbilityActivation.UserPowerCalc);
             }
-            if (opponent.getAbility().shouldActivate(this, AbilityActivation.OpponentPowerCalc)) {
-                power *= (double) opponent.getAbility().activate(opponent, user, this, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentPowerCalc);
-            }
-            if (user.getAbility().shouldActivate(AbilityActivation.AnyPowerCalc)) {
-                power *= (double) user.getAbility().activate(user, opponent, this, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyPowerCalc);
-            }
-            if (!opponent.getAbility().compare(user.getAbility()) &&
-                opponent.getAbility().shouldActivate(this, AbilityActivation.AnyPowerCalc)) {
-                power *= (double) opponent.getAbility().activate(opponent, user, this, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyPowerCalc);
+
+            double modifier;
+            for (Pokemon pokemon : Battle.orderActivePokemonList()) {
+                if (pokemon.getAbility().shouldActivate(AbilityActivation.AnyPowerCalc)) {
+                    modifier = (double) pokemon.getAbility().activate(pokemon, null, this, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyPowerCalc);
+                    if (modifier != 1.0) {
+                        power *= modifier;
+                        break;
+                    }
+                }
             }
 
             if (user.getItem().shouldActivate(ItemActivation.PowerCalc)) {
-                power *= (double) user.getItem().activate(user, user, opponent, this, null, true, ItemActivation.PowerCalc);
+                power *= (double) user.getItem().activate(user, user, target, this, null, true, ItemActivation.PowerCalc);
             }
         }
         return power;
@@ -534,7 +540,7 @@ public class Move {
             return moveOrigin.zMovePower;
         }
 
-        double originPower = moveOrigin.getPower(true, true, 0);
+        double originPower = moveOrigin.getPower(true, true, null, 0);
 
         if (originPower < 60) {
             return 100;
@@ -606,11 +612,14 @@ public class Move {
     }
 
     public MoveTarget getMoveTarget(boolean trueTarget) {
+        MoveTarget target = moveTarget;
         if (!trueTarget &&
             Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.CallMoveTarget)) {
-            return (MoveTarget) activatePrimary(user, user, null, null, 0, null, true, MoveEffectActivation.CallMoveTarget);
+            target = (MoveTarget) activatePrimary(user, user, null, null, 0, null, true, MoveEffectActivation.CallMoveTarget);
+        } else if (Arrays.asList(getPrimaryConditions()).contains(MoveEffectActivation.CallMoveTargetTrue)) {
+            target = (MoveTarget) activatePrimary(user, user, null, null, 0, null, true, MoveEffectActivation.CallMoveTargetTrue);
         }
-        return moveTarget;
+        return target;
     }
 
     public boolean targetsUser() {
@@ -635,6 +644,14 @@ public class Move {
 
     public void setMoveTarget(MoveTarget moveTarget) {
         this.moveTarget = moveTarget;
+    }
+
+    public MoveTarget getCurrentMoveTarget() {
+        return currentMoveTarget;
+    }
+
+    public void setCurrentMoveTarget(MoveTarget currentMoveTarget) {
+        this.currentMoveTarget = currentMoveTarget;
     }
 
     public MoveEffect[] getPrimaryEffect() {
@@ -679,6 +696,28 @@ public class Move {
         return null;
     }
 
+    public Object activatePrimaryVariedTargets(Pokemon user, List<Pokemon> targets, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
+        if (App.battleStarted) {
+            for (MoveEffect effect : primaryEffects) {
+                if (!effect.shouldActivate(condition)) {
+                    continue;
+                }
+
+                List<Pokemon> affectedPokemon = new ArrayList<>();
+                if (effect.getTarget() == EffectTarget.Target) {
+                    affectedPokemon.addAll(targets);
+                } else {
+                    affectedPokemon.add(user);
+                }
+
+                for (Pokemon affected : affectedPokemon) {
+                    activatePrimarySingle(effect, user, affected, type, damage, hit, stat, showMessages, condition);
+                }
+            }
+        }
+        return null;
+    }
+
     public Object activatePrimarySingle(MoveEffect effect, Pokemon user, Pokemon target, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
         if (App.battleStarted && effect != null) {
             if (condition != MoveEffectActivation.TryActivate &&
@@ -687,7 +726,7 @@ public class Move {
                 return effect.activateDefault(this, user, target, type, damage, hit, stat, showMessages, condition);
             }
 
-            if (user != target) {
+            if (user != target && target != null) {
                 for (StatusCondition vol : target.getVolatileStatusList()) {
                     if (Arrays.asList(vol.getActivation()).contains(StatusActivation.PrimaryEffectActivation)) {
                         MoveEffect[] blockedEffects = (MoveEffect[]) vol.activate(target, user, this, null, true, StatusActivation.PrimaryEffectActivation);
@@ -762,6 +801,28 @@ public class Move {
         return null;
     }
 
+    public Object activateSecondaryVariedTargets(Pokemon user, List<Pokemon> targets, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
+        if (App.battleStarted) {
+            for (MoveEffect effect : secondaryEffects) {
+                if (!effect.shouldActivate(condition)) {
+                    continue;
+                }
+
+                List<Pokemon> affectedPokemon = new ArrayList<>();
+                if (effect.getTarget() == EffectTarget.Target) {
+                    affectedPokemon.addAll(targets);
+                } else {
+                    affectedPokemon.add(user);
+                }
+
+                for (Pokemon affected : affectedPokemon) {
+                    activateSecondarySingle(effect, user, affected, type, damage, hit, stat, showMessages, condition);
+                }
+            }
+        }
+        return null;
+    }
+
     public Object activateSecondarySingle(MoveEffect effect, Pokemon user, Pokemon target, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
         if (App.battleStarted && effect != null) {
             if (condition != MoveEffectActivation.TryActivate &&
@@ -771,7 +832,7 @@ public class Move {
             }
 
             boolean suppressed = false;
-            if (user != target) {
+            if (user != target && target != null) {
                 for (StatusCondition vol : target.getVolatileStatusList()) {
                     if (Arrays.asList(vol.getActivation()).contains(StatusActivation.SecondaryEffectActivation)) {
                         MoveEffect[] blockedEffects = (MoveEffect[]) vol.activate(target, user, this, null, true, StatusActivation.PrimaryEffectActivation);
@@ -926,12 +987,20 @@ public class Move {
         }
     }
 
-    public Pokemon getTarget() {
-        return target;
+    public ActionTargetList getTargets() {
+        return targets;
     }
 
-    public void setTarget(Pokemon target) {
-        this.target = target;
+    public void setTargets(ActionTargetList targets) {
+        this.targets = targets;
+    }
+
+    public ActionTargetList getSelectedTargets() {
+        return selectedTargets;
+    }
+
+    public void setSelectedTargets(ActionTargetList selectedTargets) {
+        this.selectedTargets = selectedTargets;
     }
 
     public boolean compare(Move other) {

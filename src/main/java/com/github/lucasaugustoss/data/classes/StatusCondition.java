@@ -252,7 +252,7 @@ public class StatusCondition {
             }
         }
 
-        for (FieldCondition condition : Battle.teamFields.get(target.getTeam())) {
+        for (FieldCondition condition : Battle.teams.get(target.getTeam()).getFieldConditions()) {
             if (target != causer &&
                 condition.shouldActivate(FieldActivation.TryStatus) &&
                 (boolean) condition.activate(target, null, null, null, this, null, 0, false, showMessages, FieldActivation.TryStatus)) {

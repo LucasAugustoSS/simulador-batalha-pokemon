@@ -80,7 +80,7 @@ public enum AbilityActivation {
     CallWeatherSelf,
     CallFieldTimerDec,
 
-    // outros
+    // dados de dano
 
     CallSTAB,
 
@@ -97,6 +97,7 @@ public enum AbilityActivation {
 
     // antes de movimento
 
+    RedirectMove,
     StartMessage,
     UseMove,
     BeforeHit,

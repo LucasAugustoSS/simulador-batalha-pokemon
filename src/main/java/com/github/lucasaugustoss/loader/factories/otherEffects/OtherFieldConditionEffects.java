@@ -82,7 +82,7 @@ public class OtherFieldConditionEffects {
                     thisCondition.setCounter(thisCondition.getCounter() + 1);
 
                     MessageHandler.add(thisCondition.getMessages().getName(), "start", Map.of(
-                        "Team", String.valueOf(pokemon.getTeam())
+                        "Team", String.valueOf(thisCondition.getField())
                     ));
 
                     return true;

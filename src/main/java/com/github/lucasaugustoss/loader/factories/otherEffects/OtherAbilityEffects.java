@@ -29,6 +29,8 @@ import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.Action;
+import com.github.lucasaugustoss.simulator.actions.ActionTarget;
+import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
 public class OtherAbilityEffects {
     public static final AbilityEffectFunction air_lock =
@@ -38,33 +40,32 @@ public class OtherAbilityEffects {
                     "Pokemon", self.getName(true, false)
                 ));
 
-                for (Pokemon activePokemon : Battle.orderPokemon(self, opponent)) {
-                    Pokemon opponentPokemon = null;
-                    if (activePokemon == self) {
-                        opponentPokemon = opponent;
-                    } else {
-                        opponentPokemon = self;
-                    }
-
+                for (Pokemon activePokemon : Battle.orderActivePokemonList()) {
                     if (activePokemon.getAbility().shouldActivate(AbilityActivation.WeatherChange)) {
-                        activePokemon.getAbility().activate(activePokemon, opponentPokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.WeatherChange);
+                        activePokemon.getAbility().activate(activePokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.WeatherChange);
                     }
                 }
             }
 
             if (condition == AbilityActivation.CallWeather) {
                 if (!Battle.faintCheck(self, null, false) &&
-                    Battle.getActivePokemonList().contains(self)) { // garante que não vai afetar as abilities em SwitchOut
-                    return Data.get().getFieldCondition("clear").cause(null, null, null);
+                    Arrays.asList(Battle.teams.get(self.getTeam()).getActivePokemon()).contains(self)) { // garante que não vai afetar as abilities em SwitchOut
+                    return Data.get().getFieldCondition("clear").cause(null, null, -1, null);
                 }
                 return Battle.getTrueWeather();
             }
 
+            boolean otherHasAbility = false;
+            for (Pokemon other : Battle.getAllActivePokemon(self)) {
+                if (other.getAbility().compare(Data.get().getAbility("air_lock")) &&
+                    other.getAbility().shouldActivate(null)) {
+                    otherHasAbility = true;
+                    break;
+                }
+            }
+
             if ((condition == AbilityActivation.SwitchOut || condition == AbilityActivation.Removed || condition == AbilityActivation.FaintUser) &&
-                (
-                    !Battle.getActivePokemon(1).getAbility().compare(Data.get().getAbility("air_lock")) ||
-                    !Battle.getActivePokemon(1).getAbility().shouldActivate(null)
-                )) {
+                !otherHasAbility) {
 
                 if (!self.getAbility().compare(Data.get().getAbility("delta_stream"))) { // garante que não vai aparecer quando o Rayquaza Mega Evoluir
                     MessageHandler.add(thisAbility.getMessages().getName(), "end", Map.of(
@@ -72,16 +73,9 @@ public class OtherAbilityEffects {
                     ));
                 }
 
-                for (Pokemon activePokemon : Battle.orderPokemon(self, opponent)) {
-                    Pokemon opponentPokemon = null;
-                    if (activePokemon == self) {
-                        opponentPokemon = opponent;
-                    } else {
-                        opponentPokemon = self;
-                    }
-
+                for (Pokemon activePokemon : Battle.orderActivePokemonList()) {
                     if (activePokemon.getAbility().shouldActivate(AbilityActivation.WeatherChange)) {
-                        activePokemon.getAbility().activate(activePokemon, opponentPokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.WeatherChange);
+                        activePokemon.getAbility().activate(activePokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.WeatherChange);
                     }
                 }
             }
@@ -92,25 +86,29 @@ public class OtherAbilityEffects {
     public static final AbilityEffectFunction anticipation =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             boolean triggered = false;
-            for (Move opponentMove : opponent.getMoves()) {
-                if (opponentMove == null) {
-                    continue;
+            for (Pokemon opponentPokemon : Battle.getOpposingPokemon(self.getTeam())) {
+                for (Move opponentMove : opponentPokemon.getMoves()) {
+                    if (opponentMove == null) {
+                        continue;
+                    }
+
+                    if (opponentMove.hasInherentProperty(InherentProperty.OneHitKO)) {
+                        triggered = true;
+                        break;
+                    }
+
+                    double effectivenessMultiplier = 1;
+
+                    effectivenessMultiplier *= Damage.superEffective(opponentMove, self);
+                    effectivenessMultiplier /= Damage.notVeryEffective(opponentMove, self);
+
+                    if (effectivenessMultiplier > 1) {
+                        triggered = true;
+                        break;
+                    }
                 }
 
-                if (opponentMove.hasInherentProperty(InherentProperty.OneHitKO)) {
-                    triggered = true;
-                    break;
-                }
-
-                double effectivenessMultiplier = 1;
-
-                effectivenessMultiplier *= Damage.superEffective(opponentMove, self);
-                effectivenessMultiplier /= Damage.notVeryEffective(opponentMove, self);
-
-                if (effectivenessMultiplier > 1) {
-                    triggered = true;
-                    break;
-                }
+                if (triggered) break;
             }
 
             if (triggered) {
@@ -209,14 +207,17 @@ public class OtherAbilityEffects {
                     Move copiedMove = new Move(move, self);
                     copiedMove.addProperty(TemporaryProperty.Copied);
 
-                    Pokemon target;
-                    if (move.targetsOpponent()) {
-                        target = opponent;
-                    } else {
-                        target = self;
+                    ActionTargetList singleTarget = new ActionTargetList();
+                    if (copiedMove.getMoveTarget(false) == MoveTarget.Normal) {
+                        if (move.getUser().getTeam() == self.getTeam()) {
+                            singleTarget = move.getTargets();
+                        } else {
+                            singleTarget = new ActionTargetList(move.getUser());
+                        }
                     }
+                    ActionTargetList targets = Battle.targetSelection(copiedMove, self, singleTarget, false, true, false);
 
-                    Battle.addAction(new Action(copiedMove, self, target), move.getUser().getCurrentAction());
+                    Battle.addAction(new Action(copiedMove, self, targets), move.getUser().getCurrentAction());
 
                     thisAbility.setPersistentActive(true);
                 }
@@ -238,12 +239,12 @@ public class OtherAbilityEffects {
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             if (condition == AbilityActivation.UserPowerCalc) {
                 if (!move.compare(Data.get().getMove("dynamax_cannon")) && !move.compare(Data.get().getMove("eternabeam"))) {
-                    if (move.getPower(false, true, 0) >= 150) {
+                    if (move.getPower(false, true, opponent, 0) >= 150) {
                         return 1.0;
                     }
 
-                    if (move.getPower(false, true, 0)*1.1 > 150) {
-                        return 150.0/move.getPower(false, true, 0);
+                    if (move.getPower(false, true, opponent, 0)*1.1 > 150) {
+                        return 150.0/move.getPower(false, true, opponent, 0);
                     }
 
                     return 1.1;
@@ -297,15 +298,20 @@ public class OtherAbilityEffects {
 
     public static final AbilityEffectFunction download =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            int opponentDef = opponent.getStat(StatName.Def).getValue();
-            int opponentDefStages = opponent.getStat(StatName.Def).getStages(null, null);
-            double valDef = 1 + Math.abs(opponentDefStages)*0.5;
-            opponentDef = (int) (opponentDefStages >= 0 ? opponentDef*valDef : opponentDef/valDef);
+            int opponentDef = 0;
+            int opponentSpD = 0;
 
-            int opponentSpD = opponent.getStat(StatName.SpD).getValue();
-            int opponentSpDStages = opponent.getStat(StatName.SpD).getStages(null, null);
-            double valSpD = 1 + Math.abs(opponentSpDStages)*0.5;
-            opponentSpD = (int) (opponentSpDStages >= 0 ? opponentSpD*valSpD : opponentSpD/valSpD);
+            for (Pokemon opponentPokemon : Battle.getOpposingPokemon(self.getTeam())) {
+                int Def = opponentPokemon.getStat(StatName.Def).getValue();
+                int DefStages = opponentPokemon.getStat(StatName.Def).getStages(null, null);
+                double valDef = 1 + Math.abs(DefStages)*0.5;
+                opponentDef += (int) (DefStages >= 0 ? Def*valDef : Def/valDef);
+
+                int SpD = opponentPokemon.getStat(StatName.SpD).getValue();
+                int SpDStages = opponentPokemon.getStat(StatName.SpD).getStages(null, null);
+                double valSpD = 1 + Math.abs(SpDStages)*0.5;
+                opponentSpD += (int) (SpDStages >= 0 ? SpD*valSpD : SpD/valSpD);
+            }
 
             if (opponentDef < opponentSpD) {
                 self.getStat(StatName.Atk).change(1, thisAbility, self, true, false);
@@ -416,12 +422,14 @@ public class OtherAbilityEffects {
 
     public static final AbilityEffectFunction frisk =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            if (!opponent.getItem().compare(Data.get().getItem("none"))) {
-                MessageHandler.add(thisAbility.getMessages().getName(), "activate", Map.of(
-                    "Pokemon", self.getName(true, false),
-                    "Target", opponent.getName(true, false),
-                    "Item", opponent.getItem().getName()
-                ));
+            for (Pokemon opponentPokemon : Battle.getOpposingPokemon(self.getTeam())) {
+                if (!opponentPokemon.getItem().compare(Data.get().getItem("none"))) {
+                    MessageHandler.add(thisAbility.getMessages().getName(), "activate", Map.of(
+                        "Pokemon", self.getName(true, false),
+                        "Target", opponentPokemon.getName(true, false),
+                        "Item", opponentPokemon.getItem().getName()
+                    ));
+                }
             }
             return null;
         };
@@ -476,7 +484,7 @@ public class OtherAbilityEffects {
     public static final AbilityEffectFunction illusion =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             Pokemon disguise = null;
-            for (Pokemon teamMember : Battle.teams.get(self.getTeam())) {
+            for (Pokemon teamMember : Battle.teams.get(self.getTeam()).getTeam()) {
                 if (teamMember != null &&
                     (teamMember == self || !Battle.faintCheck(teamMember, null, false))) {
                     disguise = teamMember;
@@ -548,7 +556,8 @@ public class OtherAbilityEffects {
                 }
                 copiedMove.addProperty(TemporaryProperty.Reflected);
 
-                Battle.addAction(new Action(copiedMove, self, opponent), opponent.getCurrentAction());
+                ActionTarget target = new ActionTarget(opponent);
+                Battle.addAction(new Action(copiedMove, self, new ActionTargetList(target)), opponent.getCurrentAction());
 
                 return new boolean[] {false, false};
             }
@@ -595,7 +604,7 @@ public class OtherAbilityEffects {
 
     public static final AbilityEffectFunction mega_sol =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            return Data.get().getFieldCondition("sun").cause(null, null, null);
+            return Data.get().getFieldCondition("sun").cause(null, null, -1, null);
         };
 
     public static final AbilityEffectFunction no_guard =
@@ -654,19 +663,21 @@ public class OtherAbilityEffects {
             if (condition == AbilityActivation.TurnEnd) {
                 if (!thisAbility.persistentIsActive() &&
                     self.getItem().compare(Data.get().getItem("none"))) {
-                    // TODO mudar para verificar todos os Pokémon em doubles
-                    if (opponent.consumedItemThisTurn() &&
-                        !opponent.getConsumedItem().compare(Data.get().getItem("none")) &&
-                        opponent.getConsumedItem().getOriginalHolder() != self) {
-                        MessageHandler.add(thisAbility.getMessages().getName(), "activate", Map.of(
-                            "Pokemon", self.getName(true, false),
-                            "Item", opponent.getConsumedItem().getName()
-                        ));
+                    for (Pokemon pokemon : Battle.orderPokemon(Battle.getAllActivePokemon(self))) {
+                        if (pokemon.consumedItemThisTurn() &&
+                            !pokemon.getConsumedItem().compare(Data.get().getItem("none")) &&
+                            pokemon.getConsumedItem().getOriginalHolder() != self) {
+                            MessageHandler.add(thisAbility.getMessages().getName(), "activate", Map.of(
+                                "Pokemon", self.getName(true, false),
+                                "Item", pokemon.getConsumedItem().getName()
+                            ));
 
-                        self.giveItem(opponent.getConsumedItem());
-                        opponent.setConsumedItem(new Item(Data.get().getItem("none"), opponent));
+                            self.giveItem(pokemon.getConsumedItem());
+                            pokemon.setConsumedItem(new Item(Data.get().getItem("none"), pokemon));
 
-                        thisAbility.setPersistentActive(true);
+                            thisAbility.setPersistentActive(true);
+                            break;
+                        }
                     }
                 }
             }
@@ -949,13 +960,13 @@ public class OtherAbilityEffects {
                 }
 
                 if (!opponentProtected || !affected) {
-                    for (FieldCondition field : Battle.teamFields.get(opponent.getTeam())) {
+                    for (FieldCondition field : Battle.teams.get(opponent.getTeam()).getFieldConditions()) {
                         if (field.compare(Data.get().getFieldCondition("quick_guard"))) {
                             opponentProtected = true;
                             affected = move.targetsOpponent() && move.getPriority() > 0;
                         } else if (field.compare(Data.get().getFieldCondition("wide_guard"))) {
                             opponentProtected = true;
-                            affected = move.getMoveTarget(false) == MoveTarget.AllOpponents || move.getMoveTarget(false) == MoveTarget.AllAdjacent;
+                            affected = move.getCurrentMoveTarget() == MoveTarget.AllOpponents || move.getCurrentMoveTarget() == MoveTarget.AllAdjacent;
                         }
 
                         if (opponentProtected && affected) {

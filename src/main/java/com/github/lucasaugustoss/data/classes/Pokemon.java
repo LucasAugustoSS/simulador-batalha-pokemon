@@ -21,6 +21,7 @@ import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
 import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.actions.Action;
+import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
 public class Pokemon {
     private PokemonTemplate template;
@@ -63,13 +64,14 @@ public class Pokemon {
     private Action currentAction;
     private Move lastUsedMove;
     private Move readiedMove;
+    private ActionTargetList readiedMoveTarget;
     private Item consumedItem;
     private boolean itemConsumedThisTurn;
     private int turnsOnField;
     private int damageDealt;
     private int consecutiveProtections;
     private boolean damagedThisTurn;
-    private Pokemon damager;
+    private List<Pokemon> damagers;
     private boolean currentMoveFailed;
     private boolean lastMoveFailed;
     private boolean justSwitchedIn;
@@ -136,13 +138,6 @@ public class Pokemon {
         this.ivSpD = 31;
         this.ivSpe = 31;
 
-        this.evHP = 0;
-        this.evAtk = 0;
-        this.evDef = 0;
-        this.evSpA = 0;
-        this.evSpD = 0;
-        this.evSpe = 0;
-
         this.nature = Data.get().getNature("hardy");
 
         this.HP = !compare(Data.get().getPokemon("shedinja"), true) ?
@@ -169,7 +164,7 @@ public class Pokemon {
         this.volatileStatus = new ArrayList<>();
 
         this.team = team;
-        this.battleAction = 0;
+        this.damagers = new ArrayList<>();
 
         this.defaultValues = new HashMap<>();
         defaultValues.put("species", species);
@@ -244,13 +239,6 @@ public class Pokemon {
         this.ivSpD = 31;
         this.ivSpe = 31;
 
-        this.evHP = 0;
-        this.evAtk = 0;
-        this.evDef = 0;
-        this.evSpA = 0;
-        this.evSpD = 0;
-        this.evSpe = 0;
-
         this.nature = Data.get().getNature("hardy");
 
         this.HP = !compare(Data.get().getPokemon("shedinja"), true) ?
@@ -277,7 +265,7 @@ public class Pokemon {
         this.volatileStatus = new ArrayList<>();
 
         this.team = team;
-        this.battleAction = 0;
+        this.damagers = new ArrayList<>();
 
         this.defaultValues = new HashMap<>();
 
@@ -317,6 +305,7 @@ public class Pokemon {
         this.volatileStatus = new ArrayList<>(original.volatileStatus);
 
         this.team = original.team;
+        this.damagers = new ArrayList<>();
 
         this.dummy = dummy;
     }
@@ -578,19 +567,19 @@ public class Pokemon {
         }
     }
 
-    public void setAbility(Ability ability, boolean active, Pokemon opponent) {
+    public void setAbility(Ability ability, boolean active) {
         Ability oldAbility = this.ability;
         this.ability = new Ability(ability, active, this);
 
         if (App.battleStarted &&
             !Battle.battleIsOver()) {
             if (oldAbility.shouldActivate(AbilityActivation.Removed)) {
-                oldAbility.activate(this, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.Removed);
+                oldAbility.activate(this, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.Removed);
             }
 
             if (getVolatileStatus(Data.get().getStatusCondition("readying_switch")) == null &&
                 this.ability.shouldActivate(AbilityActivation.AbilityUpdate)) {
-                this.ability.activate(this, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AbilityUpdate);
+                this.ability.activate(this, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AbilityUpdate);
             }
         }
     }
@@ -602,7 +591,9 @@ public class Pokemon {
         this.ability = new Ability(target.getAbility(), true, this);
         target.ability = new Ability(selfOldAbility, true, target);
 
-        for (Pokemon pokemon : Battle.orderPokemon(this, target)) {
+        List<Pokemon> pokemonList = new ArrayList<>(List.of(this, target));
+
+        for (Pokemon pokemon : pokemonList) {
             if (pokemon == this) {
                 if (selfOldAbility.shouldActivate(AbilityActivation.Removed)) {
                     selfOldAbility.activate(this, target, null, null, null, 0, null, null, null, 0, true, AbilityActivation.Removed);
@@ -614,7 +605,7 @@ public class Pokemon {
             }
         }
 
-        for (Pokemon pokemon : Battle.orderPokemon(this, target)) {
+        for (Pokemon pokemon : pokemonList) {
             if (pokemon == this) {
                 if (ability.shouldActivate(AbilityActivation.AbilityUpdate)) {
                     ability.activate(this, target, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AbilityUpdate);
@@ -735,8 +726,6 @@ public class Pokemon {
             return;
         }
 
-        Pokemon opponent = Battle.getOpposingPokemon(team);
-
         name = newForm.getName();
         form = newForm.getForm();
         types = new Type[] {new Type(newForm.getTypes()[0], this), new Type(newForm.getTypes()[1], this), types[2]};
@@ -755,7 +744,7 @@ public class Pokemon {
         Ability newAbility = newForm.getAbilityList().length > abilityIndex ?
             new Ability(newForm.getAbilityList()[abilityIndex], true, this) :
             new Ability(newForm.getAbilityList()[0], true, this);
-        setAbility(newAbility, active, opponent);
+        setAbility(newAbility, active);
 
         moveList = newForm.getLearnset();
 
@@ -823,7 +812,7 @@ public class Pokemon {
             stat.setStages(pokemon.getStat(stat.getNameShort()).getStages(null, null));
         }
 
-        setAbility(pokemon.ability, true, pokemon);
+        setAbility(pokemon.ability, true);
 
         return true;
     }
@@ -1502,6 +1491,14 @@ public class Pokemon {
         this.readiedMove = readiedMove;
     }
 
+    public ActionTargetList getReadiedMoveTarget() {
+        return readiedMoveTarget;
+    }
+
+    public void setReadiedMoveTarget(ActionTargetList readiedMoveTarget) {
+        this.readiedMoveTarget = readiedMoveTarget;
+    }
+
     public Item getConsumedItem() {
         return consumedItem;
     }
@@ -1669,20 +1666,17 @@ public class Pokemon {
         consecutiveProtections++;
     }
 
-    // TODO mudar para doubles
     public boolean wasDamagedThisTurn() {
         return damagedThisTurn;
     }
 
-    // TODO mudar para doubles
     public void setDamagedThisTurn(boolean damagedThisTurn, Pokemon damager) {
         this.damagedThisTurn = damagedThisTurn;
-        this.damager = damager;
+        if (!damagers.contains(damager)) damagers.add(damager);
     }
 
-    // TODO mudar para doubles
-    public Pokemon getDamager() {
-        return damager;
+    public List<Pokemon> getDamagers() {
+        return damagers;
     }
 
     public boolean currentMoveFailed() {

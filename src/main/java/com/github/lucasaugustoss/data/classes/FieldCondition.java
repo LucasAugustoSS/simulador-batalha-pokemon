@@ -16,10 +16,10 @@ import com.github.lucasaugustoss.data.objects.effects.FieldConditionEffect;
 import com.github.lucasaugustoss.data.objects.templates.FieldConditionTemplate;
 import com.github.lucasaugustoss.data.properties.fieldConditions.*;
 import com.github.lucasaugustoss.simulator.Battle;
+import com.github.lucasaugustoss.simulator.teams.Team;
 
 public class FieldCondition {
     private FieldConditionTemplate template;
-
     private String name;
     private FieldConditionType type;
     private int timer;
@@ -28,6 +28,7 @@ public class FieldCondition {
     private Pokemon causer;
     private FieldConditionEffect[] effects;
 
+    private int field;
     private boolean activatedThisTurn;
 
     private Message messages;
@@ -36,7 +37,8 @@ public class FieldCondition {
 
     public FieldCondition( // create
         FieldConditionTemplate template,
-        int timer, int counter, Object cause, Pokemon causer
+        int timer, int counter, Object cause, Pokemon causer,
+        int field
     ) {
         this.template = template;
         this.name = template.getName();
@@ -53,7 +55,8 @@ public class FieldCondition {
 
     public FieldCondition( // copy
         FieldCondition original,
-        int timer, int counter, Object cause, Pokemon causer
+        int timer, int counter, Object cause, Pokemon causer,
+        int field
     ) {
         this.template = original.template;
         this.name = original.name;
@@ -126,7 +129,7 @@ public class FieldCondition {
         }
     }
 
-    public void countDown(List<FieldCondition> field) { // team field
+    public void countDown(Team team) { // team field
         if (timer == -1) {
             return;
         }
@@ -147,7 +150,7 @@ public class FieldCondition {
         if (!compare(Data.get().getFieldCondition("placeholder"))) {
             timer--;
             if (timer <= 0) {
-                end(field);
+                end(team);
             }
         }
     }
@@ -164,28 +167,22 @@ public class FieldCondition {
         }
 
         if (type == FieldConditionType.Weather) {
-            Battle.setWeather(Data.get().getFieldCondition("clear").cause(null, null, null));
+            Battle.setWeather(Data.get().getFieldCondition("clear").cause(null, null, -1, null));
         } else if (type == FieldConditionType.Terrain) {
-            Battle.setTerrain(Data.get().getFieldCondition("no_terrain").cause(null, null, null));
+            Battle.setTerrain(Data.get().getFieldCondition("no_terrain").cause(null, null, -1, null));
         } else {
             Battle.removeGeneralFieldCondition(this);
         }
     }
 
-    public void end(List<FieldCondition> field) {
-        int team = Battle.teamFields.indexOf(field);
-
+    public void end(Team team) {
         if (messages != null) {
             MessageHandler.add(messages.getName(), "end", Map.of(
                 "Team", String.valueOf(team)
             ));
         }
 
-        if (shouldActivate(FieldActivation.BeforeEnd)) {
-            activate(Battle.getActivePokemon(team), Battle.getOpposingPokemon(team), null, null, null, null, 0, false, true, FieldActivation.BeforeEnd);
-        }
-
-        Battle.removeTeamFieldCondition(this, team);
+        Battle.teams.get(team.getTeamNumber()).removeFieldCondition(this);
     }
 
     public Object getCause() {
@@ -194,6 +191,14 @@ public class FieldCondition {
 
     public Pokemon getCauser() {
         return causer;
+    }
+
+    public int getField() {
+        return field;
+    }
+
+    public void setField(int field) {
+        this.field = field;
     }
 
     public FieldConditionEffect[] getEffects() {
@@ -289,7 +294,7 @@ public class FieldCondition {
 
 
     public FieldCondition cause(
-        Object cause, Pokemon causer,
+        Object cause, Pokemon causer, int field,
         Map<String, Integer> params
     ) {
         int timer = -1;
@@ -305,7 +310,7 @@ public class FieldCondition {
             counter = params.get("Counter");
         }
 
-        return new FieldCondition(this, timer, counter, cause, causer);
+        return new FieldCondition(this, timer, counter, cause, causer, field);
     }
 
 
@@ -347,7 +352,7 @@ public class FieldCondition {
                         if (test) {
                             success = true;
                         } else {
-                            success = (boolean) condition.activate(null, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                            success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
                         }
 
                         return new boolean[] {success, true};
@@ -355,7 +360,7 @@ public class FieldCondition {
                 }
             }
             if (team != -1) {
-                for (FieldCondition condition : Battle.teamFields.get(team)) {
+                for (FieldCondition condition : Battle.teams.get(team).getFieldConditions()) {
                     if (condition.compare(this)) {
                         alreadyActive = true;
 
@@ -364,7 +369,7 @@ public class FieldCondition {
                             if (test) {
                                 success = true;
                             } else {
-                                success = (boolean) condition.activate(Battle.getActivePokemon(team), Battle.getOpposingPokemon(team), null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                                success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
                             }
 
                             return new boolean[] {success, true};
@@ -402,25 +407,24 @@ public class FieldCondition {
                 }
 
                 if (type == FieldConditionType.Weather) {
-                    Battle.setWeather(cause(cause, causer, params));
+                    Battle.setWeather(cause(cause, causer, -1, params));
                 } else if (type == FieldConditionType.Terrain) {
-                    Battle.setTerrain(cause(cause, causer, params));
+                    Battle.setTerrain(cause(cause, causer, -1, params));
                 } else if (team == -1) {
-                    Battle.generalField.add(cause(cause, causer, params));
+                    Battle.generalField.add(cause(cause, causer, -1, params));
                 } else {
-                    Battle.teamFields.get(team).add(cause(cause, causer, params));
+                    Battle.teams.get(team).addFieldCondition(cause(cause, causer, team, params));
                 }
 
                 if (shouldActivate(FieldActivation.Start)) {
                     activate(null, null, null, null, null, null, 0, false, true, FieldActivation.Start);
                 }
 
-                // TODO mudar para doubles
                 List<Pokemon> activationList;
                 if (team == -1) {
                     activationList = Battle.orderActivePokemonList();
                 } else {
-                    activationList = new ArrayList<>(List.of(Battle.getActivePokemon(team)));
+                    activationList = Battle.getActivePokemon(team);
                 }
 
                 for (Pokemon pokemon : activationList) {

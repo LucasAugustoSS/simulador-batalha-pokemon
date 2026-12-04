@@ -407,6 +407,7 @@
                 "type": "modify_damage",
                 "categories": ["Physical"],
                 "modifiers": ["1/2"],
+                "doublesModifiers": ["2732/4096"],
                 "critBypasses": true,
                 "infiltratable": true,
                 "activation": ["DamageCalcDef"]
@@ -428,6 +429,7 @@
                 "type": "modify_damage",
                 "categories": ["Special"],
                 "modifiers": ["1/2"],
+                "doublesModifiers": ["2732/4096"],
                 "critBypasses": true,
                 "infiltratable": true,
                 "activation": ["DamageCalcDef"]
@@ -449,6 +451,7 @@
                 "type": "modify_damage",
                 "categories": ["Physical", "Special"],
                 "modifiers": ["1/2"],
+                "doublesModifiers": ["2732/4096"],
                 "critBypasses": true,
                 "infiltratable": true,
                 "screensSuppress": true,

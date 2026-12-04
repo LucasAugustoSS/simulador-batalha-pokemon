@@ -28,6 +28,7 @@ import com.github.lucasaugustoss.data.properties.items.ItemType;
 import com.github.lucasaugustoss.data.properties.moves.EffectTarget;
 import com.github.lucasaugustoss.data.properties.moves.MoveTarget;
 import com.github.lucasaugustoss.data.properties.moves.TemporaryProperty;
+import com.github.lucasaugustoss.data.properties.other.BattleFormat;
 import com.github.lucasaugustoss.data.properties.other.DamageSource;
 import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.loader.dtos.MoveEffectDTO;
@@ -36,6 +37,7 @@ import com.github.lucasaugustoss.loader.factories.tools.FactoryTools;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.Action;
+import com.github.lucasaugustoss.simulator.teams.Team;
 
 public class MoveEffectFactory {
     public static MoveEffect buildEffect(
@@ -84,7 +86,11 @@ public class MoveEffectFactory {
                 break;
 
             case "stat_change":
-                effect = buildStatChange(dto, effectTarget);
+                effect = buildStatChange(dto, effectTarget, fieldConditionMap);
+                break;
+
+            case "fail_alone":
+                effect = buildFailAlone(dto);
                 break;
 
             case "cut_hp_stat_change":
@@ -172,7 +178,7 @@ public class MoveEffectFactory {
                 break;
 
             case "remove_type":
-                effect = buildRemoveType(dto, typeMap);
+                effect = buildRemoveType(dto, effectTarget, typeMap);
                 break;
 
             case "fixed_damage":
@@ -217,11 +223,6 @@ public class MoveEffectFactory {
 
             case "z_heal_replacement":
                 effect = buildZHealReplacement(moveMap);
-                break;
-
-            // temporário
-            case "doubles_placeholder":
-                effect = buildDoublesPlaceholder();
                 break;
 
             // temporário
@@ -395,7 +396,7 @@ public class MoveEffectFactory {
                         break;
 
                     case "drowsiness":
-                        willInflict = target.getNonVolatileStatus().compare(statusConditionMap.get("none"));
+                        willInflict = targetPokemon.getNonVolatileStatus().compare(statusConditionMap.get("none"));
                         break;
 
                     default:
@@ -404,7 +405,7 @@ public class MoveEffectFactory {
                 }
 
                 if (specialCondition) {
-                    if (condition == MoveEffectActivation.TryUse) {
+                    if (condition == MoveEffectActivation.TryUseTarget) {
                         return new boolean[] {willInflict, true};
                     } else if (!willInflict) {
                         return false;
@@ -412,7 +413,7 @@ public class MoveEffectFactory {
                 }
 
                 Pokemon pokemon;
-                if (condition != MoveEffectActivation.TryUse && condition != MoveEffectActivation.TestImmunities) {
+                if (condition != MoveEffectActivation.TryUseTarget && condition != MoveEffectActivation.TestImmunities) {
                     pokemon = targetPokemon;
                 } else {
                     pokemon = new Pokemon(targetPokemon, true);
@@ -420,7 +421,7 @@ public class MoveEffectFactory {
 
                 boolean[] success = statusCondition.apply(pokemon, thisMove, null, showMessages, false);
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {success[0], success[2]};
                 } else if (condition == MoveEffectActivation.TestImmunities) {
                     return success[1];
@@ -431,7 +432,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 }
                 return false;
@@ -456,17 +457,19 @@ public class MoveEffectFactory {
 
     public static MoveEffectFunction[] buildStatChange(
         MoveEffectDTO dto,
-        EffectTarget effectTarget
+        EffectTarget effectTarget,
+        Map<String, FieldConditionTemplate> fieldConditionMap
     ) {
         final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
         final int[] stages = dto.stages;
+        final FieldConditionTemplate[] goodFieldConditions = FactoryTools.convertObjectArray(dto.goodFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
 
                 Pokemon pokemon;
-                if (condition != MoveEffectActivation.TryUse) {
+                if (condition != MoveEffectActivation.TryUseTarget) {
                     pokemon = targetPokemon;
                 } else {
                     pokemon = new Pokemon(targetPokemon, true);
@@ -476,6 +479,13 @@ public class MoveEffectFactory {
                 for (int i = 0; i < stats.length; i++) {
                     StatName changedStat = stats[i];
                     int changeStages = stages[i];
+
+                    for (FieldConditionTemplate fieldCondition : goodFieldConditions) {
+                        if (Battle.getWeather(thisMove).compare(fieldCondition)) {
+                            changeStages *= 2;
+                            break;
+                        }
+                    }
 
                     if (pokemon.getStat(changedStat).change(
                         changeStages,
@@ -488,7 +498,7 @@ public class MoveEffectFactory {
                     }
                 }
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {changed, false};
                 }
                 return changed;
@@ -496,10 +506,38 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 }
                 return false;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildFailAlone(MoveEffectDTO dto) {
+        final boolean singlesOnly = dto.singlesOnly;
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (Battle.format == BattleFormat.Singles) {
+                    return new boolean[] {false, true};
+                }
+
+                if (!singlesOnly) {
+                    if (Battle.getActivePokemon(user.getTeam()).size() == 1) {
+                        return new boolean[] {false, true};
+                    }
+                }
+
+                return new boolean[] {true, true};
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.TryUseSelf) {
+                    return new boolean[] {false, true};
+                }
+                return null;
             }
         };
     }
@@ -516,7 +554,7 @@ public class MoveEffectFactory {
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 Pokemon pokemon;
-                if (condition != MoveEffectActivation.TryUse) {
+                if (condition != MoveEffectActivation.TryUseSelf) {
                     pokemon = user;
                 } else {
                     pokemon = new Pokemon(user, true);
@@ -524,7 +562,7 @@ public class MoveEffectFactory {
 
                 int cutHP = Integer.max((int) (pokemon.getHP()*damageValue), 1);
                 if (pokemon.getCurrentHP() <= cutHP) {
-                    if (condition == MoveEffectActivation.TryUse) {
+                    if (condition == MoveEffectActivation.TryUseSelf) {
                         return new boolean[] {false, true};
                     }
                     return false;
@@ -548,7 +586,7 @@ public class MoveEffectFactory {
                     }
                 }
 
-                if (changed && condition != MoveEffectActivation.TryUse) {
+                if (changed && condition != MoveEffectActivation.TryUseSelf) {
                     String key = !pokemon.getAbility().compare(abilityMap.get("contrary")) ||
                                  pokemon.getVolatileStatus(statusConditionMap.get("suppressed_ability")) != null
                         ? "boost" : "drop";
@@ -558,7 +596,7 @@ public class MoveEffectFactory {
                     ));
                 }
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseSelf) {
                     return new boolean[] {changed, true};
                 }
                 return changed;
@@ -566,7 +604,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseSelf) {
                     return new boolean[] {false, true};
                 }
                 return false;
@@ -634,7 +672,7 @@ public class MoveEffectFactory {
                             }
                         }
 
-                        for (FieldCondition fieldCondition : Battle.teamFields.get(user.getTeam())) {
+                        for (FieldCondition fieldCondition : Battle.teams.get(user.getTeam()).getFieldConditions()) {
                             if (fieldCondition.compare(affectedField)) {
                                 rightField = true;
                                 break;
@@ -652,7 +690,7 @@ public class MoveEffectFactory {
                         break;
 
                     case "damaged by target":
-                        rightSpecial = user.getDamager() == target;
+                        rightSpecial = user.getDamagers().contains(target);
                         break;
 
                     case "brine":
@@ -670,7 +708,7 @@ public class MoveEffectFactory {
                         break;
 
                     case "retaliate":
-                        rightSpecial = Battle.pokemonFaintedLastTurn[user.getTeam()] > 0;
+                        rightSpecial = Battle.teams.get(user.getTeam()).pokemonFaintedLastTurn();
                         break;
 
                     case "last move failed":
@@ -683,7 +721,7 @@ public class MoveEffectFactory {
                 }
 
                 if (!rightStatus || !rightField || !rightSpecial) {
-                    return thisMove.getPower(true, true, hit);
+                    return thisMove.getPower(true, true, target, hit);
                 }
 
                 if (thisMove.getMessages() != null) {
@@ -692,12 +730,12 @@ public class MoveEffectFactory {
                     ));
                 }
 
-                return thisMove.getPower(true, true, hit) * modifier;
+                return thisMove.getPower(true, true, target, hit) * modifier;
             },
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return thisMove.getPower(true, true, hit);
+                return thisMove.getPower(true, true, target, hit);
             }
         };
     }
@@ -719,7 +757,7 @@ public class MoveEffectFactory {
                         break;
 
                     case EffectTarget.Target:
-                        team = target.getTeam();
+                        team = 1 - user.getTeam();
                         break;
 
                     default:
@@ -740,15 +778,15 @@ public class MoveEffectFactory {
                 }
 
                 if (!rightField) {
-                    if (condition == MoveEffectActivation.TryUse) {
+                    if (condition == MoveEffectActivation.TryUseSelf) {
                         return new boolean[] {false, true};
                     }
                     return null;
                 }
 
-                boolean[] success = fieldCondition.apply(thisMove, condition == MoveEffectActivation.TryUse, team, null, true);
+                boolean[] success = fieldCondition.apply(thisMove, condition == MoveEffectActivation.TryUseSelf, team, null, true);
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseSelf) {
                     return success;
                 }
                 return null;
@@ -756,7 +794,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseSelf) {
                     return new boolean[] {false, true};
                 }
                 return null;
@@ -842,6 +880,7 @@ public class MoveEffectFactory {
                     if (chargeCondition == null) {
                         user.setReadiedMove(thisMove);
                         charge.apply(user, thisMove, null, true, false);
+                        user.setReadiedMoveTarget(thisMove.getSelectedTargets());
 
                         MessageHandler.add(thisMove.getMessages().getName(), "charge", Map.of(
                             "Pokemon", user.getName(true, false)
@@ -865,16 +904,19 @@ public class MoveEffectFactory {
                             MessageHandler.add(thisMove.getMessages().getName(), "quick charge", Map.of(
                                 "Pokemon", user.getName(true, false)
                             ));
-                            Battle.addAction(new Action(thisMove, user, target), user.getCurrentAction());
+
+                            Battle.addAction(new Action(thisMove, user, user.getReadiedMoveTarget()), user.getCurrentAction());
                         }
                     } else {
                         user.setReadiedMove(null);
                         user.endVolatileStatus(chargeCondition, true);
+                        user.setReadiedMoveTarget(null);
                     }
                 }
-                if (condition == MoveEffectActivation.Miss) {
+                if (condition == MoveEffectActivation.Fail) {
                     user.setReadiedMove(null);
                     user.endVolatileStatus(chargeCondition, true);
+                    user.setReadiedMoveTarget(null);
                 }
 
                 return null;
@@ -938,11 +980,11 @@ public class MoveEffectFactory {
                 int team = effectTarget == EffectTarget.All ? -1 : targetPokemon.getTeam();
 
                 if (team != -1) {
-                    List<FieldCondition> field = Battle.teamFields.get(targetPokemon.getTeam());
+                    Team battleTeam = Battle.teams.get(targetPokemon.getTeam());
                     for (FieldConditionTemplate removedCondition : fieldConditions) {
-                        for (FieldCondition fieldCondition : field) {
+                        for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
                             if (fieldCondition.compare(removedCondition)) {
-                                fieldCondition.end(field);
+                                fieldCondition.end(battleTeam);
                             }
                         }
                     }
@@ -979,10 +1021,10 @@ public class MoveEffectFactory {
                             }
                         }
 
-                        for (List<FieldCondition> teamField : Battle.teamFields) {
-                            for (FieldCondition fieldCondition : teamField) {
+                        for (Team battleTeam : Battle.teams) {
+                            for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
                                 if (fieldCondition.compare(removedCondition)) {
-                                    fieldCondition.end(teamField);
+                                    fieldCondition.end(battleTeam);
                                 }
                             }
                         }
@@ -1043,7 +1085,7 @@ public class MoveEffectFactory {
                     return user;
                 }
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     if (counterCondition == null) {
                         return new boolean[] {false, true};
                     }
@@ -1067,7 +1109,7 @@ public class MoveEffectFactory {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 if (condition == MoveEffectActivation.ChangeTarget) {
                     return user;
-                } else if (condition == MoveEffectActivation.TryUse) {
+                } else if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 } else if (condition == MoveEffectActivation.FixedDamage) {
                     return 0;
@@ -1083,7 +1125,7 @@ public class MoveEffectFactory {
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                double trueMaxPower = maxPower > 0 ? maxPower : thisMove.getPower(true, true, hit);
+                double trueMaxPower = maxPower > 0 ? maxPower : thisMove.getPower(true, true, target, hit);
                 Pokemon hpOwner = owner.equals("user") ? user : target;
 
                 return Math.max(trueMaxPower*hpOwner.getCurrentHP()/hpOwner.getHP(), 1.0);
@@ -1153,7 +1195,7 @@ public class MoveEffectFactory {
                             }
                         }
 
-                        for (FieldCondition fieldCondition : Battle.teamFields.get(user.getTeam())) {
+                        for (FieldCondition fieldCondition : Battle.teams.get(user.getTeam()).getFieldConditions()) {
                             if (fieldCondition.compare(affectedField)) {
                                 rightField = true;
                                 break;
@@ -1186,7 +1228,7 @@ public class MoveEffectFactory {
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {user.getLevel() >= target.getLevel(), true};
                 }
 
@@ -1210,7 +1252,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 } else if (condition == MoveEffectActivation.OneHitKOAccuracy) {
                     return false;
@@ -1277,14 +1319,14 @@ public class MoveEffectFactory {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 if (Battle.lastUsedMove != null &&
                     Battle.lastUsedMove.compare(move)) {
-                    return thisMove.getPower(true, true, hit) * 2.0;
+                    return thisMove.getPower(true, true, target, hit) * 2.0;
                 }
-                return thisMove.getPower(true, true, hit);
+                return thisMove.getPower(true, true, target, hit);
             },
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return thisMove.getPower(true, true, hit);
+                return thisMove.getPower(true, true, target, hit);
             }
         };
     }
@@ -1296,9 +1338,6 @@ public class MoveEffectFactory {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 for (StatName statName : stats) {
                     int newStat = (user.getStat(statName).getValue() + target.getStat(statName).getValue())/2;
-
-                    // TODO itens modificadores
-
                     user.getStat(statName).setValue(newStat);
                     target.getStat(statName).setValue(newStat);
                 }
@@ -1351,7 +1390,7 @@ public class MoveEffectFactory {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 if (condition == MoveEffectActivation.AfterMove) {
                     boolean teamFainted = true;
-                    for (Pokemon pokemon : Battle.teams.get(user.getTeam())) {
+                    for (Pokemon pokemon : Battle.teams.get(user.getTeam()).getTeam()) {
                         if (pokemon != null &&
                             pokemon != user &&
                             !Battle.faintCheck(pokemon, null, false)) {
@@ -1360,7 +1399,7 @@ public class MoveEffectFactory {
                     }
 
                     if (!teamFainted) {
-                        Battle.delayedMoves.get(user.getTeam()).add(new Move(thisMove, user));
+                        Battle.teams.get(user.getTeam()).addDelayedMove(new Move(thisMove, user));
 
                         MessageHandler.add(thisMove.getMessages().getName(), "use", Map.of(
                             "Pokemon", user.getName(true, false)
@@ -1415,8 +1454,7 @@ public class MoveEffectFactory {
 
                     target.endNonVolatileStatus(true);
 
-                    int index = Battle.delayedMoves.get(user.getTeam()).indexOf(thisMove);
-                    Battle.delayedMoves.get(user.getTeam()).set(index, new Move(moveMap.get("_placeholder_"), user));
+                    Battle.teams.get(user.getTeam()).removeDelayedMove(thisMove);
                 }
                 return null;
             },
@@ -1505,24 +1543,27 @@ public class MoveEffectFactory {
 
     public static MoveEffectFunction[] buildRemoveType(
         MoveEffectDTO dto,
+        EffectTarget effectTarget,
         Map<String, TypeTemplate> typeMap
     ) {
         final TypeTemplate removedType = FactoryTools.convertObject(dto.pokemonType, typeMap);
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
-                    if (!user.hasType(removedType)) {
+                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
+
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    if (!targetPokemon.hasType(removedType)) {
                         return new boolean[] {false, true};
                     }
                     return new boolean[] {true, true};
                 }
 
                 if (condition == MoveEffectActivation.AfterMove) {
-                    user.removeType(removedType);
+                    targetPokemon.removeType(removedType);
 
                     MessageHandler.add(thisMove.getMessages().getName(), "remove type", Map.of(
-                        "Pokemon", user.getName(true, false)
+                        "Pokemon", targetPokemon.getName(true, false)
                     ));
                 }
 
@@ -1531,7 +1572,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 }
                 return null;
@@ -1649,7 +1690,7 @@ public class MoveEffectFactory {
                 Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
 
                 if (targetPokemon.getAbility().isNotReplaceable()) {
-                    if (condition == MoveEffectActivation.TryUse) {
+                    if (condition == MoveEffectActivation.TryUseTarget) {
                         return new boolean[] {false, true};
                     }
                     return null;
@@ -1666,13 +1707,13 @@ public class MoveEffectFactory {
                 }
 
                 if (newAbility == null || targetPokemon.getAbility().compare(newAbility)) {
-                    if (condition == MoveEffectActivation.TryUse) {
+                    if (condition == MoveEffectActivation.TryUseTarget) {
                         return new boolean[] {false, true};
                     }
                     return null;
                 }
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {true, true};
                 }
 
@@ -1697,7 +1738,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 }
                 return null;
@@ -1717,7 +1758,7 @@ public class MoveEffectFactory {
                                     target.getLastUsedMove().getCurrentPP() != 0 &&
                                     !target.getLastUsedMove().compare(moveMap.get("struggle"));
 
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {canReduce, true};
                 }
 
@@ -1743,7 +1784,7 @@ public class MoveEffectFactory {
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 }
                 return null;
@@ -1877,7 +1918,7 @@ public class MoveEffectFactory {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 if (condition == MoveEffectActivation.ZPrimarySuccess) {
                     boolean teamFainted = true;
-                    for (Pokemon pokemon : Battle.teams.get(user.getTeam())) {
+                    for (Pokemon pokemon : Battle.teams.get(user.getTeam()).getTeam()) {
                         if (pokemon != null &&
                             pokemon != user &&
                             !Battle.faintCheck(pokemon, null, false)) {
@@ -1886,7 +1927,7 @@ public class MoveEffectFactory {
                     }
 
                     if (!teamFainted) {
-                        Battle.delayedMoves.get(user.getTeam()).add(new Move(thisMove, user));
+                        Battle.teams.get(user.getTeam()).addDelayedMove(new Move(thisMove, user));
                     }
                 }
                 if (condition == MoveEffectActivation.ZDelayedSwitch) {
@@ -1900,37 +1941,13 @@ public class MoveEffectFactory {
 
                     Damage.heal(target, thisMove, target.getHP(), true, false);
 
-                    int index = Battle.delayedMoves.get(user.getTeam()).indexOf(thisMove);
-                    Battle.delayedMoves.get(user.getTeam()).set(index, new Move(moveMap.get("_placeholder_"), user));
+                    Battle.teams.get(user.getTeam()).removeDelayedMove(thisMove);
                 }
                 return null;
             },
 
             // default
             null
-        };
-    }
-
-    public static MoveEffectFunction[] buildDoublesPlaceholder() {
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
-                    return new boolean[] {false, true};
-                } else if (condition == MoveEffectActivation.ChangeTarget) {
-                    return target;
-                }
-                return null;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUse) {
-                    return new boolean[] {false, true};
-                } else if (condition == MoveEffectActivation.ChangeTarget) {
-                    return target;
-                }
-                return null;
-            }
         };
     }
 
@@ -1951,6 +1968,9 @@ public class MoveEffectFactory {
         switch (otherID) {
             case "after_you":
                 return OtherMoveEffects.after_you;
+
+            case "ally_switch":
+                return OtherMoveEffects.ally_switch;
 
             case "remove_status_team":
                 return OtherMoveEffects.remove_status_team;
@@ -2006,6 +2026,9 @@ public class MoveEffectFactory {
             case "future_attack":
                 return OtherMoveEffects.future_attack;
 
+            case "dragon_darts":
+                return OtherMoveEffects.dragon_darts;
+
             case "force_switch":
                 return OtherMoveEffects.force_switch;
 
@@ -2056,9 +2079,6 @@ public class MoveEffectFactory {
 
             case "recharge":
                 return OtherMoveEffects.recharge;
-
-            case "growth":
-                return OtherMoveEffects.growth;
 
             case "guardian_flame":
                 return OtherMoveEffects.guardian_flame;

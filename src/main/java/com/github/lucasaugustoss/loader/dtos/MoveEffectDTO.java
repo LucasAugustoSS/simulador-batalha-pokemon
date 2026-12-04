@@ -14,6 +14,7 @@ public class MoveEffectDTO {
     public String specialCondition;
     public double modifier;
     public String chance;
+    public boolean singlesOnly;
     public String fieldCondition;
     public String[] fieldConditions;
     public String[] goodFieldConditions;

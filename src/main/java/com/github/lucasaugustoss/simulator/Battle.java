@@ -18,83 +18,85 @@ import com.github.lucasaugustoss.data.objects.templates.MoveTemplate;
 import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
 import com.github.lucasaugustoss.data.properties.items.ItemType;
 import com.github.lucasaugustoss.data.properties.moves.Category;
-import com.github.lucasaugustoss.data.properties.moves.EffectTarget;
 import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
+import com.github.lucasaugustoss.data.properties.moves.MoveTarget;
 import com.github.lucasaugustoss.data.properties.moves.MoveType;
 import com.github.lucasaugustoss.data.properties.moves.TemporaryProperty;
+import com.github.lucasaugustoss.data.properties.other.BattleFormat;
 import com.github.lucasaugustoss.data.properties.other.MessageType;
 import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.simulator.actions.Action;
+import com.github.lucasaugustoss.simulator.actions.ActionTarget;
+import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 import com.github.lucasaugustoss.simulator.actions.PriorityBracket;
+import com.github.lucasaugustoss.simulator.teams.Team;
 
 public class Battle {
     public static boolean battleStartedTrue = false;
     private static boolean battleOver = false;
     public static int losingTeam = -1;
 
-    public static List<List<Pokemon>> teams;
+    public static BattleFormat format;
 
-    public static List<List<FieldCondition>> teamFields;
+    public static List<Team> teams;
+
     public static List<FieldCondition> generalField;
-    public static List<List<Move>> delayedMoves;
-
-    private static Pokemon yourActivePokemon;
-    private static Pokemon opponentActivePokemon;
-    private static int yourActivePokemonIndex;
-    private static int opponentActivePokemonIndex;
-    private static List<Pokemon> activePokemon;
-    private static List<Integer> remainingPokemon;
 
     public static List<PriorityBracket> actionOrder;
     public static PriorityBracket currentPriorityBracket;
     public static Action currentAction;
     public static Move lastUsedMove;
-    public static int[] pokemonFaintedLastTurn;
-    public static boolean[] megaEvolutionUsed;
-    public static boolean[] zMoveUsed;
-    public static boolean[] ultraBurstUsed;
-    public static boolean[] terastallizationUsed;
 
-    private static FieldCondition weather = Data.get().getFieldCondition("clear").cause(null, null, null);
-    private static FieldCondition terrain = Data.get().getFieldCondition("no_terrain").cause(null, null, null);
+    private static FieldCondition weather = Data.get().getFieldCondition("clear").cause(null, null, -1, null);
+    private static FieldCondition terrain = Data.get().getFieldCondition("no_terrain").cause(null, null, -1, null);
 
-    public static Pokemon getActivePokemon(int team) {
-        return team == 0 ? yourActivePokemon : opponentActivePokemon;
+    public static List<Pokemon> getActivePokemon(int team) {
+        List<Pokemon> active = new ArrayList<>(Arrays.asList(teams.get(team).getActivePokemon()));
+        active.removeIf(p -> p == null || faintCheck(p, null, false));
+        return active;
     }
 
-    public static Pokemon getOpposingPokemon(int team) {
-        return team == 0 ? opponentActivePokemon : yourActivePokemon;
+    public static List<Pokemon> getOpposingPokemon(int team) {
+        List<Pokemon> active = new ArrayList<>(Arrays.asList(teams.get(1 - team).getActivePokemon()));
+        active.removeIf(p -> p == null || faintCheck(p, null, false));
+        return active;
     }
 
-    public static List<Pokemon> getActivePokemonList() {
-        return activePokemon;
+    public static List<Pokemon> getAllActivePokemon(Pokemon excluded) {
+        List<Pokemon> active = new ArrayList<>();
+        active.addAll(Arrays.asList(teams.get(0).getActivePokemon()));
+        active.addAll(Arrays.asList(teams.get(1).getActivePokemon()));
+        active.remove(excluded);
+        active.removeIf(p -> p == null || faintCheck(p, null, false));
+        return active;
     }
 
     public static List<Pokemon> orderActivePokemonList() {
-        return orderPokemon(activePokemon);
+        return orderPokemon(getAllActivePokemon(null));
     }
 
-    public static void changeActivePokemon(int team, Pokemon pokemon) {
-        if (team == 0) {
-            yourActivePokemon = pokemon;
-        } else {
-            opponentActivePokemon = pokemon;
-        }
-        activePokemon.set(team, pokemon);
+    public static int getSlot(Pokemon pokemon) {
+        return Arrays.asList(teams.get(pokemon.getTeam()).getActivePokemon()).indexOf(pokemon);
+    }
+
+    public static int getAllySlot(Pokemon pokemon) {
+        return 1 - Arrays.asList(teams.get(pokemon.getTeam()).getActivePokemon()).indexOf(pokemon);
+    }
+
+    public static Integer[] getPosition(Pokemon pokemon) {
+        return new Integer[] {pokemon.getTeam(), getSlot(pokemon)};
     }
 
     public static FieldCondition getWeather(Move move) {
         if (move != null &&
             move.getUser().getAbility().shouldActivate(AbilityActivation.CallWeatherSelf)) {
-            return (FieldCondition) move.getUser().getAbility().activate(move.getUser(), getOpposingPokemon(move.getUser().getTeam()), null, null, null, 0, null, null, null, 0, true, AbilityActivation.CallWeatherSelf);
+            return (FieldCondition) move.getUser().getAbility().activate(move.getUser(), null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.CallWeatherSelf);
         }
 
-        if (yourActivePokemon.getAbility().shouldActivate(AbilityActivation.CallWeather)) {
-            return (FieldCondition) yourActivePokemon.getAbility().activate(yourActivePokemon, opponentActivePokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.CallWeather);
-        }
-
-        if (opponentActivePokemon.getAbility().shouldActivate(AbilityActivation.CallWeather)) {
-            return (FieldCondition) opponentActivePokemon.getAbility().activate(opponentActivePokemon, yourActivePokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.CallWeather);
+        for (Pokemon pokemon : getAllActivePokemon(null)) {
+            if (pokemon.getAbility().shouldActivate(AbilityActivation.CallWeather)) {
+                return (FieldCondition) pokemon.getAbility().activate(pokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.CallWeather);
+            }
         }
 
         return weather;
@@ -113,10 +115,8 @@ public class Battle {
 
         if (battleStartedTrue) {
             for (Pokemon activePokemon : orderActivePokemonList()) {
-                Pokemon opponent = getOpposingPokemon(activePokemon.getTeam());
-
                 if (activePokemon.getAbility().shouldActivate(AbilityActivation.WeatherChange)) {
-                    activePokemon.getAbility().activate(activePokemon, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.WeatherChange);
+                    activePokemon.getAbility().activate(activePokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.WeatherChange);
                 }
             }
         }
@@ -127,10 +127,8 @@ public class Battle {
 
         if (battleStartedTrue) {
             for (Pokemon activePokemon : orderActivePokemonList()) {
-                Pokemon opponent = getOpposingPokemon(activePokemon.getTeam());
-
                 if (activePokemon.getAbility().shouldActivate(AbilityActivation.TerrainChange)) {
-                    activePokemon.getAbility().activate(activePokemon, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.TerrainChange);
+                    activePokemon.getAbility().activate(activePokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.TerrainChange);
                 }
             }
         }
@@ -140,41 +138,26 @@ public class Battle {
         if (generalField.contains(fieldCondition)) {
             generalField.set(
                 generalField.indexOf(fieldCondition),
-                new FieldCondition(Data.get().getFieldCondition("placeholder"), 0, 0, null, null)
+                new FieldCondition(Data.get().getFieldCondition("placeholder"), 0, 0, null, null, -1)
             );
         }
     }
 
-    public static void removeTeamFieldCondition(FieldCondition fieldCondition, int fieldIndex) {
-        List<FieldCondition> field = teamFields.get(fieldIndex);
-        if (field.contains(fieldCondition)) {
-            field.set(
-                field.indexOf(fieldCondition),
-                new FieldCondition(Data.get().getFieldCondition("placeholder"), 0, 0, null, null)
-            );
-        }
+    public static void cleanGeneralFieldConditions() {
+        generalField.removeIf(c -> c.compare(Data.get().getFieldCondition("placeholder")));
     }
 
-    public static void start(List<Pokemon> team0, List<Pokemon> team1) {
+    public static void start(List<Pokemon> team0, List<Pokemon> team1, BattleFormat chosenFormat) {
+        format = chosenFormat;
+
         teams = new ArrayList<>();
-        teams.add(team0);
-        teams.add(team1);
+        teams.add(new Team(0, team0, format));
+        teams.add(new Team(1, team1, format));
 
-        teamFields = new ArrayList<>();
-        teamFields.add(new ArrayList<>());
-        teamFields.add(new ArrayList<>());
         generalField = new ArrayList<>();
-        delayedMoves = new ArrayList<>();
-        delayedMoves.add(new ArrayList<>());
-        delayedMoves.add(new ArrayList<>());
-        pokemonFaintedLastTurn = new int[2];
-        megaEvolutionUsed = new boolean[2];
-        zMoveUsed = new boolean[2];
-        ultraBurstUsed = new boolean[2];
-        terastallizationUsed = new boolean[2];
 
-        for (List<Pokemon> team : teams) {
-            for (Pokemon pokemon : team) {
+        for (Team team : teams) {
+            for (Pokemon pokemon : team.getTeam()) {
                 if (pokemon != null) {
                     pokemon.getAbility().setActive(true);
                 }
@@ -185,21 +168,11 @@ public class Battle {
 
         System.out.println("\n\nYou are challenged by Pokémon Trainer Player 2!");
 
-        yourActivePokemon = teams.get(0).get(0);
-        opponentActivePokemon = teams.get(1).get(0);
-        activePokemon = new ArrayList<>();
-        activePokemon.add(yourActivePokemon);
-        activePokemon.add(opponentActivePokemon);
-
-        remainingPokemon = new ArrayList<>();
-        remainingPokemon.add(teams.get(0).size());
-        remainingPokemon.add(teams.get(1).size());
-
-        yourActivePokemon.addTurnOnField();
-        opponentActivePokemon.addTurnOnField();
-
-        yourActivePokemonIndex = 0;
-        opponentActivePokemonIndex = 0;
+        for (Team team : teams) {
+            for (Pokemon pokemon : team.getActivePokemon()) {
+                if (pokemon != null) pokemon.addTurnOnField();
+            }
+        }
 
         for (Pokemon pokemon : orderActivePokemonList()) {
             MessageHandler.newGroup();
@@ -213,8 +186,8 @@ public class Battle {
         for (FieldCondition condition : generalField) {
             condition.setActivatedThisTurn(false);
         }
-        for (List<FieldCondition> field : teamFields) {
-            for (FieldCondition condition : field) {
+        for (Team team : teams) {
+            for (FieldCondition condition : team.getFieldConditions()) {
                 condition.setActivatedThisTurn(false);
             }
         }
@@ -222,23 +195,22 @@ public class Battle {
         battleStartedTrue = true;
 
         do {
-            System.out.println("\n---------------- Player 1 ----------------");
-            Move yourMove = turn(yourActivePokemon, opponentActivePokemon);
-            if (yourActivePokemon.getBattleAction() == 3) {
-                battleOver = true;
-                losingTeam = 0;
-                break;
+            List<Action> moves = new ArrayList<>();
+            for (int i = 0; i < 2; i++) {
+                System.out.println("\n---------------- Player " + (i + 1) + " ----------------");
+                for (Pokemon pokemon : getActivePokemon(i)) {
+                    moves.add(turn(pokemon, getOpposingPokemon(i)));
+                    if (pokemon.getBattleAction() == 3) {
+                        battleOver = true;
+                        losingTeam = i;
+                        break;
+                    }
+                }
+                if (battleOver) break;
             }
-            System.out.println("\n---------------- Player 2 ----------------");
-            Move opponentMove = turn(opponentActivePokemon, yourActivePokemon);
-            if (opponentActivePokemon.getBattleAction() == 3) {
-                battleOver = true;
-                losingTeam = 1;
-                break;
-            }
+            if (battleOver) break;
 
-
-            orderActions(yourMove, yourActivePokemon, opponentMove, opponentActivePokemon);
+            orderActions(moves);
 
             for (int i = 0; i < actionOrder.size(); i++) {
                 PriorityBracket priorityBracket = actionOrder.get(i);
@@ -256,10 +228,15 @@ public class Battle {
                                 if (action2 == action) {
                                     System.out.print("-> ");
                                 }
-                                System.out.print(action2.move.getTrueName() + " | ");
-                                System.out.print(action2.user.getTrueNameAndForm(false, false) + " " + action2.user.getTeam() + " | ");
-                                System.out.print(action2.target.getTrueNameAndForm(false, false) + " " + action2.target.getTeam() + " | ");
-                                System.out.println("Priority " + action2.priorityBracket + ", Speed " + action2.actionSpeed);
+                                System.out.print(action2.move.getTrueName());
+                                System.out.print(" | " + action2.user.getTrueNameAndForm(false, false) + " " + action2.user.getTeam() + " " + getSlot(action2.user));
+                                if (action2.targets != null) {
+                                    for (ActionTarget actionTarget : action2.targets.getTargets()) {
+                                        if (actionTarget.convertTarget() != null)
+                                            System.out.print(" | " + actionTarget.convertTarget().getTrueNameAndForm(false, false) + " " + actionTarget.convertTarget().getTeam() + " " + getSlot(actionTarget.convertTarget()));
+                                    }
+                                }
+                                System.out.println(" | Priority " + action2.priorityBracket + ", Speed " + action2.actionSpeed);
                             }
                         }
                     }
@@ -275,19 +252,12 @@ public class Battle {
                             action.user.getBattleAction() == 5 ||
                             action.user.getBattleAction() == 6) {
                             useMove(
-                                action.move, action.user, action.target,
+                                action.move, action.user, action.targets,
                                 action.move.getTemporaryProperties().contains(TemporaryProperty.Readying),
                                 action.move.getTemporaryProperties().contains(TemporaryProperty.Called)
                             );
                         } else {
-                            int teamIndex = (action.user).getTeam();
-                            int pokemonIndex;
-                            if (teamIndex == 0) {
-                                pokemonIndex = yourActivePokemonIndex;
-                            } else {
-                                pokemonIndex = opponentActivePokemonIndex;
-                            }
-                            switchOut(action.user, teams.get(teamIndex).get(pokemonIndex), action.move);
+                            switchOut(action.user, action.switchIndex, action.move);
                         }
                         MessageHandler.endGroup();
                     }
@@ -295,13 +265,9 @@ public class Battle {
                     action.user.setCurrentAction(null);
                     reorderActions();
 
-                    if (battleOver) {
-                        break;
-                    }
+                    if (battleOver) break;
                 }
-                if (battleOver) {
-                    break;
-                }
+                if (battleOver) break;
             }
 
             if (!battleOver) {
@@ -317,7 +283,7 @@ public class Battle {
                 faintReplacement();
             }
 
-            for (Pokemon pokemon : activePokemon) {
+            for (Pokemon pokemon : getAllActivePokemon(null)) {
                 if (!faintCheck(pokemon, null, false)) {
                     pokemon.addTurnOnField();
                 }
@@ -330,9 +296,14 @@ public class Battle {
                 }
             }
 
-            for (int i = 0; i < pokemonFaintedLastTurn.length; i++) {
-                if (pokemonFaintedLastTurn[i] > 0) {
-                    pokemonFaintedLastTurn[i]--;
+            for (Team team : teams) {
+                if (team.pokemonFaintedLastTurn()) {
+                    team.setPokemonFaintedLastTurn(false);
+                }
+
+                if (team.pokemonFaintedThisTurn()) {
+                    team.setPokemonFaintedLastTurn(true);
+                    team.setPokemonFaintedThisTurn(false);
                 }
             }
 
@@ -341,18 +312,12 @@ public class Battle {
             for (FieldCondition condition : generalField) {
                 condition.setActivatedThisTurn(false);
             }
-            for (List<FieldCondition> field : teamFields) {
-                for (FieldCondition condition : field) {
+            for (Team team : teams) {
+                for (FieldCondition condition : team.getFieldConditions()) {
                     condition.setActivatedThisTurn(false);
                 }
             }
         } while (!battleOver);
-
-        if (yourActivePokemon.getBattleAction() == 3) {
-            losingTeam = 0;
-        } else if (opponentActivePokemon.getBattleAction() == 3) {
-            losingTeam = 1;
-        }
 
         if (losingTeam == 1) {
             System.out.println("\n- You won -");
@@ -390,17 +355,27 @@ public class Battle {
         }
     }
 
-    private static Move turn(Pokemon userPokemon, Pokemon opposingPokemon) {
+    private static Action turn(Pokemon userPokemon, List<Pokemon> opposingTeam) {
         if (userPokemon.getReadiedMove() == null) {
             System.out.println("\n------------------------------------------");
-            System.out.println(opposingPokemon.getNameAndForm(false, false) + "\tLv " + opposingPokemon.getLevel());
-            System.out.println(healthBar(opposingPokemon) + " " + opposingPokemon.getCurrentHP() + "/" + opposingPokemon.getHP());
-            System.out.println("Status: " + opposingPokemon.getNonVolatileStatus().getName());
-            System.out.println("\nWeather: " + weather.getName());
-            System.out.println("Terrain: " + terrain.getName() + "\n");
-            System.out.println("Status: " + userPokemon.getNonVolatileStatus().getName());
-            System.out.println(healthBar(userPokemon) + " " + userPokemon.getCurrentHP() + "/" + userPokemon.getHP());
-            System.out.println(userPokemon.getNameAndForm(false, false) + "\tLv " + userPokemon.getLevel());
+            for (Pokemon opposingPokemon : opposingTeam.reversed()) {
+                if (opposingPokemon == null) {
+                    continue;
+                }
+
+                System.out.println(opposingPokemon.getNameAndForm(false, false) + "\tLv " + opposingPokemon.getLevel());
+                System.out.println(healthBar(opposingPokemon) + " " + opposingPokemon.getCurrentHP() + "/" + opposingPokemon.getHP());
+                System.out.println("Status: " + opposingPokemon.getNonVolatileStatus().getName());
+                System.out.println();
+            }
+            System.out.println("Weather: " + weather.getName());
+            System.out.println("Terrain: " + terrain.getName());
+            for (Pokemon pokemon : getActivePokemon(userPokemon.getTeam())) {
+                System.out.println();
+                System.out.println("Status: " + pokemon.getNonVolatileStatus().getName());
+                System.out.println(healthBar(pokemon) + " " + pokemon.getCurrentHP() + "/" + pokemon.getHP());
+                System.out.println(pokemon.getNameAndForm(false, false) + "\tLv " + pokemon.getLevel());
+            }
             System.out.println("------------------------------------------");
 
             String extraOption = "";
@@ -454,39 +429,35 @@ public class Battle {
 
                                 // bloqueado por habilidade
                                 if (userPokemon.getAbility().shouldActivate(AbilityActivation.TrySelectMove)) {
-                                    abilityBlocked = !((boolean) userPokemon.getAbility().activate(userPokemon, opposingPokemon, move, null, null, 0, null, null, null, 0, false, AbilityActivation.TrySelectMove));
+                                    abilityBlocked = !((boolean) userPokemon.getAbility().activate(userPokemon, null, move, null, null, 0, null, null, null, 0, false, AbilityActivation.TrySelectMove));
                                 }
 
                                 // bloqueado por item
                                 if (userPokemon.getItem().shouldActivate(ItemActivation.TrySelectMove)) {
-                                    itemBlocked = !((boolean) userPokemon.getItem().activate(userPokemon, userPokemon, opposingPokemon, move, null, false, ItemActivation.TrySelectMove));
+                                    itemBlocked = !((boolean) userPokemon.getItem().activate(userPokemon, userPokemon, null, move, null, false, ItemActivation.TrySelectMove));
                                 }
 
                                 // bloqueado por efeito de campo
                                 for (FieldCondition condition : generalField) {
                                     if (condition.shouldActivate(FieldActivation.TrySelectMove)) {
-                                        fieldBlocked = !((boolean) condition.activate(userPokemon, opposingPokemon, move, null, null, null, 0, false, false, FieldActivation.TrySelectMove));
-                                        if (fieldBlocked) {
-                                            break;
-                                        }
+                                        fieldBlocked = !((boolean) condition.activate(userPokemon, null, move, null, null, null, 0, false, false, FieldActivation.TrySelectMove));
+                                        if (fieldBlocked) break;
                                     }
                                 }
 
                                 // bloqueado por condição de status
                                 for (StatusCondition condition : userPokemon.getVolatileStatusList()) {
                                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.TrySelectMove)) {
-                                        statusBlocked = !((boolean) condition.activate(userPokemon, opposingPokemon, move, null, false, StatusActivation.TrySelectMove));
-                                        if (statusBlocked) {
-                                            break;
-                                        }
+                                        statusBlocked = !((boolean) condition.activate(userPokemon, null, move, null, false, StatusActivation.TrySelectMove));
+                                        if (statusBlocked) break;
                                     }
                                 }
                                 if (!statusBlocked) {
-                                    for (StatusCondition condition : opposingPokemon.getVolatileStatusList()) {
-                                        if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTrySelectMove)) {
-                                            statusBlocked = !((boolean) condition.activate(opposingPokemon, userPokemon, move, null, false, StatusActivation.OpponentTrySelectMove));
-                                            if (statusBlocked) {
-                                                break;
+                                    for (Pokemon opposingPokemon : opposingTeam) {
+                                        for (StatusCondition condition : opposingPokemon.getVolatileStatusList()) {
+                                            if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTrySelectMove)) {
+                                                statusBlocked = !((boolean) condition.activate(opposingPokemon, userPokemon, move, null, false, StatusActivation.OpponentTrySelectMove));
+                                                if (statusBlocked) break;
                                             }
                                         }
                                     }
@@ -528,10 +499,12 @@ public class Battle {
                                 }
                             }
 
-                            boolean canMegaEvolve = extraOption.equals("Mega Evolve") && !(megaEvolutionUsed[userPokemon.getTeam()]);
-                            boolean canUseZMove = extraOption.equals("Z-Move") && !(zMoveUsed[userPokemon.getTeam()]);
-                            boolean canUltraBurst = extraOption.equals("Ultra Burst") && !(ultraBurstUsed[userPokemon.getTeam()]);
-                            boolean canTerastallize = extraOption.equals("Terastallize") && !(terastallizationUsed[userPokemon.getTeam()]);
+                            Team userTeam = teams.get(userPokemon.getTeam());
+
+                            boolean canMegaEvolve = extraOption.equals("Mega Evolve") && !(userTeam.megaEvolutionUsed());
+                            boolean canUseZMove = extraOption.equals("Z-Move") && !(userTeam.zMoveUsed());
+                            boolean canUltraBurst = extraOption.equals("Ultra Burst") && !(userTeam.ultraBurstUsed());
+                            boolean canTerastallize = extraOption.equals("Terastallize") && !(userTeam.terastallizationUsed());
 
                             if (canMegaEvolve || canUseZMove || canUltraBurst || canTerastallize) {
                                 count++;
@@ -558,22 +531,20 @@ public class Battle {
 
                                         if (!willUseZMove) {
                                             if (userPokemon.getAbility().shouldActivate(AbilityActivation.TrySelectMove)) {
-                                                canUse = (boolean) userPokemon.getAbility().activate(userPokemon, opposingPokemon, userPokemon.getMoves()[option-1], null, null, 0, null, null, null, 0, true, AbilityActivation.TrySelectMove);
+                                                canUse = (boolean) userPokemon.getAbility().activate(userPokemon, null, userPokemon.getMoves()[option-1], null, null, 0, null, null, null, 0, true, AbilityActivation.TrySelectMove);
                                             }
 
                                             if (canUse) {
                                                 if (userPokemon.getItem().shouldActivate(ItemActivation.TrySelectMove)) {
-                                                    canUse = (boolean) userPokemon.getItem().activate(userPokemon, userPokemon, opposingPokemon, userPokemon.getMoves()[option-1], null, true, ItemActivation.TrySelectMove);
+                                                    canUse = (boolean) userPokemon.getItem().activate(userPokemon, userPokemon, null, userPokemon.getMoves()[option-1], null, true, ItemActivation.TrySelectMove);
                                                 }
                                             }
 
                                             if (canUse) {
                                                 for (FieldCondition condition : generalField) {
                                                     if (condition.shouldActivate(FieldActivation.TrySelectMove)) {
-                                                        canUse = (boolean) condition.activate(userPokemon, opposingPokemon, userPokemon.getMoves()[option-1], null, null, null, 0, false, true, FieldActivation.TrySelectMove);
-                                                        if (!canUse) {
-                                                            break;
-                                                        }
+                                                        canUse = (boolean) condition.activate(userPokemon, null, userPokemon.getMoves()[option-1], null, null, null, 0, false, true, FieldActivation.TrySelectMove);
+                                                        if (!canUse) break;
                                                     }
                                                 }
                                             }
@@ -581,20 +552,18 @@ public class Battle {
                                             if (canUse) {
                                                 for (StatusCondition condition : userPokemon.getVolatileStatusList()) {
                                                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.TrySelectMove)) {
-                                                        canUse = (boolean) condition.activate(userPokemon, opposingPokemon, userPokemon.getMoves()[option-1], null, true, StatusActivation.TrySelectMove);
-                                                        if (!canUse) {
-                                                            break;
-                                                        }
+                                                        canUse = (boolean) condition.activate(userPokemon, null, userPokemon.getMoves()[option-1], null, true, StatusActivation.TrySelectMove);
+                                                        if (!canUse) break;
                                                     }
                                                 }
                                             }
 
                                             if (canUse) {
-                                                for (StatusCondition condition : opposingPokemon.getVolatileStatusList()) {
-                                                    if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTrySelectMove)) {
-                                                        canUse = (boolean) condition.activate(opposingPokemon, userPokemon, userPokemon.getMoves()[option-1], null, true, StatusActivation.OpponentTrySelectMove);
-                                                        if (!canUse) {
-                                                            break;
+                                                for (Pokemon opposingPokemon : opposingTeam) {
+                                                    for (StatusCondition condition : opposingPokemon.getVolatileStatusList()) {
+                                                        if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTrySelectMove)) {
+                                                            canUse = (boolean) condition.activate(opposingPokemon, userPokemon, userPokemon.getMoves()[option-1], null, true, StatusActivation.OpponentTrySelectMove);
+                                                            if (!canUse) break;
                                                         }
                                                     }
                                                 }
@@ -621,17 +590,24 @@ public class Battle {
                                                 }
                                             }
 
-                                            if (willMegaEvolve) {
-                                                userPokemon.setBattleAction(4);
-                                            } else if (willUltraBurst) {
-                                                userPokemon.setBattleAction(5);
-                                            } else if (willTerastallize) {
-                                                userPokemon.setBattleAction(6);
+                                            moveToUse.setCurrentMoveTarget(moveToUse.getMoveTarget(true));
+                                            ActionTargetList targets = targetSelection(moveToUse, userPokemon, null, true, true, false);
+
+                                            if (targets != null && !targets.getTargets().isEmpty()) {
+                                                if (willMegaEvolve) {
+                                                    userPokemon.setBattleAction(4);
+                                                } else if (willUltraBurst) {
+                                                    userPokemon.setBattleAction(5);
+                                                } else if (willTerastallize) {
+                                                    userPokemon.setBattleAction(6);
+                                                } else {
+                                                    userPokemon.setBattleAction(1);
+                                                }
+                                                System.out.println("\n------------------------------------------");
+                                                return new Action(moveToUse, userPokemon, targets);
                                             } else {
-                                                userPokemon.setBattleAction(1);
+                                                option = 0;
                                             }
-                                            System.out.println("\n------------------------------------------");
-                                            return moveToUse;
                                         }
                                     }
                                 } else if (option != 0) {
@@ -696,9 +672,12 @@ public class Battle {
                                 }
                             } while (option != 0);
                         } else {
+                            Move struggle = new Move(Data.get().getMove("struggle"), userPokemon);
+                            struggle.setCurrentMoveTarget(struggle.getMoveTarget(true));
+                            ActionTargetList targets = targetSelection(struggle, userPokemon, null, true, false, true);
                             userPokemon.setBattleAction(1);
                             System.out.println("\n------------------------------------------");
-                            return new Move(Data.get().getMove("struggle"), userPokemon);
+                            return new Action(struggle, userPokemon, targets);
                         }
 
                         break;
@@ -713,15 +692,17 @@ public class Battle {
                         }
 
                         if (!cantTrap) {
-                            if (opposingPokemon.getAbility().shouldActivate(AbilityActivation.OpponentTrySwitch) &&
-                                (boolean) opposingPokemon.getAbility().activate(opposingPokemon, userPokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentTrySwitch)) {
-                                trapped = true;
-                                break;
+                            for (Pokemon opposingPokemon : opposingTeam) {
+                                if (opposingPokemon.getAbility().shouldActivate(AbilityActivation.OpponentTrySwitch) &&
+                                    (boolean) opposingPokemon.getAbility().activate(opposingPokemon, userPokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentTrySwitch)) {
+                                    trapped = true;
+                                    break;
+                                }
                             }
 
                             for (StatusCondition condition : userPokemon.getVolatileStatusList()) {
                                 if (Arrays.asList(condition.getActivation()).contains(StatusActivation.TrySwitch) &&
-                                    (boolean) condition.activate(userPokemon, opposingPokemon, condition.getCausingMove(), null, true, StatusActivation.TrySwitch)) {
+                                    (boolean) condition.activate(userPokemon, null, condition.getCausingMove(), null, true, StatusActivation.TrySwitch)) {
                                     trapped = true;
                                     break;
                                 }
@@ -732,14 +713,13 @@ public class Battle {
                             break;
                         } else {
                             System.out.println("\n");
-                            int index = pokemonToSwitchIn(userPokemon.getTeam(), false);
-                            if (index == -1) {
-                                break;
-                            }
+                            int index = pokemonToSwitchIn(teams.get(userPokemon.getTeam()), false);
+                            if (index == -1) break;
 
+                            Move switchMove = new Move(Data.get().getMove("_switch_"), userPokemon);
                             userPokemon.setBattleAction(2);
                             System.out.println("\n------------------------------------------");
-                            return new Move(Data.get().getMove("_switch_"), userPokemon);
+                            return new Action(switchMove, userPokemon, index);
                         }
 
                     case 3:
@@ -757,7 +737,7 @@ public class Battle {
             System.out.println(userPokemon.getTrueName(false, false) + " already has a move readied");
             System.out.println("\n------------------------------------------");
             userPokemon.setBattleAction(1);
-            return userPokemon.getReadiedMove();
+            return new Action(userPokemon.getReadiedMove(), userPokemon, userPokemon.getReadiedMoveTarget());
         }
     }
 
@@ -782,52 +762,196 @@ public class Battle {
         return healthBar;
     }
 
-    public static void useMove(Move move, Pokemon user, Pokemon target, boolean readyingAtStart, boolean called) {
-        if (move == null) {
-            return;
+    public static ActionTargetList targetSelection(
+        Move move, Pokemon user, ActionTargetList singleTarget,
+        boolean trueTarget, boolean storeSelection, boolean random
+    ) {
+        ActionTargetList targets = new ActionTargetList();
+        switch (move.getMoveTarget(trueTarget)) {
+            case Normal:
+                if (format == BattleFormat.Singles) {
+                    targets.addTarget(new ActionTarget(1 - user.getTeam(), 0));
+                } else if (singleTarget != null) {
+                    targets = singleTarget;
+                } else if (random) {
+                    targets.addTarget(new ActionTarget(
+                        1 - user.getTeam(),
+                        (int) (Math.random() * getActivePokemon(1 - user.getTeam()).size())
+                    ));
+                } else {
+                    List<Pokemon> possibleTargets = new ArrayList<>();
+                    possibleTargets.addAll(getOpposingPokemon(user.getTeam()));
+                    if (getActivePokemon(user.getTeam()).size() > 1)
+                        possibleTargets.add(getActivePokemon(user.getTeam()).get(getAllySlot(user)));
+
+                    int count = 0;
+
+                    System.out.println("\nTarget:\n");
+                    for (Pokemon target : possibleTargets) {
+                        count++;
+                        System.out.println(
+                            count + ". " + target.getNameAndForm(false, false) +
+                            (target.getTeam() == user.getTeam() ? " (Ally)" : "")
+                        );
+                    }
+
+                    int slot;
+                    do {
+                        System.out.println("\n(0 to cancel)");
+                        slot = App.readOption("> ");
+
+                        if (slot > 0 && slot <= possibleTargets.size()) {
+                            ActionTarget newTarget = new ActionTarget(possibleTargets.get(slot-1));
+                            targets.addTarget(newTarget);
+                        } else if (slot != 0) {
+                            System.out.println("\n!- There is no target with this index -!");
+                        }
+                    } while (slot < 0 && slot > possibleTargets.size());
+                }
+                break;
+
+            case AllOpponents:
+                for (Pokemon pokemon : orderPokemon(getOpposingPokemon(user.getTeam()))) {
+                    targets.addTarget(new ActionTarget(pokemon));
+                }
+                break;
+
+            case AllAdjacent:
+                for (Pokemon pokemon : orderPokemon(getAllActivePokemon(user))) {
+                    targets.addTarget(new ActionTarget(pokemon));
+                }
+                break;
+
+            case User:
+                targets.addTarget(new ActionTarget(user));
+                break;
+
+            case Ally:
+                targets.addTarget(new ActionTarget(user.getTeam(), getAllySlot(user)));
+                break;
+
+            case UserAndAlly:
+                for (Pokemon pokemon : orderPokemon(getActivePokemon(user.getTeam()))) {
+                    targets.addTarget(new ActionTarget(pokemon));
+                }
+                break;
+
+            case All:
+                for (Pokemon pokemon : orderActivePokemonList()) {
+                    targets.addTarget(new ActionTarget(pokemon));
+                }
+                break;
+
+            case RandomOpponent:
+                targets.addTarget(new ActionTarget(
+                    1 - user.getTeam(),
+                    (int) (Math.random() * getActivePokemon(1 - user.getTeam()).size())
+                ));
+                break;
+
+            case UserField:
+                targets.addTarget(new ActionTarget(user.getTeam(), -1));
+                break;
+
+            case OpponentField:
+                targets.addTarget(new ActionTarget(1 - user.getTeam(), -1));
+                break;
+
+            case AllFields:
+                targets.addTarget(new ActionTarget(-1, -1));
+                break;
+
+            default:
+                break;
         }
 
-        move.setTarget(target);
+        if (storeSelection) move.setSelectedTargets(targets);
+        return targets;
+    }
+
+    public static void useMove(Move move, Pokemon user, ActionTargetList targets, boolean readyingAtStart, boolean called) {
+        if (move == null) return;
+
+        move.setTargets(targets);
+
+        // mudança de alvo
+        if (move.getCurrentMoveTarget() != move.getMoveTarget(false)) {
+            move.setCurrentMoveTarget(move.getMoveTarget(false));
+            targets = targetSelection(move, user, move.getSelectedTargets(), false, false, false);
+        }
+
+        if ((move.getMoveTarget(false) == MoveTarget.Normal || move.getMoveTarget(false) == MoveTarget.RandomOpponent)) {
+            ActionTarget targetAction = targets.getTargets().get(0);
+
+            if (!move.hasInherentProperty(InherentProperty.NotRedirectable)) {
+                // redireção por habilidade
+                for (Pokemon opponent : orderPokemon(getAllActivePokemon(user))) {
+                    if (opponent.getAbility().shouldActivate(AbilityActivation.RedirectMove)) {
+                        Pokemon newTarget = (Pokemon) opponent.getAbility().activate(opponent, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.RedirectMove);
+                        if (targetAction.convertTarget() != newTarget) {
+                            ActionTarget newActionTarget = new ActionTarget(newTarget);
+                            targets.getTargets().set(0, newActionTarget);
+                            targetAction = newActionTarget;
+                            break;
+                        }
+                    }
+                }
+
+                // redireção por status
+                for (Pokemon opponent : orderPokemon(getOpposingPokemon(user.getTeam()))) {
+                    boolean changed = false;
+                    for (StatusCondition condition : opponent.getVolatileStatusList()) {
+                        if (Arrays.asList(condition.getActivation()).contains(StatusActivation.RedirectMove)) {
+                            Pokemon newTarget = (Pokemon) condition.activate(opponent, user, move, null, true, StatusActivation.RedirectMove);
+                            if (targetAction.convertTarget() != newTarget) {
+                                ActionTarget newActionTarget = new ActionTarget(newTarget);
+                                targets.getTargets().set(0, newActionTarget);
+                                targetAction = newActionTarget;
+                                changed = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (changed) break;
+                }
+            }
+
+            // redireção se o alvo não existir mais no campo
+            if (targetAction.team != user.getTeam()) {
+                if (targetAction.convertTarget() == null || faintCheck(targetAction.convertTarget(), null, false)) {
+                    int targetTeam = targetAction.team;
+                    int newTargetSlot = 1 - targetAction.slot;
+                    if (newTargetSlot >= 0 && newTargetSlot < getActivePokemon(targetTeam).size() &&
+                        getActivePokemon(targetTeam).get(newTargetSlot) != null &&
+                        faintCheck(getActivePokemon(targetTeam).get(newTargetSlot), move, called)) {
+                        targets.getTargets().get(0).slot = newTargetSlot;
+                    }
+                }
+            }
+        }
+
+        targets.getTargets().removeIf(t ->
+            t.convertTarget() == null ||
+            faintCheck(t.convertTarget(), null, false)
+        );
 
         if (move.compare(Data.get().getMove("_switch_"))) {
             if (user.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) == null) {
-                switchOut(user, null, move);
+                switchOut(user, -1, move);
             } else {
-                Pokemon incomingPokemon = null;
+                int index;
                 if (move.getTemporaryProperties().contains(TemporaryProperty._Forced_)) {
-                    int index;
-                    if (user.getTeam() == 0) {
-                        index = yourActivePokemonIndex;
-                    } else {
-                        index = opponentActivePokemonIndex;
-                    }
-
-                    do {
-                        if (index >= 5) {
-                            index = 0;
-                        } else {
-                            index++;
-                        }
-                        incomingPokemon = teams.get(user.getTeam()).get(index);
-
-                        if (user.getTeam() == 0) {
-                            yourActivePokemonIndex = index;
-                        } else {
-                            opponentActivePokemonIndex = index;
-                        }
-                    } while (incomingPokemon == null ||
-                             incomingPokemon == Battle.opponentActivePokemon ||
-                             Battle.faintCheck(incomingPokemon, null, false));
+                    index = teams.get(user.getTeam()).nextIndex(getSlot(user));
                 } else {
                     MessageHandler.endGroup();
                     MessageHandler.printStack();
                     System.out.println("\n------------------------------------------\n");
-                    incomingPokemon = teams.get(user.getTeam()).get(pokemonToSwitchIn(user.getTeam(), true));
+                    index = pokemonToSwitchIn(teams.get(user.getTeam()), true);
                     System.out.println("\n------------------------------------------\n");
                     MessageHandler.newGroup();
                     MessageHandler.currentType = MessageType.M_SUCCESS;
                 }
-                switchOut(user, incomingPokemon, move);
+                switchOut(user, index, move);
             }
         } else if (move.compare(Data.get().getMove("_mega_evolve_"))) {
             for (PokemonTemplate form : user.getForms()) {
@@ -850,7 +974,7 @@ public class Battle {
                     ));
 
                     user.changeForm(form.getForm());
-                    megaEvolutionUsed[user.getTeam()] = true;
+                    teams.get(user.getTeam()).setMegaEvolutionUsed(true);
                     break;
                 }
             }
@@ -867,7 +991,7 @@ public class Battle {
                     ));
 
                     user.changeForm(form.getForm());
-                    ultraBurstUsed[user.getTeam()] = true;
+                    teams.get(user.getTeam()).setUltraBurstUsed(true);
                     break;
                 }
             }
@@ -886,28 +1010,28 @@ public class Battle {
                     ));
 
                     user.changeForm(form.getForm());
-                    terastallizationUsed[user.getTeam()] = true;
+                    teams.get(user.getTeam()).setTerastallizationUsed(true);
                     break;
                 }
             }
         } else if (readyingAtStart) {
             MessageHandler.currentType = MessageType.M_SUCCESS;
             if (move.primaryShouldActivate(MoveEffectActivation.TurnStart)) {
-                move.activatePrimary(user, target, null, null, 0, null, true, MoveEffectActivation.TurnStart);
+                move.activatePrimary(user, null, null, null, 0, null, true, MoveEffectActivation.TurnStart);
             }
         } else {
             if (move.primaryShouldActivate(MoveEffectActivation.CallTypeStart)) {
-                move.activatePrimary(user, target, move.getTrueType(), null, 0, null, false, MoveEffectActivation.CallTypeStart);
+                move.activatePrimary(user, null, move.getTrueType(), null, 0, null, false, MoveEffectActivation.CallTypeStart);
             }
 
             if (user.getAbility().shouldActivate(move, AbilityActivation.StartMessage)) {
-                user.getAbility().activate(user, target, move, null, null, 0, null, null, null, 0, true, AbilityActivation.StartMessage);
+                user.getAbility().activate(user, null, move, null, null, 0, null, null, null, 0, true, AbilityActivation.StartMessage);
             }
 
             if (!move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
                 for (StatusCondition condition : user.getVolatileStatusList()) {
                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.ChangeMove)) {
-                        move = (Move) condition.activate(user, target, move, null, true, StatusActivation.ChangeMove);
+                        move = (Move) condition.activate(user, null, move, null, true, StatusActivation.ChangeMove);
                     }
                 }
             }
@@ -919,14 +1043,16 @@ public class Battle {
                 !move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
                 // condições de status não-voláteis
                 if (Arrays.asList(user.getNonVolatileStatus().getActivation()).contains(StatusActivation.TryAct)) {
-                    canMove = (boolean) user.getNonVolatileStatus().activate(user, target, move, null, true, StatusActivation.TryAct);
+                    canMove = (boolean) user.getNonVolatileStatus().activate(user, null, move, null, true, StatusActivation.TryAct);
                 }
 
                 // condições de status voláteis
-                if (canMove && target != user) {
-                    for (StatusCondition condition : target.getVolatileStatusList()) {
-                        if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTryAct)) {
-                            canMove = (boolean) condition.activate(target, user, move, null, true, StatusActivation.OpponentTryAct);
+                if (canMove) {
+                    for (Pokemon opponent : getOpposingPokemon(user.getTeam())) {
+                        for (StatusCondition condition : opponent.getVolatileStatusList()) {
+                            if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTryAct)) {
+                                canMove = (boolean) condition.activate(opponent, user, move, null, true, StatusActivation.OpponentTryAct);
+                            }
                         }
                     }
                 }
@@ -934,12 +1060,10 @@ public class Battle {
                 if (canMove) {
                     for (StatusCondition condition : user.getVolatileStatusList()) {
                         if (Arrays.asList(condition.getActivation()).contains(StatusActivation.TryAct)) {
-                            canMove = (boolean) condition.activate(user, target, move, null, true, StatusActivation.TryAct);
+                            canMove = (boolean) condition.activate(user, null, move, null, true, StatusActivation.TryAct);
                         }
 
-                        if (battleOver) {
-                            return;
-                        }
+                        if (battleOver) return;
                     }
                 }
 
@@ -947,7 +1071,7 @@ public class Battle {
                 if (canMove) {
                     for (FieldCondition condition : generalField) {
                         if (condition.shouldActivate(FieldActivation.TryAct)) {
-                            canMove = (boolean) condition.activate(user, target, move, null, null, null, 0, false, true, FieldActivation.TryAct);
+                            canMove = (boolean) condition.activate(user, null, move, null, null, null, 0, false, true, FieldActivation.TryAct);
                         }
                     }
                 }
@@ -961,18 +1085,16 @@ public class Battle {
                     // condições de status voláteis
                     for (StatusCondition condition : user.getVolatileStatusList()) {
                         if (Arrays.asList(condition.getActivation()).contains(StatusActivation.TryMove)) {
-                            canMove2 = (boolean) condition.activate(user, target, move, null, true, StatusActivation.TryMove);
+                            canMove2 = (boolean) condition.activate(user, null, move, null, true, StatusActivation.TryMove);
                         }
 
-                        if (battleOver) {
-                            return;
-                        }
+                        if (battleOver) return;
                     }
 
                     // condições de status não-voláteis
                     if (canMove2) {
                         if (Arrays.asList(user.getNonVolatileStatus().getActivation()).contains(StatusActivation.TryMove)) {
-                            canMove2 = (boolean) user.getNonVolatileStatus().activate(user, target, move, null, true, StatusActivation.TryMove);
+                            canMove2 = (boolean) user.getNonVolatileStatus().activate(user, null, move, null, true, StatusActivation.TryMove);
                         }
                     }
                 }
@@ -984,7 +1106,7 @@ public class Battle {
                             if (move.isZPowered() &&
                                 move.getZEffect() != null &&
                                 move.zShouldActivate(MoveEffectActivation.ZNormal)) {
-                                zEffectActivated = (boolean) move.activateZ(user, target, null, null, 0, null, true, MoveEffectActivation.ZNormal);
+                                zEffectActivated = (boolean) move.activateZ(user, null, null, null, 0, null, true, MoveEffectActivation.ZNormal);
                             }
 
                             if (move.isZMove() || !zEffectActivated) {
@@ -1025,66 +1147,18 @@ public class Battle {
 
                     if (!move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
                         if (user.getAbility().shouldActivate(move, AbilityActivation.UseMove)) {
-                            user.getAbility().activate(user, target, move, null, null, 0, null, null, null, 0, true, AbilityActivation.UseMove);
+                            user.getAbility().activate(user, null, move, null, null, 0, null, null, null, 0, true, AbilityActivation.UseMove);
                         }
 
                         if (user.getItem().shouldActivate(ItemActivation.UseMove)) {
-                            user.getItem().activate(user, user, target, move, null, true, ItemActivation.UseMove);
+                            user.getItem().activate(user, user, null, move, null, true, ItemActivation.UseMove);
                         }
                     }
 
                     MessageHandler.currentType = MessageType.M_FAIL;
 
-                    boolean[] moveSuccessful = successCheck(move, user, target);
-                    boolean moveHit = false;
-                    if (moveSuccessful[0]) {
-                        moveHit = accuracyCheck(move, user, target);
-                        if (moveHit) {
-                            MessageHandler.currentType = MessageType.M_SUCCESS;
-                            Damage.directDamage(user, target, move, false);
-
-                            for (Pokemon pokemon : orderActivePokemonList()) {
-                                if (pokemon != user) {
-                                    if (pokemon.getAbility().shouldActivate(move, AbilityActivation.AnyMoveSuccess)) {
-                                        pokemon.getAbility().activate(pokemon, getOpposingPokemon(pokemon.getTeam()), move, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyMoveSuccess);
-                                    }
-                                }
-                            }
-                        } else {
-                            MessageHandler.add("move", "miss", Map.of(
-                                "Pokemon", target.getName(true, false)
-                            ));
-                        }
-                    }
-
-                    if (!moveHit) {
-                        if (moveSuccessful[1]) {
-                            if (move.primaryShouldActivate(MoveEffectActivation.Miss)) {
-                                move.activatePrimary(user, target, null, null, 0, null, true, MoveEffectActivation.Miss);
-                            }
-                            faintCheck(user, null, true);
-
-                            // o efeito de Round executa mesmo se o primeiro uso errar
-                            for (int i = actionOrder.indexOf(currentPriorityBracket); i < actionOrder.size(); i++) {
-                                PriorityBracket priorityBracket = actionOrder.get(i);
-                                int currentJ = priorityBracket == currentPriorityBracket ? priorityBracket.actions.indexOf(currentAction) : 0;
-                                for (int j = currentJ; j < priorityBracket.actions.size(); j++) {
-                                    Action action = priorityBracket.actions.get(j);
-
-                                    if (action.move != null &&
-                                        Arrays.asList(action.move.getPrimaryConditions()).contains(MoveEffectActivation.OpponentMove) &&
-                                        action.target == user) {
-                                        action.move.activatePrimary(action.user, user, null, null, 0, null, true, MoveEffectActivation.OpponentMove);
-                                        j--;
-                                        // TODO ajustar pra doubles
-                                    }
-                                }
-                            }
-                        }
-
-                        if (move.primaryShouldActivate(MoveEffectActivation.Fail)) {
-                            move.activatePrimary(user, target, null, null, 0, null, true, MoveEffectActivation.Fail);
-                        }
+                    if (targets.getTargets().isEmpty()) {
+                        MessageHandler.add("move", "fail no target", null);
 
                         user.setReadiedMove(null);
                         move.setConsecutiveUses(-1);
@@ -1093,6 +1167,63 @@ public class Battle {
                         for (StatusCondition condition : user.getVolatileStatusList()) {
                             if (Arrays.asList(condition.getActivation()).contains(StatusActivation.FailMove)) {
                                 condition.activate(user, user, move, null, true, StatusActivation.FailMove);
+                            }
+                        }
+                    } else {
+                        List<ActionTarget> hitTargets = new ArrayList<>();
+
+                        boolean[] moveSuccessfulUser = successCheckUser(move, user, targets.getTargets());
+                        for (ActionTarget actionTarget : targets.getTargets()) {
+                            boolean redirect = false;
+                            if (move.primaryShouldActivate(MoveEffectActivation.RedirectTarget)) {
+                                redirect = (boolean) move.activatePrimary(user, actionTarget.convertTarget(), null, null, 0, null, true, MoveEffectActivation.RedirectTarget);
+                            }
+
+                            // TODO armazenamento de mensagens
+                            ActionTarget target = successfulTarget(move, user, actionTarget, moveSuccessfulUser, true);
+                            if (target == null && redirect) {
+                                target = successfulTarget(move, user, new ActionTarget(actionTarget.team, 1-actionTarget.slot), moveSuccessfulUser, false);
+                            }
+                            if (target != null) hitTargets.add(target);
+                        }
+
+                        for (ActionTarget target : hitTargets) {
+                            if (!targets.getTargets().contains(target)) targets.addTarget(target);
+                        }
+
+                        if (!hitTargets.isEmpty()) {
+                            MessageHandler.currentType = MessageType.M_SUCCESS;
+
+                            List<Pokemon> hitPokemon = new ArrayList<>();
+                            for (ActionTarget actionTarget : hitTargets) {
+                                hitPokemon.add(actionTarget.convertTarget());
+                            }
+                            Damage.directDamage(user, hitPokemon, move, false);
+
+                            for (ActionTarget target : move.getTargets().getTargets()) {
+                                if (!targets.getTargets().contains(target)) targets.addTarget(target);
+                            }
+
+                            for (Pokemon pokemon : orderActivePokemonList()) {
+                                if (pokemon != user) {
+                                    if (pokemon.getAbility().shouldActivate(move, AbilityActivation.AnyMoveSuccess)) {
+                                        pokemon.getAbility().activate(pokemon, null, move, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyMoveSuccess);
+                                    }
+                                }
+                            }
+                        } else {
+                            if (move.primaryShouldActivate(MoveEffectActivation.Fail)) {
+                                move.activatePrimary(user, null, null, null, 0, null, true, MoveEffectActivation.Fail);
+                            }
+
+                            user.setReadiedMove(null);
+                            move.setConsecutiveUses(-1);
+                            user.setCurrentMoveFailed(true);
+
+                            for (StatusCondition condition : user.getVolatileStatusList()) {
+                                if (Arrays.asList(condition.getActivation()).contains(StatusActivation.FailMove)) {
+                                    condition.activate(user, user, move, null, true, StatusActivation.FailMove);
+                                }
                             }
                         }
                     }
@@ -1108,9 +1239,12 @@ public class Battle {
                         if (!affectedMove.compare(Data.get().getMove("struggle"))) {
                             int ppConsumption = 1;
 
-                            if (target != user &&
-                                target.getAbility().shouldActivate(AbilityActivation.PPConsumption)) {
-                                ppConsumption = (int) target.getAbility().activate(target, user, affectedMove, null, null, 0, null, null, null, 0, true, AbilityActivation.PPConsumption);
+                            for (ActionTarget actionTarget : move.getTargets().getTargets()) {
+                                Pokemon target = actionTarget.convertTarget();
+                                if (target.getTeam() != user.getTeam() &&
+                                    target.getAbility().shouldActivate(AbilityActivation.PPConsumption)) {
+                                    ppConsumption += (int) target.getAbility().activate(target, user, affectedMove, null, null, 0, null, null, null, 0, true, AbilityActivation.PPConsumption);
+                                }
                             }
 
                             if (affectedMove.getCurrentPP()-ppConsumption < 0) {
@@ -1132,7 +1266,7 @@ public class Battle {
 
                     lastUsedMove = affectedMove;
                     if (move.isZMove() || move.isZPowered()) {
-                        zMoveUsed[user.getTeam()] = true;
+                        teams.get(user.getTeam()).setZMoveUsed(true);
                     }
                 } else {
                     user.setReadiedMove(null);
@@ -1180,8 +1314,12 @@ public class Battle {
             move.setZPowered(false);
         }
 
+        if (move.primaryShouldActivate(MoveEffectActivation.ActionEnd)) {
+            move.activatePrimary(user, null, null, null, 0, null, true, MoveEffectActivation.ActionEnd);
+        }
+
         move.revertType();
-        move.setTarget(null);
+        move.setTargets(null);
         user.orderVolatileStatusList();
     }
 
@@ -1190,14 +1328,10 @@ public class Battle {
         weather.countDown();
         for (Pokemon pokemon : activePokemon) {
             if (!faintCheck(pokemon, null, false)) {
-                Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
                 if (getWeather(null).shouldActivate(FieldActivation.EndOfTurn)) {
-                    getWeather(null).activate(pokemon, opponent, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
+                    getWeather(null).activate(pokemon, null, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
 
-                    if (battleOver) {
-                        return;
-                    }
+                    if (battleOver) return;
                 }
             }
         }
@@ -1206,10 +1340,8 @@ public class Battle {
         terrain.countDown();
         for (Pokemon pokemon : activePokemon) {
             if (!faintCheck(pokemon, null, false)) {
-                Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
                 if (terrain.shouldActivate(pokemon, FieldActivation.EndOfTurn)) {
-                    terrain.activate(pokemon, opponent, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
+                    terrain.activate(pokemon, null, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
                 }
             }
         }
@@ -1217,51 +1349,37 @@ public class Battle {
         // habilidades
         for (Pokemon pokemon : activePokemon) {
             if (!faintCheck(pokemon, null, false)) {
-                Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
                 if (pokemon.getAbility().shouldActivate(AbilityActivation.TurnEnd)) {
-                    pokemon.getAbility().activate(pokemon, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.TurnEnd);
+                    pokemon.getAbility().activate(pokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.TurnEnd);
                 }
             }
         }
         for (Pokemon pokemon : activePokemon) {
-            Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
             if (pokemon.getAbility().shouldActivate(AbilityActivation.AfterTurnEnd)) {
-                pokemon.getAbility().activate(pokemon, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AfterTurnEnd);
+                pokemon.getAbility().activate(pokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AfterTurnEnd);
             }
         }
 
         // condições de status voláteis
         for (Pokemon pokemon : activePokemon) {
-            Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
             for (StatusCondition condition : pokemon.getVolatileStatusList()) {
                 if (Arrays.asList(condition.getActivation()).contains(StatusActivation.EndOfTurn)) {
-                    condition.activate(pokemon, opponent, null, null, true, StatusActivation.EndOfTurn);
+                    condition.activate(pokemon, null, null, null, true, StatusActivation.EndOfTurn);
                 }
 
-                if (battleOver) {
-                    return;
-                }
+                if (battleOver) return;
 
-                if (faintCheck(pokemon, null, false)) {
-                    break;
-                }
+                if (faintCheck(pokemon, null, false)) break;
             }
         }
 
         // condições de status não-voláteis
         for (Pokemon pokemon : activePokemon) {
-            Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
             if (Arrays.asList(pokemon.getNonVolatileStatus().getActivation()).contains(StatusActivation.EndOfTurn)) {
-                pokemon.getNonVolatileStatus().activate(pokemon, opponent, null, null, true, StatusActivation.EndOfTurn);
+                pokemon.getNonVolatileStatus().activate(pokemon, null, null, null, true, StatusActivation.EndOfTurn);
             }
 
-            if (battleOver) {
-                return;
-            }
+            if (battleOver) return;
         }
 
         // outros efeitos de campo
@@ -1273,13 +1391,9 @@ public class Battle {
             if (condition.shouldActivate(FieldActivation.EndOfTurn)) {
                 for (Pokemon pokemon : activePokemon) {
                     if (!faintCheck(pokemon, null, false)) {
-                        Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
+                        condition.activate(pokemon, null, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
 
-                        condition.activate(pokemon, opponent, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
-
-                        if (battleOver) {
-                            return;
-                        }
+                        if (battleOver) return;
                     }
                 }
             }
@@ -1288,92 +1402,121 @@ public class Battle {
                 condition.activate(null, null, null, null, null, null, 0, false, true, FieldActivation.EndOfTurnOnce);
             }
         }
-        for (int i = 0; i < generalField.size(); i++) {
-            FieldCondition condition = generalField.get(i);
-            if (condition.compare(Data.get().getFieldCondition("placeholder"))) {
-                generalField.remove(condition);
-                i--;
-            }
-        }
+        cleanGeneralFieldConditions();
 
         // campos de equipes
-        for (List<FieldCondition> field : teamFields) {
-            for (FieldCondition condition : field) {
-                condition.countDown(field);
+        for (Team team : teams) {
+            for (FieldCondition condition : team.getFieldConditions()) {
+                condition.countDown(team);
 
                 if (condition.shouldActivate(FieldActivation.EndOfTurn)) {
                     for (Pokemon pokemon : activePokemon) {
                         if (!faintCheck(pokemon, null, false)) {
-                            Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
+                            if (team.getTeamNumber() == pokemon.getTeam()) {
+                                condition.activate(pokemon, null, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
 
-                            if (teamFields.indexOf(field) == pokemon.getTeam()) {
-                                condition.activate(pokemon, opponent, null, null, null, null, 0, false, true, FieldActivation.EndOfTurn);
-
-                                if (battleOver) {
-                                    return;
-                                }
+                                if (battleOver) return;
                             }
                         }
                     }
                 }
             }
-            for (int i = 0; i < field.size(); i++) {
-                FieldCondition condition = field.get(i);
-                if (condition.compare(Data.get().getFieldCondition("placeholder"))) {
-                    field.remove(condition);
-                    i--;
-                }
-            }
+            team.cleanFieldConditions();
         }
 
         // movimentos atrasados
-        for (List<Move> teamDelayedMoves : delayedMoves) {
-            for (Move move : teamDelayedMoves) {
+        for (Team team : teams) {
+            for (Move move : team.getDelayedMoves()) {
                 for (MoveEffect effect : move.getPrimaryEffect()) {
                     effect.countDown();
 
                     if (move.primaryShouldActivate(MoveEffectActivation.DelayedTurnEnd)) {
                         for (Pokemon pokemon : activePokemon) {
-                            if (delayedMoves.indexOf(teamDelayedMoves) == pokemon.getTeam()) {
-                                Pokemon target = effect.getTarget() == EffectTarget.Target ? getOpposingPokemon(pokemon.getTeam()) : pokemon;
-                                move.activatePrimarySingle(effect, move.getUser(), target, null, null, 0, null, true, MoveEffectActivation.DelayedTurnEnd);
+                            if (team.getTeamNumber() == pokemon.getTeam()) {
+                                for (ActionTarget actionTarget : move.getTargets().getTargets()) {
+                                    move.activatePrimarySingle(effect, move.getUser(), actionTarget.convertTarget(), null, null, 0, null, true, MoveEffectActivation.DelayedTurnEnd);
 
-                                if (battleOver) {
-                                    return;
+                                    if (battleOver) return;
                                 }
                             }
                         }
                     }
                 }
             }
-            for (int i = 0; i < teamDelayedMoves.size(); i++) {
-                Move move = teamDelayedMoves.get(i);
-                if (move.compare(Data.get().getMove("_placeholder_"))) {
-                    teamDelayedMoves.remove(move);
-                    i--;
-                }
-            }
+            team.cleanDelayedMoves();
         }
 
         // itens
         for (Pokemon pokemon : activePokemon) {
             if (!faintCheck(pokemon, null, false)) {
-                Pokemon opponent = getOpposingPokemon(pokemon.getTeam());
-
                 if (pokemon.getItem().shouldActivate(ItemActivation.EndOfTurn)) {
-                    pokemon.getItem().activate(pokemon, pokemon, opponent, null, null, true, ItemActivation.EndOfTurn);
+                    pokemon.getItem().activate(pokemon, pokemon, null, null, null, true, ItemActivation.EndOfTurn);
                 }
             }
         }
     }
 
-    public static boolean[] successCheck( // 0: sucesso, 1: acerto
-        Move move, Pokemon user, Pokemon target
+    public static ActionTarget successfulTarget(Move move, Pokemon user, ActionTarget target, boolean[] moveSuccessfulUser, boolean showMessages) {
+        boolean[] moveSuccessful = moveSuccessfulUser;
+        if (moveSuccessful[0]) {
+            if (target.slot == -1) {
+                if (target.team != -1) {
+                    for (Pokemon pokemon : orderPokemon(getActivePokemon(target.team))) {
+                        moveSuccessful = successCheckTarget(move, user, pokemon, showMessages);
+                    }
+                }
+            } else {
+                moveSuccessful = successCheckTarget(move, user, target.convertTarget(), showMessages);
+            }
+        }
+
+        Pokemon targetPokemon = target.convertTarget();
+        boolean moveHit = false;
+        if (moveSuccessful[0]) {
+            moveHit = accuracyCheck(move, user, targetPokemon);
+            if (moveHit) {
+                return target;
+            } else if (showMessages) {
+                MessageHandler.add("move", "miss", Map.of(
+                    "Pokemon", targetPokemon.getName(true, false)
+                ));
+            }
+        }
+
+        if (!moveHit) {
+            if (moveSuccessful[1]) {
+                if (move.primaryShouldActivate(MoveEffectActivation.Miss)) {
+                    move.activatePrimary(user, targetPokemon, null, null, 0, null, true, MoveEffectActivation.Miss);
+                }
+                faintCheck(user, null, true);
+
+                // o efeito de Round executa mesmo se o primeiro uso errar
+                for (int i = actionOrder.indexOf(currentPriorityBracket); i < actionOrder.size(); i++) {
+                    PriorityBracket priorityBracket = actionOrder.get(i);
+                    int currentJ = priorityBracket == currentPriorityBracket ? priorityBracket.actions.indexOf(currentAction) : 0;
+                    for (int j = currentJ; j < priorityBracket.actions.size(); j++) {
+                        Action action = priorityBracket.actions.get(j);
+
+                        if (action.move != null &&
+                            Arrays.asList(action.move.getPrimaryConditions()).contains(MoveEffectActivation.OpponentMove) &&
+                            action.user != user) {
+                            action.move.activatePrimary(action.user, user, null, null, 0, null, true, MoveEffectActivation.OpponentMove);
+                            j--;
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public static boolean[] successCheckUser( // 0: sucesso, 1: acerto
+        Move move, Pokemon user, List<ActionTarget> actionTargets
     ) {
-        // falha por falta de alvo
-        if (faintCheck(target, null, false)) {
-            MessageHandler.add("move", "fail no target", null);
-            return new boolean[] {false, false};
+        List<Pokemon> targets = new ArrayList<>();
+        for (ActionTarget actionTarget : actionTargets) {
+            targets.add(actionTarget.convertTarget());
         }
 
         // falha por habilidade do usuário
@@ -1396,13 +1539,13 @@ public class Battle {
 
         // falha por condição de status de qualquer outro Pokémon
         // ex: Snatch e Hydrokinesis
-        // TODO ajustar para doubles
-        Pokemon opponent = getOpposingPokemon(user.getTeam());
-        for (StatusCondition condition : opponent.getVolatileStatusList()) {
-            if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTryUseMoveAny)) {
-                boolean[] success = (boolean[]) condition.activate(opponent, user, move, null, true, StatusActivation.OpponentTryUseMoveAny);
-                if (!success[0]) {
-                    return new boolean[] {false, success[1]};
+        for (Pokemon opponent : getOpposingPokemon(user.getTeam())) {
+            for (StatusCondition condition : opponent.getVolatileStatusList()) {
+                if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTryUseMoveAny)) {
+                    boolean[] success = (boolean[]) condition.activate(opponent, user, move, null, true, StatusActivation.OpponentTryUseMoveAny);
+                    if (!success[0]) {
+                        return new boolean[] {false, success[1]};
+                    }
                 }
             }
         }
@@ -1426,13 +1569,13 @@ public class Battle {
             }
         }
 
-        // falha por condição própria
+        // falha por condição própria independente do alvo
         // ex: Fake Out
         List<boolean[]> effectSuccesses = new ArrayList<>();
 
         for (MoveEffect moveEffect : move.getPrimaryEffect()) {
-            if (moveEffect.shouldActivate(MoveEffectActivation.TryUse)) {
-                effectSuccesses.add((boolean[]) move.activatePrimarySingle(moveEffect, user, target, null, null, 0, null, true, MoveEffectActivation.TryUse));
+            if (moveEffect.shouldActivate(MoveEffectActivation.TryUseSelf)) {
+                effectSuccesses.add((boolean[]) move.activatePrimarySingle(moveEffect, user, null, null, null, 0, null, true, MoveEffectActivation.TryUseSelf));
             }
         }
 
@@ -1457,46 +1600,84 @@ public class Battle {
         }
 
         // falha por clima e terreno
-        // ex: Desolate Land, Psychic Terrain
-        if (getWeather(move).shouldActivate(target, FieldActivation.TryUseMove)) {
-            boolean[] success = (boolean[]) getWeather(move).activate(target, user, move, null, null, null, 0, false, true, FieldActivation.TryUseMove);
+        // ex: Desolate Land
+        if (getWeather(move).shouldActivate(FieldActivation.TryUseMove)) {
+            boolean[] success = (boolean[]) getWeather(move).activate(null, user, move, null, null, null, 0, false, true, FieldActivation.TryUseMove);
             if (!success[0]) {
                 return new boolean[] {false, success[1]};
             }
         }
 
-        if (terrain.shouldActivate(target, FieldActivation.TryUseMove)) {
-            boolean[] success = (boolean[]) terrain.activate(target, user, move, null, null, null, 0, false, true, FieldActivation.TryUseMove);
-            if (!success[0]) {
-                return new boolean[] {false, success[1]};
-            }
-        }
+        return new boolean[] {true, true};
+    }
 
+    public static boolean[] successCheckTarget( // 0: sucesso, 1: acerto
+        Move move, Pokemon user, Pokemon target, boolean showMessages
+    ) {
         // falha por condição de status do alvo
         // ex: Protect, Magic Coat
         for (StatusCondition condition : target.getVolatileStatusList()) {
             if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentTryUseMoveTargeted)) {
-                boolean[] success = (boolean[]) condition.activate(target, user, move, null, true, StatusActivation.OpponentTryUseMoveTargeted);
+                boolean[] success = (boolean[]) condition.activate(target, user, move, null, showMessages, StatusActivation.OpponentTryUseMoveTargeted);
                 if (!success[0]) {
                     return new boolean[] {false, success[1]};
                 }
+            }
+        }
+
+        // falha por terreno
+        // ex: Psychic Terrain
+        if (terrain.shouldActivate(target, FieldActivation.TryUseMove)) {
+            boolean[] success = (boolean[]) terrain.activate(target, user, move, null, null, null, 0, false, showMessages, FieldActivation.TryUseMove);
+            if (!success[0]) {
+                return new boolean[] {false, success[1]};
             }
         }
 
         // falha por condição de campo do lado do alvo
         // ex: Wide Guard
-        for (FieldCondition condition : teamFields.get(target.getTeam())) {
+        for (FieldCondition condition : teams.get(target.getTeam()).getFieldConditions()) {
             if (Arrays.asList(condition.getFieldActivation()).contains(FieldActivation.OpponentTryUseMove)) {
-                boolean[] success = (boolean[]) condition.activate(target, user, move, null, null, null, 0, false, true, FieldActivation.OpponentTryUseMove);
+                boolean[] success = (boolean[]) condition.activate(target, user, move, null, null, null, 0, false, showMessages, FieldActivation.OpponentTryUseMove);
                 if (!success[0]) {
                     return new boolean[] {false, success[1]};
                 }
             }
         }
 
+        // falha por condição própria dependente do alvo
+        // ex: After You, Charm
+        List<boolean[]> effectSuccesses = new ArrayList<>();
+
+        for (MoveEffect moveEffect : move.getPrimaryEffect()) {
+            if (moveEffect.shouldActivate(MoveEffectActivation.TryUseTarget)) {
+                effectSuccesses.add((boolean[]) move.activatePrimarySingle(moveEffect, user, target, null, null, 0, null, showMessages, MoveEffectActivation.TryUseTarget));
+            }
+        }
+
+        boolean printMessage = showMessages;
+        if (!effectSuccesses.isEmpty()) {
+            boolean anySuccess = false;
+            for (boolean[] success : effectSuccesses) {
+                if (success[0] == true) {
+                    anySuccess = true;
+                    break;
+                } else if (success[1] == false) {
+                    printMessage = false;
+                }
+            }
+
+            if (!anySuccess) {
+                if (printMessage) {
+                    MessageHandler.add("move", "fail", null);
+                }
+                return new boolean[] {false, false};
+            }
+        }
+
         // falha por habilidade do alvo
         if (target.getAbility().shouldActivate(move, AbilityActivation.TryHitUser)) {
-            boolean[] success = (boolean[]) target.getAbility().activate(target, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.TryHitUser);
+            boolean[] success = (boolean[]) target.getAbility().activate(target, user, move, null, null, 0, null, null, null, 0, showMessages, AbilityActivation.TryHitUser);
             if (!success[0]) {
                 return new boolean[] {false, success[1]};
             }
@@ -1507,17 +1688,19 @@ public class Battle {
         // - o usuário está carregando ou recarregando (ex: tipo Fantasma usando Razor Wind)
         // - o movimento é atrasado e ainda não é hora de acertar
         boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
-                           user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
+                            user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
         boolean recharging = user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) != null;
 
         boolean properHit = !move.isMoveType(MoveType.Delayed) ||
                             move.getTemporaryProperties().contains(TemporaryProperty.FutureHit);
         boolean immune = (move.getCategory() != Category.Status || move.hasInherentProperty(InherentProperty.TypeChartAffected)) && Damage.ineffective(move, target) ||
-                          move.getCategory() == Category.Status && Damage.ineffectiveStatus(move, target);
+                            move.getCategory() == Category.Status && Damage.ineffectiveStatus(move, target);
         if (!charging && !recharging && properHit && immune) {
-            MessageHandler.add("effectiveness", "ineffective", Map.of(
-                "Pokemon", target.getName(true, false)
-            ));
+            if (showMessages) {
+                MessageHandler.add("effectiveness", "ineffective", Map.of(
+                    "Pokemon", target.getName(true, false)
+                ));
+            }
             return new boolean[] {false, true};
         }
 
@@ -1540,12 +1723,14 @@ public class Battle {
         if (user.getAbility().shouldActivate(AbilityActivation.HitGuarantee)) {
             user.getAbility().activate(user, target, move, null, null, 0, null, null, null, 0, true, AbilityActivation.HitGuarantee);
         }
-        if (target.getAbility().shouldActivate(AbilityActivation.OpponentHitGuarantee)) {
-            target.getAbility().activate(target, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentHitGuarantee);
-        }
-        for (StatusCondition condition : target.getVolatileStatusList()) {
-            if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentHitGuarantee)) {
-                condition.activate(target, user, move, null, true, StatusActivation.OpponentHitGuarantee);
+        if (target != null) {
+            if (target.getAbility().shouldActivate(AbilityActivation.OpponentHitGuarantee)) {
+                target.getAbility().activate(target, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentHitGuarantee);
+            }
+            for (StatusCondition condition : target.getVolatileStatusList()) {
+                if (Arrays.asList(condition.getActivation()).contains(StatusActivation.OpponentHitGuarantee)) {
+                    condition.activate(target, user, move, null, true, StatusActivation.OpponentHitGuarantee);
+                }
             }
         }
 
@@ -1555,11 +1740,13 @@ public class Battle {
         }
 
         // semi-invulnerabilidade é ignorada por CantMiss
-        StatusCondition charge = target.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"));
-        if (charge != null) {
-            if (Arrays.asList(charge.getActivation()).contains(StatusActivation.Invulnerability) &&
-                !((boolean) charge.activate(target, user, move, null, true, StatusActivation.Invulnerability))) {
-                return false;
+        if (target != null) {
+            StatusCondition charge = target.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"));
+            if (charge != null) {
+                if (Arrays.asList(charge.getActivation()).contains(StatusActivation.Invulnerability) &&
+                    !((boolean) charge.activate(target, user, move, null, true, StatusActivation.Invulnerability))) {
+                    return false;
+                }
             }
         }
 
@@ -1597,7 +1784,7 @@ public class Battle {
             }
         }
 
-        if (accuracy != -1) {
+        if (accuracy != -1 && target != null) {
             if (target.getAbility().shouldActivate(move, AbilityActivation.OpponentAccuracyCalc)) {
                 accuracy *= (double) target.getAbility().activate(target, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.OpponentAccuracyCalc);
             }
@@ -1636,21 +1823,21 @@ public class Battle {
         }
     }
 
-    public static int pokemonToSwitchIn(int teamNumber, boolean mandatory) {
+    public static int pokemonToSwitchIn(Team team, boolean mandatory) {
         int pokemonInTeam = 0;
-        List<Pokemon> team = teams.get(teamNumber);
-        Pokemon pokemonInBattle = teamNumber == 0 ? yourActivePokemon : opponentActivePokemon;
-        int pokemonInBattleIndex = teamNumber == 0 ? yourActivePokemonIndex : opponentActivePokemonIndex;
+        List<Pokemon> pokemonInBattle = Arrays.asList(team.getActivePokemon());
+        List<Integer> pokemonInBattleIndex = Arrays.asList(team.getActiveIndexes());
+        List<Integer> pokemonInQueueIndex = team.getQueuedIndexes();
         int limit = mandatory ? 0 : -1;
 
         System.out.println("- Choose the next Pokémon " + (mandatory ? "" : "(0 to cancel) ") + "-\n");
 
         int index;
-        for (int i = 1; i <= team.size(); i++) {
-            if (team.get(i-1) != null) {
-                System.out.println(i + ". " + team.get(i-1).getTrueNameAndForm(false, false) +
-                                   (faintCheck(team.get(i-1), null, false) ? " (Fainted)" : "") +
-                                   (team.get(i-1) == pokemonInBattle && !faintCheck(team.get(i-1), null, false) ? " (in battle)" : ""));
+        for (int i = 1; i <= team.getTeam().size(); i++) {
+            if (team.getTeam().get(i-1) != null) {
+                System.out.println(i + ". " + team.getTeam().get(i-1).getTrueNameAndForm(false, false) +
+                                   (faintCheck(team.getTeam().get(i-1), null, false) ? " (Fainted)" : "") +
+                                   (pokemonInBattle.contains(team.getTeam().get(i-1)) && !faintCheck(team.getTeam().get(i-1), null, false) ? " (in battle)" : ""));
                 pokemonInTeam++;
             }
         }
@@ -1659,21 +1846,19 @@ public class Battle {
 
             if (index >= limit && index < pokemonInTeam) {
                 if (!(!mandatory && index == -1)) {
-                    if (!faintCheck(team.get(index), null, false)) {
-                        if (index != pokemonInBattleIndex) {
-                            if (teamNumber == 0) {
-                                yourActivePokemonIndex = index;
-                            } else {
-                                opponentActivePokemonIndex = index;
-                            }
-
-                            return index;
-                        } else {
-                            System.out.println("!- " + team.get(index).getTrueName(false, false) + " is already in battle -!");
+                    if (!faintCheck(team.getTeam().get(index), null, false)) {
+                        if (pokemonInBattleIndex.contains(index)) {
+                            System.out.println("!- " + team.getTeam().get(index).getTrueName(false, false) + " is already in battle -!");
                             index = -2;
+                        } else if (pokemonInQueueIndex.contains(index)) {
+                            System.out.println("!- " + team.getTeam().get(index).getTrueName(false, false) + " is already coming to battle -!");
+                            index = -2;
+                        } else {
+                            team.queueIndex(index);
+                            return index;
                         }
                     } else {
-                        System.out.println("!- " + team.get(index).getTrueName(false, false) + " is unable to battle -!");
+                        System.out.println("!- " + team.getTeam().get(index).getTrueName(false, false) + " is unable to battle -!");
                         index = -2;
                     }
                 }
@@ -1687,15 +1872,15 @@ public class Battle {
 
     public static int pokemonToRevive(int teamNumber) {
         int pokemonInTeam = 0;
-        List<Pokemon> team = teams.get(teamNumber);
+        Team team = teams.get(teamNumber);
 
         System.out.println("- Choose the Pokémon you want to revive -\n");
 
         int index;
-        for (int i = 1; i <= team.size(); i++) {
-            if (team.get(i-1) != null) {
-                System.out.println(i + ". " + team.get(i-1).getTrueNameAndForm(false, false) +
-                                   (faintCheck(team.get(i-1), null, false) ? " (Fainted)" : ""));
+        for (int i = 1; i <= team.getTeam().size(); i++) {
+            if (team.getTeam().get(i-1) != null) {
+                System.out.println(i + ". " + team.getTeam().get(i-1).getTrueNameAndForm(false, false) +
+                                   (faintCheck(team.getTeam().get(i-1), null, false) ? " (Fainted)" : ""));
                 pokemonInTeam++;
             }
         }
@@ -1703,8 +1888,8 @@ public class Battle {
             index = App.readOption("\n> ") - 1;
 
             if (index >= 0 && index < pokemonInTeam) {
-                if (!faintCheck(team.get(index), null, false)) {
-                    System.out.println("!- " + team.get(index).getTrueName(false, false) + " is already up -!");
+                if (!faintCheck(team.getTeam().get(index), null, false)) {
+                    System.out.println("!- " + team.getTeam().get(index).getTrueName(false, false) + " is already up -!");
                     index = -1;
                 } else {
                     return index;
@@ -1717,62 +1902,25 @@ public class Battle {
         return index;
     }
 
-    public static void orderActions(Move move1, Pokemon pokemon1, Move move2, Pokemon pokemon2) {
-        List<Action> allActions = new ArrayList<>();
+    public static void orderActions(List<Action> allActions) {
+        for (Action action : allActions) {
+            if (Arrays.asList(action.move.getPrimaryConditions()).contains(MoveEffectActivation.TurnStart)) {
+                Move preMove = new Move(action.move, action.user);
+                preMove.addProperty(TemporaryProperty.Readying);
+                allActions.add(new Action(preMove, action.user, action.targets));
+            }
 
-        Pokemon target1;
-        if (move1.targetsOpponent()) {
-            target1 = pokemon2;
-        } else {
-            target1 = pokemon1;
-        }
+            if (action.user.getBattleAction() == 4) {
+                allActions.add(new Action(new Move(Data.get().getMove("_mega_evolve_"), action.user), action.user, action.targets));
+            }
 
-        allActions.add(new Action(move1, pokemon1, target1));
+            if (action.user.getBattleAction() == 5) {
+                allActions.add(new Action(new Move(Data.get().getMove("_ultra_burst_"), action.user), action.user, action.targets));
+            }
 
-        if (Arrays.asList(move1.getPrimaryConditions()).contains(MoveEffectActivation.TurnStart)) {
-            Move preMove1 = new Move(move1, pokemon1);
-            preMove1.addProperty(TemporaryProperty.Readying);
-            allActions.add(new Action(preMove1, pokemon1, target1));
-        }
-
-        if (pokemon1.getBattleAction() == 4) {
-            allActions.add(new Action(new Move(Data.get().getMove("_mega_evolve_"), pokemon1), pokemon1, target1));
-        }
-
-        if (pokemon1.getBattleAction() == 5) {
-            allActions.add(new Action(new Move(Data.get().getMove("_ultra_burst_"), pokemon1), pokemon1, target1));
-        }
-
-        if (pokemon1.getBattleAction() == 6) {
-            allActions.add(new Action(new Move(Data.get().getMove("_terastallize_"), pokemon1), pokemon1, target1));
-        }
-
-
-        Pokemon target2;
-        if (move2.targetsOpponent()) {
-            target2 = pokemon1;
-        } else {
-            target2 = pokemon2;
-        }
-
-        allActions.add(new Action(move2, pokemon2, target2));
-
-        if (Arrays.asList(move2.getPrimaryConditions()).contains(MoveEffectActivation.TurnStart)) {
-            Move preMove2 = new Move(move2, pokemon2);
-            preMove2.addProperty(TemporaryProperty.Readying);
-            allActions.add(new Action(preMove2, pokemon2, target2));
-        }
-
-        if (pokemon2.getBattleAction() == 4) {
-            allActions.add(new Action(new Move(Data.get().getMove("_mega_evolve_"), pokemon2), pokemon2, target2));
-        }
-
-        if (pokemon2.getBattleAction() == 5) {
-            allActions.add(new Action(new Move(Data.get().getMove("_ultra_burst_"), pokemon2), pokemon2, target2));
-        }
-
-        if (pokemon2.getBattleAction() == 6) {
-            allActions.add(new Action(new Move(Data.get().getMove("_terastallize_"), pokemon2), pokemon2, target2));
+            if (action.user.getBattleAction() == 6) {
+                allActions.add(new Action(new Move(Data.get().getMove("_terastallize_"), action.user), action.user, action.targets));
+            }
         }
 
 
@@ -1822,8 +1970,8 @@ public class Battle {
                     Action actionJ = priorityBracket.actions.get(j);
                     Action actionMax = priorityBracket.actions.get(max);
 
-                    int speJ = actionJ.user.getStat(StatName.Spe).getEffectiveValue(actionJ.target, actionJ.move, false, null);
-                    int speMax = actionMax.user.getStat(StatName.Spe).getEffectiveValue(actionMax.target, actionMax.move, false, null);
+                    int speJ = actionJ.user.getStat(StatName.Spe).getEffectiveValue(null, actionJ.move, false, null);
+                    int speMax = actionMax.user.getStat(StatName.Spe).getEffectiveValue(null, actionMax.move, false, null);
 
                     for (FieldCondition condition : generalField) {
                         if (condition.compare(Data.get().getFieldCondition("trick_room"))) {
@@ -1837,10 +1985,10 @@ public class Battle {
                     priorityBracket.actions.get(max).actionSpeed = speMax;
 
                     if (actionJ.user.getAbility().shouldActivate(AbilityActivation.ActionTethers)) {
-                        actionJ.user.getAbility().activate(actionJ.user, actionJ.target, actionJ.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
+                        actionJ.user.getAbility().activate(actionJ.user, null, actionJ.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
                     }
                     if (actionMax.user.getAbility().shouldActivate(AbilityActivation.ActionTethers)) {
-                        actionMax.user.getAbility().activate(actionMax.user, actionMax.target, actionMax.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
+                        actionMax.user.getAbility().activate(actionMax.user, null, actionMax.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
                     }
 
                     // uma ação fica presa no fim do bracket se o booleano for verdadeiro
@@ -1859,7 +2007,7 @@ public class Battle {
                              !jAtEnd && maxAtEnd) {
                         max = j;
                     } else if (jAtStart == maxAtStart && jAtEnd == maxAtEnd) {
-                        // sem outras considerações de posição fixa, 
+                        // sem outras considerações de posição fixa,
                         // a posição é determinada pela velocidade
                         if (speJ > speMax) {
                             max = j;
@@ -1943,11 +2091,12 @@ public class Battle {
                 }
 
                 if (Arrays.asList(action.move.getPrimaryConditions()).contains(MoveEffectActivation.ChangeTarget)) {
-                    action.target = (Pokemon) action.move.activatePrimary(action.user, action.target, null, null, 0, null, true, MoveEffectActivation.ChangeTarget);
+                    Pokemon target = (Pokemon) action.move.activatePrimary(action.user, null, null, null, 0, null, true, MoveEffectActivation.ChangeTarget);
+                    action.targets.setTargets(new ArrayList<>(List.of(new ActionTarget(target))));
                 }
 
                 if (action.actionTetheredBefore == null) {
-                    action.actionSpeed = action.user.getStat(StatName.Spe).getEffectiveValue(action.target, action.move, false, null);
+                    action.actionSpeed = action.user.getStat(StatName.Spe).getEffectiveValue(null, action.move, false, null);
 
                     for (FieldCondition condition : generalField) {
                         if (condition.compare(Data.get().getFieldCondition("trick_room"))) {
@@ -1980,10 +2129,10 @@ public class Battle {
                     int speMax = actionMax.actionSpeed;
 
                     if (actionK.user.getAbility().shouldActivate(AbilityActivation.ActionTethers)) {
-                        actionK.user.getAbility().activate(actionK.user, actionK.target, actionK.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
+                        actionK.user.getAbility().activate(actionK.user, null, actionK.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
                     }
                     if (actionMax.user.getAbility().shouldActivate(AbilityActivation.ActionTethers)) {
-                        actionMax.user.getAbility().activate(actionMax.user, actionMax.target, actionMax.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
+                        actionMax.user.getAbility().activate(actionMax.user, null, actionMax.move, null, null, 0, null, null, null, 0, true, AbilityActivation.ActionTethers);
                     }
 
                     // uma ação fica presa no fim do bracket se o booleano for verdadeiro
@@ -2007,30 +2156,12 @@ public class Battle {
                              !kAtEnd && maxAtEnd) {
                         max = k;
                     } else if (kAtStart == maxAtStart && kAtEnd == maxAtEnd) {
-                        // sem outras considerações de posição fixa, 
+                        // sem outras considerações de posição fixa,
                         // a posição é determinada pela velocidade
                         if (speK > speMax) {
                             max = k;
-
-                        // aleatoriedade não é usada em reordenação
-                        } else {
-                            max = k;
                         }
-                    }
-
-                    // se a velocidade de k for maior, k ainda vai depois se:
-                    // - max estiver preso no começo e k não
-                    // - k estiver preso no fim e max não
-
-                    if (speK > speMax && !(!kAtStart && maxAtStart) && !(kAtEnd && !maxAtEnd)) {
-                        max = k;
-                    }
-
-                    // se as velocidades forem iguais, max só vai depois se estiver preso depois k
-
-                    if (speK == speMax &&
-                        actionMax.actionTetheredBefore == actionK) {
-                        max = k;
+                        // aleatoriedade não é usada em reordenação
                     }
                 }
 
@@ -2094,6 +2225,18 @@ public class Battle {
         }
     }
 
+    public static void reorganizeTargets() {
+        for (PriorityBracket priorityBracket : actionOrder) {
+            for (Action action : priorityBracket.actions) {
+                for (ActionTarget target : action.targets.getTargets()) {
+                    if (target.convertTarget() == null) {
+                        action.targets.removeTarget(target);
+                    }
+                }
+            }
+        }
+    }
+
     public static void addAction(Action action, Action actionBefore) {
         int priorityBracket = actionOrder.get(0).priority;
 
@@ -2145,22 +2288,13 @@ public class Battle {
     }
 
     public static List<Pokemon> orderPokemon(List<Pokemon> pokemonList) {
-        return orderPokemon(pokemonList.get(0), pokemonList.get(1));
-    }
-
-    public static List<Pokemon> orderPokemon(Pokemon pokemon1, Pokemon pokemon2) {
-        List<Pokemon> pokemonOrder = new ArrayList<>();
-        pokemonOrder.add(pokemon1);
-        pokemonOrder.add(pokemon2);
+        List<Pokemon> pokemonOrder = new ArrayList<>(pokemonList);
 
         for (int i = 0; i < pokemonOrder.size(); i++) {
             int max = i;
             for (int j = i; j < pokemonOrder.size(); j++) {
-                Pokemon opponentJ = getOpposingPokemon(j);
-                Pokemon opponentMax = getOpposingPokemon(max);
-
-                int speJ = pokemonOrder.get(j).getStat(StatName.Spe).getEffectiveValue(opponentJ, null, false, null);
-                int speMax = pokemonOrder.get(max).getStat(StatName.Spe).getEffectiveValue(opponentMax, null, false, null);
+                int speJ = pokemonOrder.get(j).getStat(StatName.Spe).getEffectiveValue(null, null, false, null);
+                int speMax = pokemonOrder.get(max).getStat(StatName.Spe).getEffectiveValue(null, null, false, null);
 
                 for (FieldCondition condition : generalField) {
                     if (condition.compare(Data.get().getFieldCondition("trick_room"))) {
@@ -2189,13 +2323,13 @@ public class Battle {
         return pokemonOrder;
     }
 
-    public static void switchOut(Pokemon switchedPokemon, Pokemon incomingPokemon, Move switchMove) {
+    public static void switchOut(Pokemon switchedPokemon, int incomingPokemonIndex, Move switchMove) {
         int player = switchedPokemon.getTeam() + 1;
-        Pokemon opponent = getOpposingPokemon(switchedPokemon.getTeam());
+        List<Pokemon> opponents = getOpposingPokemon(switchedPokemon.getTeam());
 
         if (switchedPokemon.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) == null) {
             boolean teamFainted = true;
-            for (Pokemon pokemon : teams.get(switchedPokemon.getTeam())) {
+            for (Pokemon pokemon : teams.get(switchedPokemon.getTeam()).getTeam()) {
                 if (pokemon != null &&
                     pokemon != switchedPokemon &&
                     !faintCheck(pokemon, null, false)) {
@@ -2203,9 +2337,7 @@ public class Battle {
                 }
             }
 
-            if (teamFainted) {
-                return;
-            }
+            if (teamFainted) return;
 
             String key = "switch out";
 
@@ -2228,7 +2360,7 @@ public class Battle {
                 Data.get().getStatusCondition("readying_switch"), null, 0, null, null
             ));
 
-            addAction(new Action(switchMove, switchedPokemon, switchedPokemon), switchedPokemon.getCurrentAction());
+            addAction(new Action(switchMove, switchedPokemon, incomingPokemonIndex), switchedPokemon.getCurrentAction());
 
             if (!switchMove.getTemporaryProperties().contains(TemporaryProperty._Forced_)) {
                 for (int i = actionOrder.indexOf(currentPriorityBracket); i < actionOrder.size(); i++) {
@@ -2239,37 +2371,32 @@ public class Battle {
 
                         if (action.move != null &&
                             Arrays.asList(action.move.getPrimaryConditions()).contains(MoveEffectActivation.OpponentSwitch) &&
-                            action.target == switchedPokemon) {
+                            action.targets.targetsPosition(getPosition(switchedPokemon))) {
                             action.move.activatePrimary(action.user, switchedPokemon, null, null, 0, null, true, MoveEffectActivation.OpponentSwitch);
                             j--;
-                            // TODO ajustar pra doubles
                         }
                     }
                 }
             }
         } else {
-            for (PriorityBracket priorityBracket : actionOrder) {
-                for (int i = 0; i < priorityBracket.actions.size(); i++) {
-                    Action action = priorityBracket.actions.get(i);
-                    if (action.user == switchedPokemon) {
-                        action.user = incomingPokemon;
-                    } else if (action.target == switchedPokemon) {
-                        action.target = incomingPokemon;
+            Pokemon incomingPokemon = incomingPokemonIndex >= 0 && incomingPokemonIndex < teams.get(player-1).getTeam().size() ?
+                teams.get(player-1).getTeam().get(incomingPokemonIndex) : null;
+
+            if (incomingPokemon == null) return;
+
+            for (Pokemon opponent : opponents) {
+                for (StatusCondition condition : opponent.getVolatileStatusList()) {
+                    if (condition.getCauser() == switchedPokemon &&
+                        Arrays.asList(condition.getActivation()).contains(StatusActivation.CauserLeaveField)) {
+                        condition.activate(opponent, switchedPokemon, null, null, false, StatusActivation.CauserLeaveField);
                     }
                 }
             }
 
-            for (StatusCondition condition : opponent.getVolatileStatusList()) {
-                if (condition.getCauser() == switchedPokemon &&
-                    Arrays.asList(condition.getActivation()).contains(StatusActivation.CauserLeaveField)) {
-                    condition.activate(opponent, switchedPokemon, null, null, false, StatusActivation.CauserLeaveField);
-                }
-            }
-
-            changeActivePokemon(player-1, incomingPokemon);
+            teams.get(player-1).switchActivePokemon(getSlot(switchedPokemon), incomingPokemon);
 
             if (switchedPokemon.getAbility().shouldActivate(AbilityActivation.SwitchOut)) {
-                switchedPokemon.getAbility().activate(switchedPokemon, opponent, null, null, null, 0, null, null, null, 0, true, AbilityActivation.SwitchOut);
+                switchedPokemon.getAbility().activate(switchedPokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.SwitchOut);
             }
 
             List<StatusCondition> conditionsToActivate = new ArrayList<>();
@@ -2277,7 +2404,7 @@ public class Battle {
                 switchedPokemon.transferValues(incomingPokemon);
 
                 for (StatusCondition condition : incomingPokemon.getVolatileStatusList()) {
-                    if (Arrays.asList(condition.getActivation()).contains(StatusActivation.Start)) {
+                    if (Arrays.asList(condition.getActivation()).contains(StatusActivation.End)) {
                         conditionsToActivate.add(condition);
                     }
                 }
@@ -2298,63 +2425,135 @@ public class Battle {
             incomingPokemon.setJustSwitchedIn(true);
 
             for (StatusCondition condition : conditionsToActivate) {
-                condition.activate(incomingPokemon, opponent, null, null, true, StatusActivation.Start);
+                condition.activate(incomingPokemon, null, null, null, true, StatusActivation.End);
             }
 
-            entryEffects(incomingPokemon, opponent);
+            entryEffects(incomingPokemon, getOpposingPokemon(incomingPokemon.getTeam()));
         }
     }
 
     public static void faintReplacement() {
         List<Pokemon> replacingPokemon = new ArrayList<>();
 
-        if (faintCheck(yourActivePokemon, null, false)) {
-            switchInFaint(0);
-            replacingPokemon.add(yourActivePokemon);
+        for (Team team : teams) {
+            int replacementsNeeded = 0;
+            for (Pokemon pokemon : team.getActivePokemon()) {
+                if (faintCheck(pokemon, null, false)) {
+                    replacementsNeeded++;
+                }
+            }
+
+            for (int i = 0; i < replacementsNeeded; i++) {
+                boolean switchesAvailable = false;
+                for (Pokemon teammate : team.getInactivePokemon()) {
+                    if (teammate != null && !faintCheck(teammate, null, false)) {
+                        switchesAvailable = true;
+                        break;
+                    }
+                }
+
+                if (switchesAvailable) {
+                    replacingPokemon.add(switchInFaint(team));
+                }
+            }
+
+            for (int i = 0; i < team.getActivePokemon().length; i++) {
+                if (faintCheck(team.getActivePokemon(i), null, false)) {
+                    team.switchActivePokemon(i, null);
+                }
+            }
         }
-        if (faintCheck(opponentActivePokemon, null, false)) {
-            switchInFaint(1);
-            replacingPokemon.add(opponentActivePokemon);
-        }
+
+        // for (Pokemon pokemon : getAllActivePokemon(null)) {
+        //     if (faintCheck(pokemon, null, false)) {
+        //         boolean switchesAvailable = false;
+        //         for (Pokemon teammate : teams.get(pokemon.getTeam()).getInactivePokemon()) {
+        //             if (teammate != null && !faintCheck(teammate, null, false)) {
+        //                 switchesAvailable = true;
+        //                 break;
+        //             }
+        //         }
+
+        //         if (switchesAvailable) {
+        //             switchInFaint(getPosition(pokemon));
+        //             replacingPokemon.add(pokemon);
+        //         } else {
+        //             teams.get(pokemon.getTeam()).getActivePokemon().remove(pokemon);
+        //         }
+        //     }
+        // }
+
+        if (replacingPokemon.isEmpty()) return;
 
         MessageHandler.newGroup();
         if (replacingPokemon.size() > 1) {
             for (Pokemon incomingPokemon : orderPokemon(replacingPokemon)) {
-                Pokemon opposingPokemon = incomingPokemon.getTeam() == 0 ? opponentActivePokemon : yourActivePokemon;
-                entryEffects(incomingPokemon, opposingPokemon);
+                entryEffects(incomingPokemon, getOpposingPokemon(incomingPokemon.getTeam()));
             }
         } else if (replacingPokemon.size() == 1) {
-            Pokemon opposingPokemon = replacingPokemon.get(0).getTeam() == 0 ? opponentActivePokemon : yourActivePokemon;
-            entryEffects(replacingPokemon.get(0), opposingPokemon);
+            entryEffects(replacingPokemon.get(0), getOpposingPokemon(replacingPokemon.get(0).getTeam()));
         }
         MessageHandler.endGroup();
         MessageHandler.printStack();
 
-        if (!battleOver &&
-            (faintCheck(yourActivePokemon, null, false) || faintCheck(opponentActivePokemon, null, false))) {
-            faintReplacement();
+        if (battleOver) return;
+
+        boolean anyFainted = false;
+        for (Pokemon pokemon : getAllActivePokemon(null)) {
+            if (faintCheck(pokemon, null, false)) {
+                anyFainted = true;
+            }
         }
+
+        if (anyFainted) faintReplacement();
     }
 
-    public static void switchInFaint(int team) {
+    public static Pokemon switchInFaint(Team team) {
         System.out.println("\n------------------------------------------\n");
 
-        Pokemon incomingPokemon = teams.get(team).get(pokemonToSwitchIn(team, true));
-        changeActivePokemon(team, incomingPokemon);
+        Pokemon incomingPokemon;
+        int slot;
+        do {
+            incomingPokemon = team.getTeam().get(pokemonToSwitchIn(team, true));
+
+            List<Integer> availableSlots = new ArrayList<>();
+            for (int i = 0; i < team.getActivePokemon().length; i++) {
+                if (faintCheck(team.getActivePokemon(i), null, false)) {
+                    availableSlots.add(i);
+                }
+            }
+            if (availableSlots.size() > 1) {
+                System.out.println("- Choose the slot the Pokémon will come in (1-2) (0 to cancel) -\n");
+                do {
+                    slot = App.readOption("> ") - 1;
+                    if (slot < -1 || slot >= availableSlots.size()) {
+                        System.out.println("!- There is no slot with this index -!");
+                    }
+                } while (slot < -1 || slot >= availableSlots.size());
+            } else {
+                slot = availableSlots.get(0);
+            }
+        } while (slot == -1);
+
+        team.switchActivePokemon(slot, incomingPokemon);
 
         System.out.println();
         Data.get().getMessage("switch").getMessage("switch in", Map.of(
             "Pokemon", incomingPokemon.getName(false, false),
-            "Player", "Player " + (team + 1)
+            "Player", "Player " + (team.getTeamNumber() + 1)
         ));
 
         System.out.println("\n------------------------------------------\n");
+
+        return incomingPokemon;
     }
 
-    public static void entryEffects(Pokemon incomingPokemon, Pokemon opponentPokemon) {
+    public static void entryEffects(Pokemon incomingPokemon, List<Pokemon> opponentPokemon) {
+        int slotAcross = getSlot(incomingPokemon);
+
         MessageHandler.currentType = MessageType.ENTRY_EFFECT;
 
-        for (Move move : delayedMoves.get(incomingPokemon.getTeam())) {
+        for (Move move : teams.get(incomingPokemon.getTeam()).getDelayedMoves()) {
             if (move.primaryShouldActivate(MoveEffectActivation.DelayedSwitch)) {
                 move.activatePrimary(move.getUser(), incomingPokemon, null, null, 0, null, true, MoveEffectActivation.DelayedSwitch);
             }
@@ -2362,30 +2561,25 @@ public class Battle {
                 move.activateZ(move.getUser(), incomingPokemon, null, null, 0, null, true, MoveEffectActivation.ZDelayedSwitch);
             }
         }
-        for (int i = 0; i < delayedMoves.get(incomingPokemon.getTeam()).size(); i++) {
-            Move move = delayedMoves.get(incomingPokemon.getTeam()).get(i);
-            if (move.compare(Data.get().getMove("_placeholder_"))) {
-                delayedMoves.get(incomingPokemon.getTeam()).remove(move);
-                i--;
-            }
-        }
+        teams.get(incomingPokemon.getTeam()).cleanDelayedMoves();
 
-        for (FieldCondition condition : teamFields.get(incomingPokemon.getTeam())) {
+        for (FieldCondition condition : teams.get(incomingPokemon.getTeam()).getFieldConditions()) {
             if (condition.shouldActivate(FieldActivation.Entry)) {
-                condition.activate(incomingPokemon, opponentPokemon, null, null, null, null, 0, false, true, FieldActivation.Entry);
+                condition.activate(incomingPokemon, null, null, null, null, null, 0, false, true, FieldActivation.Entry);
 
-                if (battleOver) {
-                    return;
-                }
+                if (battleOver) return;
             }
         }
+
+        Pokemon pokemonAcross = slotAcross >= 0 && slotAcross < opponentPokemon.size() ?
+            opponentPokemon.get(slotAcross) : null;
 
         if (incomingPokemon.getAbility().shouldActivate(AbilityActivation.Entry)) {
-            incomingPokemon.getAbility().activate(incomingPokemon, opponentPokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.Entry);
+            incomingPokemon.getAbility().activate(incomingPokemon, pokemonAcross, null, null, null, 0, null, null, null, 0, true, AbilityActivation.Entry);
         }
 
         if (incomingPokemon.getItem().shouldActivate(ItemActivation.Entry)) {
-            incomingPokemon.getItem().activate(incomingPokemon, incomingPokemon, opponentPokemon, null, null, true, ItemActivation.Entry);
+            incomingPokemon.getItem().activate(incomingPokemon, incomingPokemon, pokemonAcross, null, null, true, ItemActivation.Entry);
         }
     }
 
@@ -2552,7 +2746,7 @@ public class Battle {
     }
 
     public static boolean faintCheck(Pokemon pokemon, Move move, boolean sayMessage) {
-        if (pokemon.getCurrentHP() == 0) {
+        if (pokemon != null && pokemon.getCurrentHP() == 0) {
             if (sayMessage) {
                 int team = pokemon.getTeam();
 
@@ -2561,21 +2755,21 @@ public class Battle {
                 ));
 
                 int remaining = 0;
-                for (Pokemon teamPokemon : teams.get(team)) {
+                for (Pokemon teamPokemon : teams.get(team).getTeam()) {
                     if (!faintCheck(teamPokemon, null, false)) {
                         remaining++;
                     }
                 }
-                remainingPokemon.set(team, remaining);
+                teams.get(team).setRemainingPokemon(remaining);
 
                 pokemon.endNonVolatileStatus(false);
 
-                Pokemon opponent = getOpposingPokemon(team);
-
-                for (StatusCondition condition : opponent.getVolatileStatusList()) {
-                    if (condition.getCauser() == pokemon &&
-                        Arrays.asList(condition.getActivation()).contains(StatusActivation.CauserLeaveField)) {
-                        condition.activate(opponent, pokemon, null, null, false, StatusActivation.CauserLeaveField);
+                for (Pokemon opponent : getOpposingPokemon(team)) {
+                    for (StatusCondition condition : opponent.getVolatileStatusList()) {
+                        if (condition.getCauser() == pokemon &&
+                            Arrays.asList(condition.getActivation()).contains(StatusActivation.CauserLeaveField)) {
+                            condition.activate(opponent, pokemon, null, null, false, StatusActivation.CauserLeaveField);
+                        }
                     }
                 }
 
@@ -2588,7 +2782,9 @@ public class Battle {
                 }
 
                 pokemon.restoreDefaultValues(true);
-                pokemonFaintedLastTurn[team] = 2;
+                getActivePokemon(pokemon.getTeam()).set(getSlot(pokemon), null);
+                reorganizeTargets();
+                teams.get(team).setPokemonFaintedThisTurn(true);
 
                 if (!battleOver) {
                     battleOverCheck();
@@ -2596,17 +2792,18 @@ public class Battle {
 
                 if (!battleOver) {
                     if (pokemon.getAbility().shouldActivate(AbilityActivation.FaintUser)) {
-                        pokemon.getAbility().activate(pokemon, opponent, move, null, null, 0, null, null, null, 0, true, AbilityActivation.FaintUser);
+                        pokemon.getAbility().activate(pokemon, move.getUser(), move, null, null, 0, null, null, null, 0, true, AbilityActivation.FaintUser);
                     }
 
                     for (StatusCondition condition : conditionsToActivate) {
-                        condition.activate(pokemon, opponent, move, null, true, StatusActivation.Faint);
+                        condition.activate(pokemon, move.getUser(), move, null, true, StatusActivation.Faint);
                     }
 
-                    // TODO ajustar pra doubles
-                    if (!Battle.faintCheck(opponent, null, false) &&
-                        opponent.getAbility().shouldActivate(AbilityActivation.AnyFaint)) {
-                        opponent.getAbility().activate(opponent, pokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyFaint);
+                    for (Pokemon activePokemon : getAllActivePokemon(pokemon)) {
+                        if (!faintCheck(activePokemon, null, false) &&
+                            activePokemon.getAbility().shouldActivate(AbilityActivation.AnyFaint)) {
+                            activePokemon.getAbility().activate(activePokemon, pokemon, null, null, null, 0, null, null, null, 0, true, AbilityActivation.AnyFaint);
+                        }
                     }
                 }
             }
@@ -2617,7 +2814,7 @@ public class Battle {
 
     public static void battleOverCheck() {
         for (Pokemon activePokemon : orderActivePokemonList()) {
-            if (remainingPokemon.get(activePokemon.getTeam()) == 0) {
+            if (teams.get(activePokemon.getTeam()).getRemainingPokemon() == 0) {
                 losingTeam = activePokemon.getTeam();
                 battleOver = true;
                 return;

@@ -1,6 +1,6 @@
 package com.github.lucasaugustoss.data.objects.templates;
 
-public class Template {
+public abstract class Template {
     private int index;
     private String id;
 

@@ -1,6 +1,5 @@
 package com.github.lucasaugustoss.data.objects.templates;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -111,6 +110,13 @@ public class FieldConditionTemplate extends Template {
         Object cause, Pokemon causer,
         Map<String, Integer> params
     ) {
+        return cause(cause, causer, -1, params);
+    }
+    
+    public FieldCondition cause(
+        Object cause, Pokemon causer, int field,
+        Map<String, Integer> params
+    ) {
         int timer = -1;
         int counter = 0;
 
@@ -124,7 +130,7 @@ public class FieldConditionTemplate extends Template {
             counter = params.get("Counter");
         }
 
-        return new FieldCondition(this, timer, counter, cause, causer);
+        return new FieldCondition(this, timer, counter, cause, causer, field);
     }
 
 
@@ -166,7 +172,7 @@ public class FieldConditionTemplate extends Template {
                         if (test) {
                             success = true;
                         } else {
-                            success = (boolean) condition.activate(null, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                            success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
                         }
 
                         return new boolean[] {success, true};
@@ -174,7 +180,7 @@ public class FieldConditionTemplate extends Template {
                 }
             }
             if (team != -1) {
-                for (FieldCondition condition : Battle.teamFields.get(team)) {
+                for (FieldCondition condition : Battle.teams.get(team).getFieldConditions()) {
                     if (condition.compare(this)) {
                         alreadyActive = true;
 
@@ -183,7 +189,7 @@ public class FieldConditionTemplate extends Template {
                             if (test) {
                                 success = true;
                             } else {
-                                success = (boolean) condition.activate(Battle.getActivePokemon(team), Battle.getOpposingPokemon(team), null, null, null, null, 0, false, true, FieldActivation.Repeat);
+                                success = (boolean) condition.activate(causer, null, null, null, null, null, 0, false, true, FieldActivation.Repeat);
                             }
 
                             return new boolean[] {success, true};
@@ -220,7 +226,7 @@ public class FieldConditionTemplate extends Template {
                     MessageHandler.add(messages.getName(), key, names);
                 }
 
-                FieldCondition newCondition = cause(cause, causer, params);
+                FieldCondition newCondition = cause(cause, causer, team, params);
                 if (newCondition != null) {
                     if (type == FieldConditionType.Weather) {
                         Battle.setWeather(newCondition);
@@ -229,7 +235,7 @@ public class FieldConditionTemplate extends Template {
                     } else if (team == -1) {
                         Battle.generalField.add(newCondition);
                     } else {
-                        Battle.teamFields.get(team).add(newCondition);
+                        Battle.teams.get(team).addFieldCondition(newCondition);
                     }
 
                     for (FieldConditionEffect effect : newCondition.getEffects()) {
@@ -238,17 +244,16 @@ public class FieldConditionTemplate extends Template {
                         }
                     }
 
-                    // TODO mudar para doubles
                     List<Pokemon> activationList;
                     if (team == -1) {
                         activationList = Battle.orderActivePokemonList();
                     } else {
-                        activationList = new ArrayList<>(List.of(Battle.getActivePokemon(team)));
+                        activationList = Battle.getActivePokemon(team);
                     }
 
                     for (Pokemon pokemon : activationList) {
                         if (pokemon.getAbility().shouldActivate(AbilityActivation.FieldConditionStart)) {
-                            pokemon.getAbility().activate(pokemon, causer, null, null, null, 0, null, new FieldCondition(this, 0, 0, null, null), null, 0, true, AbilityActivation.FieldConditionStart);
+                            pokemon.getAbility().activate(pokemon, causer, null, null, null, 0, null, new FieldCondition(this, 0, 0, null, null, team), null, 0, true, AbilityActivation.FieldConditionStart);
                         }
                     }
                 }

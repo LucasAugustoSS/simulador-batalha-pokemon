@@ -13,6 +13,7 @@ public enum InherentProperty {
     IgnoresProtection,
     IgnoresSubstitute,
     MetronomeUncallable,
+    NotRedirectable,
     NotReflectable,
     NotSnatchable,
     OneHitKO,

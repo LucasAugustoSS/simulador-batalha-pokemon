@@ -3,7 +3,6 @@ package com.github.lucasaugustoss.data.activationConditions;
 public enum FieldActivation {
 /* MOMENTO */
 
-    BeforeEnd,
     EndOfTurn,
     EndOfTurnOnce,
     Entry,

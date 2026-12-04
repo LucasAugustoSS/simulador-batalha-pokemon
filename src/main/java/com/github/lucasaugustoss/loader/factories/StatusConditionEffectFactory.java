@@ -1,6 +1,8 @@
 package com.github.lucasaugustoss.loader.factories;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 import com.github.lucasaugustoss.data.activationConditions.AbilityActivation;
@@ -16,6 +18,7 @@ import com.github.lucasaugustoss.data.objects.templates.StatusConditionTemplate;
 import com.github.lucasaugustoss.data.objects.templates.TypeTemplate;
 import com.github.lucasaugustoss.data.properties.moves.Category;
 import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
+import com.github.lucasaugustoss.data.properties.moves.MoveTarget;
 import com.github.lucasaugustoss.data.properties.moves.MoveType;
 import com.github.lucasaugustoss.data.properties.moves.TemporaryProperty;
 import com.github.lucasaugustoss.data.properties.other.DamageSource;
@@ -27,6 +30,7 @@ import com.github.lucasaugustoss.loader.factories.tools.FactoryTools;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.Action;
+import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
 public class StatusConditionEffectFactory {
     public static StatusConditionEffect buildEffect(
@@ -72,10 +76,6 @@ public class StatusConditionEffectFactory {
                 effect = buildStealMove(dto, typeMap);
                 break;
 
-            case "modify_crit_ratio":
-                effect = buildModifyCritRatio(dto);
-                break;
-
             case "end_status":
                 effect = buildEndStatus(dto, statusConditionMap);
                 break;
@@ -86,6 +86,14 @@ public class StatusConditionEffectFactory {
 
             case "stat_change":
                 effect = buildStatChange(dto);
+                break;
+
+            case "fixed_int":
+                effect = buildFixedInt(dto);
+                break;
+
+            case "fixed_double":
+                effect = buildFixedDouble(dto);
                 break;
 
             case "other":
@@ -230,7 +238,7 @@ public class StatusConditionEffectFactory {
                         pokemon
                     );
 
-                    Damage.directDamage(pokemon, pokemon, confusionMove, true);
+                    Damage.directDamage(pokemon, new ArrayList<>(List.of(pokemon)), confusionMove, true);
                 }
 
                 if (thisCondition.compare(statusConditionMap.get("flinch")) &&
@@ -431,26 +439,21 @@ public class StatusConditionEffectFactory {
                 Move copiedMove = new Move(move, pokemon);
                 copiedMove.addProperty(TemporaryProperty.Snatched);
 
-                Pokemon target;
-                if (move.targetsOpponent()) {
-                    target = opponent;
-                } else {
-                    target = pokemon;
+                ActionTargetList singleTarget = new ActionTargetList();
+                if (copiedMove.getMoveTarget(false) == MoveTarget.Normal) {
+                    if (move.getUser().getTeam() == pokemon.getTeam()) {
+                        singleTarget = move.getTargets();
+                    } else {
+                        singleTarget = new ActionTargetList(move.getUser());
+                    }
                 }
+                ActionTargetList targets = Battle.targetSelection(copiedMove, pokemon, singleTarget, false, true, false);
 
-                Battle.addAction(new Action(copiedMove, pokemon, target), move.getUser().getCurrentAction());
+                Battle.addAction(new Action(copiedMove, pokemon, targets), move.getUser().getCurrentAction());
 
                 return new boolean[] {false, false};
             }
             return new boolean[] {true, true};
-        };
-    }
-
-    private static StatusConditionEffectFunction buildModifyCritRatio(StatusConditionEffectDTO dto) {
-        final int modifier = dto.modifier;
-
-        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
-            return modifier;
         };
     }
 
@@ -517,6 +520,22 @@ public class StatusConditionEffectFactory {
         };
     }
 
+    private static StatusConditionEffectFunction buildFixedInt(StatusConditionEffectDTO dto) {
+        final int intValue = dto.intValue;
+
+        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+            return intValue;
+        };
+    }
+
+    private static StatusConditionEffectFunction buildFixedDouble(StatusConditionEffectDTO dto) {
+        final double doubleValue = dto.doubleValue;
+
+        return (thisCondition, pokemon, opponent, move, damage, showMessages, activation) -> {
+            return doubleValue;
+        };
+    }
+
     private static StatusConditionEffectFunction getOther(String otherID) {
         switch (otherID) {
             case "freeze":
@@ -578,6 +597,9 @@ public class StatusConditionEffectFactory {
 
             case "power_trick":
                 return OtherStatusConditionEffects.power_trick;
+
+            case "center_of_attention":
+                return OtherStatusConditionEffects.center_of_attention;
 
             default:
                 return null;

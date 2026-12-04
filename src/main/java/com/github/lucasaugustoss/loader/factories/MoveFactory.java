@@ -51,7 +51,7 @@ public class MoveFactory {
                 dto.priority,
                 dto.hits != null ? dto.hits : new int[] {1},
                 dto.multiHitAccuracy,
-                FactoryTools.convertEnum(dto.moveTarget, MoveTarget.class),
+                dto.moveTarget != null ? FactoryTools.convertEnum(dto.moveTarget, MoveTarget.class) : MoveTarget.User,
                 dto.primaryEffect,
                 dto.secondaryEffect,
                 dto.zEffect,

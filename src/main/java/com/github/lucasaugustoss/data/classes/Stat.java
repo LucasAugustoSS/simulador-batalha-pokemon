@@ -69,8 +69,10 @@ public class Stat {
     public int getEffectiveValue(Pokemon opponent, Move move, boolean criticalHit, StatType treatedAs) {
         int effectiveValue = value;
 
-        if (opponent.getAbility().shouldActivate(move, AbilityActivation.AnyStatCalc)) {
-            effectiveValue *= (double) opponent.getAbility().activate(opponent, pokemon, move, null, null, 0, null, null, this, 0, true, AbilityActivation.AnyStatCalc);
+        for (Pokemon activePokemon : Battle.getAllActivePokemon(pokemon)) {
+            if (activePokemon.getAbility().shouldActivate(move, AbilityActivation.AnyStatCalc)) {
+                effectiveValue *= (double) activePokemon.getAbility().activate(activePokemon, pokemon, move, null, null, 0, null, null, this, 0, true, AbilityActivation.AnyStatCalc);
+            }
         }
 
         int stages = getStages(opponent, move);
@@ -152,14 +154,14 @@ public class Stat {
                 effectiveValue *= 0.5;
             }
             if (pokemon.getAbility().shouldActivate(AbilityActivation.SpeedCalc)) {
-                effectiveValue = (int) (effectiveValue*((double) pokemon.getAbility().activate(pokemon, null, move, null, null, 0, null, null, this, 0, true, AbilityActivation.SpeedCalc)));
+                effectiveValue = (int) (effectiveValue*((double) pokemon.getAbility().activate(pokemon, opponent, move, null, null, 0, null, null, this, 0, true, AbilityActivation.SpeedCalc)));
             }
 
             if (pokemon.getItem().shouldActivate(ItemActivation.SpeedCalc)) {
                 effectiveValue *= ((double) pokemon.getItem().activate(pokemon, pokemon, opponent, move, null, true, ItemActivation.SpeedCalc));
             }
 
-            for (FieldCondition condition : Battle.teamFields.get(pokemon.getTeam())) {
+            for (FieldCondition condition : Battle.teams.get(pokemon.getTeam()).getFieldConditions()) {
                 if (condition.shouldActivate(FieldActivation.SpeedCalc)) {
                     effectiveValue = (int) (effectiveValue*((double) condition.activate(pokemon, null, null, null, null, null, 0, false, true, FieldActivation.SpeedCalc)));
                 }
@@ -227,7 +229,7 @@ public class Stat {
                 return false;
             }
 
-            for (FieldCondition condition : Battle.teamFields.get(pokemon.getTeam())) {
+            for (FieldCondition condition : Battle.teams.get(pokemon.getTeam()).getFieldConditions()) {
                 if (condition.shouldActivate(FieldActivation.TryStatChange) &&
                     (boolean) condition.activate(pokemon, null, null, null, null, this, newStages, false, true, FieldActivation.TryStatChange)) {
                     return false;

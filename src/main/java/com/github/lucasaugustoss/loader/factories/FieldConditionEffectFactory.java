@@ -6,10 +6,6 @@ import java.util.Map;
 import com.github.lucasaugustoss.data.activationConditions.AbilityActivation;
 import com.github.lucasaugustoss.data.activationConditions.FieldActivation;
 import com.github.lucasaugustoss.data.classes.FieldCondition;
-import com.github.lucasaugustoss.data.classes.Move;
-import com.github.lucasaugustoss.data.classes.Pokemon;
-import com.github.lucasaugustoss.data.classes.Stat;
-import com.github.lucasaugustoss.data.classes.StatusCondition;
 import com.github.lucasaugustoss.data.classes.Type;
 import com.github.lucasaugustoss.data.classes.effectFunctions.FieldConditionEffectFunction;
 import com.github.lucasaugustoss.data.messages.MessageHandler;
@@ -23,12 +19,14 @@ import com.github.lucasaugustoss.data.objects.templates.TypeTemplate;
 import com.github.lucasaugustoss.data.properties.moves.Category;
 import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
 import com.github.lucasaugustoss.data.properties.moves.MoveTarget;
+import com.github.lucasaugustoss.data.properties.other.BattleFormat;
 import com.github.lucasaugustoss.data.properties.other.DamageSource;
 import com.github.lucasaugustoss.loader.dtos.FieldConditionEffectDTO;
 import com.github.lucasaugustoss.loader.factories.otherEffects.OtherFieldConditionEffects;
 import com.github.lucasaugustoss.loader.factories.tools.FactoryTools;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
+import com.github.lucasaugustoss.simulator.teams.Team;
 
 public class FieldConditionEffectFactory {
     public static FieldConditionEffect buildEffect(
@@ -98,11 +96,12 @@ public class FieldConditionEffectFactory {
         final MoveTemplate[] moves = FactoryTools.convertObjectArray(dto.moves, moveMap).toArray(new MoveTemplate[0]);
         final List<Category> categories = FactoryTools.convertEnumArray(dto.categories, Category.class);
         final double[] modifiers = FactoryTools.convertFractionArray(dto.modifiers);
+        final double[] doublesModifiers = dto.doublesModifiers != null ? FactoryTools.convertFractionArray(dto.doublesModifiers) : new double[0];
         final boolean critBypasses = dto.critBypasses;
         final boolean infiltratable = dto.infiltratable;
         final boolean screensSuppress = dto.screensSuppress;
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (critBypasses && criticalHit ||
                 infiltratable && move.getUser().getAbility().compare(abilityMap.get("infiltrator"))) {
                 return 1.0;
@@ -110,7 +109,7 @@ public class FieldConditionEffectFactory {
 
             boolean hasReflect = false;
             boolean hasLightScreen = false;
-            for (FieldCondition fieldCondition : Battle.teamFields.get(opponent.getTeam())) {
+            for (FieldCondition fieldCondition : Battle.teams.get(opponent.getTeam()).getFieldConditions()) {
                 if (fieldCondition.compare(fieldConditionMap.get("reflect"))) {
                     hasReflect = true;
                 }
@@ -169,6 +168,10 @@ public class FieldConditionEffectFactory {
                 return 1.0;
             }
 
+            if (doublesModifiers.length > 0 && Battle.format != BattleFormat.Singles) {
+                return doublesModifiers[modifierIndex];
+            }
+
             return modifiers[modifierIndex];
         };
     }
@@ -180,7 +183,7 @@ public class FieldConditionEffectFactory {
         final double modifier = FactoryTools.convertFraction(dto.modifier);
         final TypeTemplate[] types = FactoryTools.convertObjectArray(dto.types, typeMap).toArray(new TypeTemplate[0]);
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             boolean rightType = false;
             if (types.length > 0) {
                 for (TypeTemplate modifiedType : types) {
@@ -209,7 +212,7 @@ public class FieldConditionEffectFactory {
         final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
         final boolean infiltratable = dto.infiltratable;
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (infiltratable && move.getUser().getAbility().compare(abilityMap.get("infiltrator"))) {
                 return false;
             }
@@ -238,7 +241,7 @@ public class FieldConditionEffectFactory {
         final List<Category> categories = FactoryTools.convertEnumArray(dto.categories, Category.class);
         final boolean blockPriority = dto.blockPriority;
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             boolean rightType = false;
             if (types.length > 0) {
                 for (TypeTemplate modifiedType : types) {
@@ -265,7 +268,7 @@ public class FieldConditionEffectFactory {
 
             boolean rightPriority = false;
             if (blockPriority) {
-                if (move.getUser() == opponent &&
+                if (move.getUser() != pokemon &&
                     move.targetsOpponent() &&
                     opponent.getTeam() != pokemon.getTeam() &&
                     move.getPriority() > 0) {
@@ -280,7 +283,7 @@ public class FieldConditionEffectFactory {
                     thisCondition.getMessages() != null &&
                     thisCondition.getMessages().hasMessage("block move")) {
                     MessageHandler.add(thisCondition.getMessages().getName(), "block move", Map.of(
-                        "Pokemon", pokemon.getName(true, false)
+                        "Pokemon", pokemon != null ? pokemon.getName(true, false) : ""
                     ));
                 }
                 return new boolean[] {false, false};
@@ -293,7 +296,7 @@ public class FieldConditionEffectFactory {
     private static FieldConditionEffectFunction buildBlockMoveSelection(FieldConditionEffectDTO dto) {
         final List<InherentProperty> blockedProperties = FactoryTools.convertEnumArray(dto.moveProperties, InherentProperty.class);
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             for (InherentProperty property : blockedProperties) {
                 if (move.hasInherentProperty(property)) {
                     if (showMessages &&
@@ -318,7 +321,7 @@ public class FieldConditionEffectFactory {
         final double damage = FactoryTools.convertFraction(dto.damageFraction);
         final TypeTemplate[] immuneTypes = FactoryTools.convertObjectArray(dto.immuneTypes, typeMap).toArray(new TypeTemplate[0]);
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             for (TypeTemplate immuneType : immuneTypes) {
                 for (Type pokemonType : pokemon.getTypes()) {
                     if (!pokemonType.isSuppressed() &&
@@ -349,7 +352,7 @@ public class FieldConditionEffectFactory {
     private static FieldConditionEffectFunction buildProtection(FieldConditionEffectDTO dto) {
         final String protectionType = dto.protectionType;
 
-        return (FieldCondition thisCondition, Pokemon pokemon, Pokemon opponent, Move move, Type type, StatusCondition statusCondition, Stat stat, int statChangeStages, boolean criticalHit, boolean showMessages, FieldActivation activation) -> {
+        return (thisCondition, pokemon, opponent, move, type, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             boolean affected = move != null;
 
             if (affected) {
@@ -359,7 +362,7 @@ public class FieldConditionEffectFactory {
                         break;
 
                     case "wide_guard":
-                        affected = (move.getMoveTarget(false) == MoveTarget.AllOpponents || move.getMoveTarget(false) == MoveTarget.AllAdjacent);
+                        affected = (move.getCurrentMoveTarget() == MoveTarget.AllOpponents || move.getCurrentMoveTarget() == MoveTarget.AllAdjacent);
                         break;
 
                     default:
@@ -383,10 +386,10 @@ public class FieldConditionEffectFactory {
                 }
 
                 if (move.hasInherentProperty(InherentProperty.BreaksProtection)) {
-                    List<FieldCondition> field = Battle.teamFields.get(pokemon.getTeam());
-                    for (FieldCondition fieldCondition : field) {
+                    Team team = Battle.teams.get(pokemon.getTeam());
+                    for (FieldCondition fieldCondition : team.getFieldConditions()) {
                         if (fieldCondition == thisCondition) {
-                            fieldCondition.end(field);
+                            fieldCondition.end(team);
                             break;
                         }
                     }

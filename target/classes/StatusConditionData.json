@@ -600,8 +600,8 @@
         "volatileCondition": true,
         "effect": [
             {
-                "type": "modify_crit_ratio",
-                "modifier": 2,
+                "type": "fixed_int",
+                "intValue": 2,
                 "activation": ["CritRatioCalc"]
             }
         ],
@@ -919,8 +919,8 @@
         "volatileCondition": true,
         "effect": [
             {
-                "type": "modify_crit_ratio",
-                "modifier": 10,
+                "type": "fixed_int",
+                "intValue": 10,
                 "activation": ["CritRatioCalc"]
             },
             {
@@ -961,12 +961,14 @@
         "volatileCondition": true,
         "effect": [
             {
+                "type": "fixed_double",
+                "doubleValue": 2.0,
+                "activation": ["OpponentDamageCalc"]
+            },
+            {
                 "type": "other",
                 "otherID": "glaive_rush",
-                "activation": [
-                    "OpponentDamageCalc",
-                    "OpponentHitGuarantee"
-                ]
+                "activation": ["OpponentHitGuarantee"]
             },
             {
                 "type": "other",
@@ -1046,5 +1048,45 @@
         "defaultParams": {
             "Counter": 3
         }
+    },
+
+    "helping_hand": {
+        "index": 55,
+        "id": "helping_hand",
+        "name": "Helping Hand",
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "fixed_double",
+                "doubleValue": 1.5,
+                "activation": ["DamageCalc"]
+            },
+            {
+                "type": "other",
+                "otherID": "end",
+                "activation": ["EndOfTurn"]
+            }
+        ],
+        "messages": "helping_hand"
+    },
+
+    "center_of_attention": {
+        "index": 56,
+        "id": "center_of_attention",
+        "name": "Center of Attention",
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "other",
+                "otherID": "center_of_attention",
+                "activation": ["RedirectMove"]
+            },
+            {
+                "type": "other",
+                "otherID": "end",
+                "activation": ["EndOfTurn"]
+            }
+        ],
+        "messages": "center_of_attention"
     }
 }
