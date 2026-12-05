@@ -1963,7 +1963,7 @@ public class Battle {
     }
 
     public static void orderActions(List<Action> allActions) {
-        for (Action action : allActions) {
+        for (Action action : new ArrayList<>(allActions)) {
             if (Arrays.asList(action.move.getPrimaryConditions()).contains(MoveEffectActivation.TurnStart)) {
                 Move preMove = new Move(action.move, action.user);
                 preMove.addProperty(TemporaryProperty.Readying);
