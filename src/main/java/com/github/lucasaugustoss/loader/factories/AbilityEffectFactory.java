@@ -486,6 +486,10 @@ public class AbilityEffectFactory {
 
             boolean willModify;
             switch (modifyDamageType) {
+                case "contact":
+                    willModify = move.makesContact(false);
+                    break;
+
                 case "full hp":
                     willModify = self.getCurrentHP() == self.getHP();
                     break;

@@ -19,13 +19,13 @@ public class MessageHandler {
 
     public static void groupCheckpoint() {
         if (currentGroup != null && !currentGroup.isEmpty()) {
-            if (currentGroup.stream().anyMatch(storage ->
-                storage.type == MessageType.M_SUCCESS
-            )) {
-                currentGroup.removeIf(storage ->
-                    storage.type == MessageType.M_FAIL
-                );
-            }
+            // if (currentGroup.stream().anyMatch(storage ->
+            //     storage.type == MessageType.M_SUCCESS
+            // )) {
+            //     currentGroup.removeIf(storage ->
+            //         storage.type == MessageType.M_FAIL
+            //     );
+            // }
 
             messageQueue.add(currentGroup);
         }
@@ -42,13 +42,13 @@ public class MessageHandler {
             }
 
             if (!empty) {
-                if (currentGroup.stream().anyMatch(storage ->
-                    storage.type == MessageType.M_SUCCESS
-                )) {
-                    currentGroup.removeIf(storage ->
-                        storage.type == MessageType.M_FAIL
-                    );
-                }
+                // if (currentGroup.stream().anyMatch(storage ->
+                //     storage.type == MessageType.M_SUCCESS
+                // )) {
+                //     currentGroup.removeIf(storage ->
+                //         storage.type == MessageType.M_FAIL
+                //     );
+                // }
 
                 messageQueue.add(currentGroup);
             }
