@@ -2288,11 +2288,13 @@ public class Battle {
     public static void reorganizeTargets() {
         for (PriorityBracket priorityBracket : actionOrder) {
             for (Action action : priorityBracket.actions) {
-                for (int i = 0; i < action.targets.getTargets().size(); i++) {
-                    ActionTarget target = action.targets.getTargets().get(i);
-                    if (target.convertTarget() == null) {
-                        action.targets.removeTarget(target);
-                        i--;
+                if (action.targets != null) {
+                    for (int i = 0; i < action.targets.getTargets().size(); i++) {
+                        ActionTarget target = action.targets.getTargets().get(i);
+                        if (target.convertTarget() == null) {
+                            action.targets.removeTarget(target);
+                            i--;
+                        }
                     }
                 }
             }
