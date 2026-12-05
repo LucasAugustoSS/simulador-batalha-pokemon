@@ -1041,16 +1041,17 @@
         "type": "ghost",
         "category": "Special",
         "PP": 10,
-        "power": 85,
+        "power": 75,
         "accuracy": 100,
         "critRatio": 1,
         "moveTarget": "Normal",
-        "primaryEffect": [
+        "secondaryEffect": [
             {
-                "type": "other",
-                "effectTarget": "User",
-                "otherID": "move_illusion",
-                "activation": ["CallMoveData"]
+                "type": "stat_change",
+                "effectTarget": "Target",
+                "stats": ["Atk"],
+                "stages": [-1],
+                "activation": ["AfterHit"]
             }
         ]
     },
@@ -8096,15 +8097,17 @@
         "category": "Special",
         "PP": 10,
         "power": 85,
-        "accuracy": 100,
+        "accuracy": 95,
         "critRatio": 1,
         "moveTarget": "Normal",
-        "primaryEffect": [
+        "secondaryEffect": [
             {
-                "type": "other",
-                "effectTarget": "User",
-                "otherID": "move_illusion",
-                "activation": ["CallMoveData"]
+                "type": "stat_change",
+                "effectTarget": "Target",
+                "stats": ["Acc"],
+                "stages": [-1],
+                "chance": "4/10",
+                "activation": ["AfterHit"]
             }
         ]
     },

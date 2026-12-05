@@ -25,6 +25,7 @@ import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.Action;
 
 public class OtherStatusConditionEffects {
+    // inutilizado
     public static final StatusConditionEffectFunction freeze =
         (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (activation == StatusActivation.Start) {

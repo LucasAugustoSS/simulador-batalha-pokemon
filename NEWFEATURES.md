@@ -249,10 +249,6 @@
 * Branch Poke
   - Não faz mais contato.
 
-* Bitter Malice, Night Daze
-  - Não têm mais seus efeitos secundários de reduzir o Ataque e a Precisão do oponente.
-  - Se usados por um Zoroark com Illusion ativo, os ataques serão disfarçados como o primeiro ataque do Pokémon no qual Zoroark está disfarçado.
-
 * Copycat
   - Pode copiar mais movimentos.
   - Pode copiar Z-Moves, se transformando no movimento original.

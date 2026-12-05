@@ -192,6 +192,7 @@ public class OtherMoveEffects {
         }
     };
 
+    // inutilizado
     public static final MoveEffectFunction[] move_illusion = new MoveEffectFunction[] {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
             if (user.getAbility().compare(Data.get().getAbility("illusion")) &&

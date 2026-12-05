@@ -484,10 +484,11 @@ public class OtherAbilityEffects {
     public static final AbilityEffectFunction illusion =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             Pokemon disguise = null;
-            for (Pokemon teamMember : Battle.teams.get(self.getTeam()).getTeam()) {
-                if (teamMember != null &&
-                    (teamMember == self || !Battle.faintCheck(teamMember, null, false))) {
+            for (int i = Battle.teams.get(self.getTeam()).getTeam().size() - 1; i >= 0; i--) {
+                Pokemon teamMember = Battle.teams.get(self.getTeam()).getTeam().get(i);
+                if (teamMember != null && !Battle.faintCheck(teamMember, null, false)) {
                     disguise = teamMember;
+                    break;
                 }
             }
             if (disguise == self) {
@@ -878,6 +879,7 @@ public class OtherAbilityEffects {
             return null;
         };
 
+    // inutilizado
     public static final AbilityEffectFunction ultimate_weapon =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             boolean sameTypeAsUser = false;
