@@ -2500,7 +2500,8 @@ public class Battle {
         for (Team team : teams) {
             int replacementsNeeded = 0;
             for (Pokemon pokemon : team.getActivePokemon()) {
-                if (faintCheck(pokemon, null, false)) {
+                if (pokemon == null ||
+                    faintCheck(pokemon, null, false)) {
                     replacementsNeeded++;
                 }
             }
@@ -2520,7 +2521,8 @@ public class Battle {
             }
 
             for (int i = 0; i < team.getActivePokemon().length; i++) {
-                if (faintCheck(team.getActivePokemon(i), null, false)) {
+                if (team.getActivePokemon(i) == null ||
+                    faintCheck(team.getActivePokemon(i), null, false)) {
                     team.switchActivePokemon(i, null);
                 }
             }
@@ -2580,7 +2582,8 @@ public class Battle {
 
             List<Integer> availableSlots = new ArrayList<>();
             for (int i = 0; i < team.getActivePokemon().length; i++) {
-                if (faintCheck(team.getActivePokemon(i), null, false)) {
+                if (team.getActivePokemon(i) == null ||
+                    faintCheck(team.getActivePokemon(i), null, false)) {
                     availableSlots.add(i);
                 }
             }
