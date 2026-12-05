@@ -25,10 +25,15 @@ public class Team {
 
     private boolean pokemonFaintedThisTurn;
     private boolean pokemonFaintedLastTurn;
+
     private boolean megaEvolutionUsed;
+    private boolean megaEvolutionReadied;
     private boolean zMoveUsed;
+    private boolean zMoveReadied;
     private boolean ultraBurstUsed;
+    private boolean ultraBurstReadied;
     private boolean terastallizationUsed;
+    private boolean terastallizationReadied;
 
     public Team(int teamNumber, List<Pokemon> team, BattleFormat format) {
         this.teamNumber = teamNumber;
@@ -200,12 +205,28 @@ public class Team {
         megaEvolutionUsed = used;
     }
 
+    public boolean megaEvolutionReadied() {
+        return megaEvolutionReadied;
+    }
+
+    public void setMegaEvolutionReadied(boolean readied) {
+        megaEvolutionReadied = readied;
+    }
+
     public boolean zMoveUsed() {
         return zMoveUsed;
     }
 
     public void setZMoveUsed(boolean used) {
         zMoveUsed = used;
+    }
+
+    public boolean zMoveReadied() {
+        return zMoveReadied;
+    }
+
+    public void setZMoveReadied(boolean readied) {
+        zMoveReadied = readied;
     }
 
     public boolean ultraBurstUsed() {
@@ -216,11 +237,27 @@ public class Team {
         ultraBurstUsed = used;
     }
 
+    public boolean ultraBurstReadied() {
+        return ultraBurstReadied;
+    }
+
+    public void setUltraBurstReadied(boolean readied) {
+        ultraBurstReadied = readied;
+    }
+
     public boolean terastallizationUsed() {
         return terastallizationUsed;
     }
 
     public void setTerastallizationUsed(boolean used) {
         terastallizationUsed = used;
+    }
+
+    public boolean terastallizationReadied() {
+        return terastallizationReadied;
+    }
+
+    public void setTerastallizationReadied(boolean readied) {
+        terastallizationReadied = readied;
     }
 }

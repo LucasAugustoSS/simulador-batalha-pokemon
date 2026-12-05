@@ -505,10 +505,18 @@ public class Battle {
 
                             Team userTeam = teams.get(userPokemon.getTeam());
 
-                            boolean canMegaEvolve = extraOption.equals("Mega Evolve") && !(userTeam.megaEvolutionUsed());
-                            boolean canUseZMove = extraOption.equals("Z-Move") && !(userTeam.zMoveUsed());
-                            boolean canUltraBurst = extraOption.equals("Ultra Burst") && !(userTeam.ultraBurstUsed());
-                            boolean canTerastallize = extraOption.equals("Terastallize") && !(userTeam.terastallizationUsed());
+                            boolean canMegaEvolve = extraOption.equals("Mega Evolve") &&
+                                                    !userTeam.megaEvolutionUsed() &&
+                                                    !userTeam.megaEvolutionReadied();
+                            boolean canUseZMove = extraOption.equals("Z-Move") &&
+                                                  !userTeam.zMoveUsed() &&
+                                                  !userTeam.zMoveReadied();
+                            boolean canUltraBurst = extraOption.equals("Ultra Burst") &&
+                                                    !userTeam.ultraBurstUsed() &&
+                                                    !userTeam.ultraBurstReadied();
+                            boolean canTerastallize = extraOption.equals("Terastallize") &&
+                                                      !userTeam.terastallizationUsed() &&
+                                                      !userTeam.terastallizationReadied();
 
                             if (canMegaEvolve || canUseZMove || canUltraBurst || canTerastallize) {
                                 count++;
@@ -617,9 +625,11 @@ public class Battle {
                                 } else if (option != 0) {
                                     if (extraOption.equals("Mega Evolve")) {
                                         willMegaEvolve = true;
+                                        userTeam.setMegaEvolutionReadied(true);
                                         System.out.println("\n- " + userPokemon.getName(false, false) + " will Mega Evolve this turn -");
                                     } else if (extraOption.equals("Z-Move")) {
                                         willUseZMove = true;
+                                        userTeam.setZMoveReadied(true);
                                         count = 0;
 
                                         System.out.println();
@@ -661,9 +671,11 @@ public class Battle {
                                         }
                                     } else if (extraOption.equals("Ultra Burst")) {
                                         willUltraBurst = true;
+                                        userTeam.setUltraBurstReadied(true);
                                         System.out.println("\n- " + userPokemon.getName(false, false) + " will undergo Ultra Burst this turn -");
                                     } else if (extraOption.equals("Terastallize")) {
                                         willTerastallize = true;
+                                        userTeam.setTerastallizationReadied(true);
                                         System.out.println("\n- " + userPokemon.getName(false, false) + " will Terastallize this turn -");
                                     }
                                 }
@@ -673,6 +685,11 @@ public class Battle {
                                     willUseZMove = false;
                                     willUltraBurst = false;
                                     willTerastallize = false;
+
+                                    userTeam.setMegaEvolutionReadied(false);
+                                    userTeam.setZMoveReadied(false);
+                                    userTeam.setUltraBurstReadied(false);
+                                    userTeam.setTerastallizationReadied(false);
                                 }
                             } while (option != 0);
                         } else {
