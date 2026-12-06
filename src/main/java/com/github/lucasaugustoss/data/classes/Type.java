@@ -74,7 +74,8 @@ public class Type {
                 typeCopy.setSuperEffective((TypeTemplate[]) move.getUser().getAbility().activate(move.getUser(), pokemon, move, typeCopy, null, 0, null, null, null, 0, true, AbilityActivation.CallOpponentSuperEffective));
             }
 
-            if (pokemon.getAbility().shouldActivate(move, AbilityActivation.CallUserSuperEffective)) {
+            if (pokemon != null &&
+                pokemon.getAbility().shouldActivate(move, AbilityActivation.CallUserSuperEffective)) {
                 typeCopy.setSuperEffective((TypeTemplate[]) pokemon.getAbility().activate(pokemon, null, move, typeCopy, null, 0, null, null, null, 0, true, AbilityActivation.CallUserSuperEffective));
             }
 
@@ -117,7 +118,8 @@ public class Type {
                 typeCopy.setNotVeryEffective((TypeTemplate[]) move.getUser().getAbility().activate(move.getUser(), pokemon, move, typeCopy, null, 0, null, null, null, 0, true, AbilityActivation.CallOpponentNotVeryEffective));
             }
 
-            if (pokemon.getAbility().shouldActivate(move, AbilityActivation.CallUserNotVeryEffective)) {
+            if (pokemon != null &&
+                pokemon.getAbility().shouldActivate(move, AbilityActivation.CallUserNotVeryEffective)) {
                 typeCopy.setNotVeryEffective((TypeTemplate[]) pokemon.getAbility().activate(pokemon, null, move, typeCopy, null, 0, null, null, null, 0, true, AbilityActivation.CallUserNotVeryEffective));
             }
 
@@ -156,7 +158,8 @@ public class Type {
                 typeCopy.setIneffective((TypeTemplate[]) move.getUser().getAbility().activate(move.getUser(), pokemon, move, typeCopy, null, 0, null, null, null, 0, true, AbilityActivation.CallOpponentIneffective));
             }
 
-            if (pokemon.getAbility().shouldActivate(move, AbilityActivation.CallUserIneffective)) {
+            if (pokemon != null &&
+                pokemon.getAbility().shouldActivate(move, AbilityActivation.CallUserIneffective)) {
                 typeCopy.setIneffective((TypeTemplate[]) pokemon.getAbility().activate(pokemon, null, move, typeCopy, null, 0, null, null, null, 0, true, AbilityActivation.CallUserIneffective));
             }
 
