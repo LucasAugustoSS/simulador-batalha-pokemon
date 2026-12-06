@@ -252,18 +252,23 @@ public class Damage {
         return Math.max(damage, 1);
     }
 
-    public static Damage directDamage(Pokemon user, List<Pokemon> targets, Move move, boolean confusionDamage) {
+    public static Damage directDamage(Pokemon user, List<ActionTarget> targets, Move move, boolean confusionDamage) {
+        List<Pokemon> targetPokemon = new ArrayList<>();
+        for (ActionTarget actionTarget : targets) {
+            if (actionTarget.convertTarget() != null) targetPokemon.add(actionTarget.convertTarget());
+        }
+
         Damage damage = new Damage(0, move, DamageSource.Move);
         Damage totalDamage = new Damage(0, move, DamageSource.Move);
         Map<Pokemon, Boolean> substituteProtected = new HashMap<>();
         Map<Pokemon, Boolean> endured = new HashMap<>();
 
-        for (Pokemon target : targets) {
+        for (Pokemon target : targetPokemon) {
             substituteProtected.put(target, false);
             endured.put(target, false);
         }
 
-        for (Pokemon target : targets) {
+        for (Pokemon target : targetPokemon) {
             if (target != null &&
                 target.getAbility().shouldActivate(AbilityActivation.BeforeHit)) {
                 target.getAbility().activate(target, user, move, null, damage, 0, null, null, null, 0, true, AbilityActivation.BeforeHit);
@@ -271,7 +276,7 @@ public class Damage {
         }
 
         Map<Pokemon, Integer> fixedDamage = new HashMap<>();
-        for (Pokemon target : targets) {
+        for (Pokemon target : targetPokemon) {
             if (move.primaryShouldActivate(MoveEffectActivation.FixedDamage)) {
                 fixedDamage.put(target, (int) move.activatePrimary(user, target, null, damage, 0, null, true, MoveEffectActivation.FixedDamage));
             } else {
@@ -280,7 +285,7 @@ public class Damage {
         }
 
         if (move.primaryShouldActivate(MoveEffectActivation.BeforeMove)) {
-            move.activatePrimaryVariedTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.BeforeMove);
+            move.activatePrimaryVariedActionTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.BeforeMove);
         }
 
         if ((
@@ -301,7 +306,7 @@ public class Damage {
             }
             int hitRoll = move.getHits().length > 1 ? (int) (Math.random()*20) : -1;
 
-            List<Pokemon> hitTargets = new ArrayList<>(targets);
+            List<Pokemon> hitTargets = new ArrayList<>(targetPokemon);
             int i = 0;
             int hitNumber = 0;
             while (i < maxHits) {
@@ -326,7 +331,7 @@ public class Damage {
                         move.activatePrimary(user, null, null, damage, i, null, true, MoveEffectActivation.BeforeDamage);
                     }
 
-                    for (Pokemon target : new ArrayList<>(targets)) {
+                    for (Pokemon target : new ArrayList<>(targetPokemon)) {
                         if (move.primaryShouldActivate(MoveEffectActivation.HitImmunity) &&
                             !((boolean) move.activatePrimary(user, target, move.getType(false, false, i), damage, i, null, true, MoveEffectActivation.HitImmunity))) {
                             hitNumber--;
@@ -339,10 +344,11 @@ public class Damage {
                             ActionTarget newTarget = Battle.successfulTarget(move, user, new ActionTarget(target.getTeam(), Battle.getAllySlot(target)), new boolean[] {true, true}, false);
 
                             if (newTarget != null && newTarget.convertTarget() != null) {
-                                if (!targets.stream().anyMatch(t -> t.getTeam() == newTarget.team && Battle.getSlot(t) == newTarget.slot)) {
+                                if (!targetPokemon.stream().anyMatch(t -> t.getTeam() == newTarget.team && Battle.getSlot(t) == newTarget.slot)) {
                                     target = newTarget.convertTarget();
-                                    targets.add(target);
+                                    targetPokemon.add(target);
                                     hitTargets.add(target);
+                                    targets.add(new ActionTarget(target));
                                     move.getTargets().addTarget(newTarget);
 
                                     if (move.primaryShouldActivate(MoveEffectActivation.FixedDamage)) {
@@ -490,7 +496,7 @@ public class Damage {
                 ));
             }
 
-            for (Pokemon target : targets) {
+            for (Pokemon target : targetPokemon) {
                 if (Battle.faintCheck(target, move, true) &&
                     !confusionDamage &&
                     !Battle.battleIsOver()) {
@@ -518,21 +524,20 @@ public class Damage {
         if (!Battle.battleIsOver()) {
             boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
                                user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
-
             if (move.primaryShouldActivate(MoveEffectActivation.AfterMove)) {
-                move.activatePrimaryVariedTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMove);
+                move.activatePrimaryVariedActionTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMove);
             }
             if (charging &&
                 move.primaryShouldActivate(MoveEffectActivation.AfterMoveCharged)) {
-                move.activatePrimaryVariedTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMoveCharged);
+                move.activatePrimaryVariedActionTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMoveCharged);
             }
 
             if (move.secondaryShouldActivate(MoveEffectActivation.AfterMove)) {
-                move.activateSecondaryVariedTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMove);
+                move.activateSecondaryVariedActionTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMove);
             }
             if (charging &&
                 move.secondaryShouldActivate(MoveEffectActivation.AfterMoveCharged)) {
-                move.activateSecondaryVariedTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMoveCharged);
+                move.activateSecondaryVariedActionTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMoveCharged);
             }
         }
 

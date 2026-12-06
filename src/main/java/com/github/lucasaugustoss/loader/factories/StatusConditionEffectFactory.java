@@ -30,6 +30,7 @@ import com.github.lucasaugustoss.loader.factories.tools.FactoryTools;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.Action;
+import com.github.lucasaugustoss.simulator.actions.ActionTarget;
 import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
 public class StatusConditionEffectFactory {
@@ -238,7 +239,8 @@ public class StatusConditionEffectFactory {
                         pokemon
                     );
 
-                    Damage.directDamage(pokemon, new ArrayList<>(List.of(pokemon)), confusionMove, true);
+                    ActionTarget target = new ActionTarget(pokemon);
+                    Damage.directDamage(pokemon, new ArrayList<>(List.of(target)), confusionMove, true);
                 }
 
                 if (thisCondition.compare(statusConditionMap.get("flinch")) &&

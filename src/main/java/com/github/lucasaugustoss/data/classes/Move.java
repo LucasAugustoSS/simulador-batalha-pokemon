@@ -18,6 +18,7 @@ import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
 import com.github.lucasaugustoss.data.properties.moves.*;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
+import com.github.lucasaugustoss.simulator.actions.ActionTarget;
 import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
 public class Move {
@@ -718,6 +719,30 @@ public class Move {
         return null;
     }
 
+    public Object activatePrimaryVariedActionTargets(Pokemon user, List<ActionTarget> targets, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
+        if (App.battleStarted) {
+            for (MoveEffect effect : primaryEffects) {
+                if (!effect.shouldActivate(condition)) {
+                    continue;
+                }
+
+                List<Pokemon> affectedPokemon = new ArrayList<>();
+                if (effect.getTarget() == EffectTarget.Target) {
+                    for (ActionTarget actionTarget : targets) {
+                        affectedPokemon.add(actionTarget.convertTarget());
+                    }
+                } else {
+                    affectedPokemon.add(user);
+                }
+
+                for (Pokemon affected : affectedPokemon) {
+                    activatePrimarySingle(effect, user, affected, type, damage, hit, stat, showMessages, condition);
+                }
+            }
+        }
+        return null;
+    }
+
     public Object activatePrimarySingle(MoveEffect effect, Pokemon user, Pokemon target, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
         if (App.battleStarted && effect != null) {
             if (condition != MoveEffectActivation.TryActivate &&
@@ -811,6 +836,30 @@ public class Move {
                 List<Pokemon> affectedPokemon = new ArrayList<>();
                 if (effect.getTarget() == EffectTarget.Target) {
                     affectedPokemon.addAll(targets);
+                } else {
+                    affectedPokemon.add(user);
+                }
+
+                for (Pokemon affected : affectedPokemon) {
+                    activateSecondarySingle(effect, user, affected, type, damage, hit, stat, showMessages, condition);
+                }
+            }
+        }
+        return null;
+    }
+
+    public Object activateSecondaryVariedActionTargets(Pokemon user, List<ActionTarget> targets, Type type, Damage damage, int hit, Stat stat, boolean showMessages, MoveEffectActivation condition) {
+        if (App.battleStarted) {
+            for (MoveEffect effect : secondaryEffects) {
+                if (!effect.shouldActivate(condition)) {
+                    continue;
+                }
+
+                List<Pokemon> affectedPokemon = new ArrayList<>();
+                if (effect.getTarget() == EffectTarget.Target) {
+                    for (ActionTarget actionTarget : targets) {
+                        affectedPokemon.add(actionTarget.convertTarget());
+                    }
                 } else {
                     affectedPokemon.add(user);
                 }

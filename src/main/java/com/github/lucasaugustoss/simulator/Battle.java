@@ -952,8 +952,10 @@ public class Battle {
         }
 
         targets.getTargets().removeIf(t ->
-            t.convertTarget() == null ||
-            faintCheck(t.convertTarget(), null, false)
+            t.team != -1 && t.slot != -1 && (
+                t.convertTarget() == null ||
+                faintCheck(t.convertTarget(), null, false)
+            )
         );
 
         if (move.compare(Data.get().getMove("_switch_"))) {
@@ -1232,11 +1234,7 @@ public class Battle {
                         if (!hitTargets.isEmpty()) {
                             MessageHandler.currentType = MessageType.M_SUCCESS;
 
-                            List<Pokemon> hitPokemon = new ArrayList<>();
-                            for (ActionTarget actionTarget : hitTargets) {
-                                hitPokemon.add(actionTarget.convertTarget());
-                            }
-                            Damage.directDamage(user, hitPokemon, move, false);
+                            Damage.directDamage(user, hitTargets, move, false);
 
                             for (ActionTarget target : move.getTargets().getTargets()) {
                                 if (!targets.getTargets().contains(target)) targets.addTarget(target);
@@ -1279,7 +1277,8 @@ public class Battle {
 
                             for (ActionTarget actionTarget : move.getTargets().getTargets()) {
                                 Pokemon target = actionTarget.convertTarget();
-                                if (target.getTeam() != user.getTeam() &&
+                                if (target != null &&
+                                    target.getTeam() != user.getTeam() &&
                                     target.getAbility().shouldActivate(AbilityActivation.PPConsumption)) {
                                     ppConsumption += (int) target.getAbility().activate(target, user, affectedMove, null, null, 0, null, null, null, 0, true, AbilityActivation.PPConsumption);
                                 }
