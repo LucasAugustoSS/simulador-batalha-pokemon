@@ -383,7 +383,6 @@ public class MoveEffectFactory {
                         break;
 
                     case "destiny_bond":
-                        // garante que não vai poder ativar Destiny Bond em dois turnos seguidos
                         willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("destiny_bond")) == null;
                         break;
 

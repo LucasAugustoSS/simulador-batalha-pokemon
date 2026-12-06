@@ -77,13 +77,15 @@ public class OtherFieldConditionEffects {
                     Damage.indirectDamage(pokemon, null, damage, 0, DamageSource.FieldCondition, thisCondition, message);
                 }
             }
-            if (activation == FieldActivation.Repeat) {
+            if (activation == FieldActivation.TryRepeat || activation == FieldActivation.Repeat) {
                 if (thisCondition.getCounter() < 3) {
-                    thisCondition.setCounter(thisCondition.getCounter() + 1);
+                    if (activation == FieldActivation.Repeat) {
+                        thisCondition.setCounter(thisCondition.getCounter() + 1);
 
-                    MessageHandler.add(thisCondition.getMessages().getName(), "start", Map.of(
-                        "Team", String.valueOf(thisCondition.getField())
-                    ));
+                        MessageHandler.add(thisCondition.getMessages().getName(), "start", Map.of(
+                            "Team", String.valueOf(thisCondition.getField())
+                        ));
+                    }
 
                     return true;
                 }

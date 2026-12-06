@@ -8,6 +8,7 @@ public enum FieldActivation {
     Entry,
     Repeat,
     Start,
+    TryRepeat,
 
 
 /* CÁLCULOS */

@@ -320,7 +320,8 @@ public class FieldCondition {
                     if (condition.shouldActivate(FieldActivation.Repeat)) {
                         boolean success;
                         if (test) {
-                            success = true;
+                            success = condition.shouldActivate(FieldActivation.TryRepeat) ?
+                                (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.TryRepeat) : true;
                         } else {
                             success = (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.Repeat);
                         }
@@ -337,7 +338,8 @@ public class FieldCondition {
                         if (condition.shouldActivate(FieldActivation.Repeat)) {
                             boolean success;
                             if (test) {
-                                success = true;
+                                success = condition.shouldActivate(FieldActivation.TryRepeat) ?
+                                    (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.TryRepeat) : true;
                             } else {
                                 success = (boolean) condition.activate(causer, null, null, null, 0, null, null, 0, false, true, FieldActivation.Repeat);
                             }
