@@ -123,11 +123,11 @@ public class Team {
         return queuedIndexes;
     }
 
-    public void queueIndex(int index) {
+    public void queueIndex(Integer index) {
         queuedIndexes.add(index);
     }
 
-    public void dequeueIndex(int index) {
+    public void dequeueIndex(Integer index) {
         queuedIndexes.remove(index);
     }
 

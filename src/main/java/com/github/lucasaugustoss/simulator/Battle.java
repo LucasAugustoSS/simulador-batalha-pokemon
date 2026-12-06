@@ -2490,6 +2490,7 @@ public class Battle {
             ));
 
             incomingPokemon.setJustSwitchedIn(true);
+            teams.get(player-1).dequeueIndex(incomingPokemonIndex);
 
             for (StatusCondition condition : conditionsToActivate) {
                 condition.activate(incomingPokemon, null, null, null, 0, true, StatusActivation.End);
