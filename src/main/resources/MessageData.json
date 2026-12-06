@@ -1536,6 +1536,15 @@
         }
     },
 
+    "toxic_spikes": {
+        "name": "toxic_spikes",
+        "type": "field",
+        "messages": {
+            "start": "Poison spikes were scattered on the ground all around (Team) team!",
+            "end": "The poison spikes disappeared from the ground around (Team) team."
+        }
+    },
+
     "stealth_rock": {
         "name": "stealth_rock",
         "type": "field",
@@ -1723,6 +1732,7 @@
         "messages": {
             "start": "(Pokemon) was poisoned!",
             "start by ability": "(Causer)'s (Ability) poisoned (Pokemon)!",
+            "start by field": "(Pokemon) was poisoned by (Field)!",
             "repeat": "(Pokemon) is already poisoned!",
             "chip damage": "(Pokemon) was hurt by poison!",
             "end": "(Pokemon) was cured of its poisoning!"
@@ -1736,6 +1746,7 @@
             "start": "(Pokemon) was badly poisoned!",
             "start by ability": "(Causer)'s (Ability) badly poisoned (Pokemon)!",
             "start by item": "(Pokemon) was badly poisoned by the (Item)!",
+            "start by field": "(Pokemon) was badly poisoned by (Field)!",
             "repeat": "(Pokemon) is already poisoned!",
             "chip damage": "(Pokemon) was hurt by poison!",
             "end": "(Pokemon) was cured of its poisoning!"

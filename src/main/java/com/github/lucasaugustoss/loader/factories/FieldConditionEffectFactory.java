@@ -425,6 +425,9 @@ public class FieldConditionEffectFactory {
             case "spikes":
                 return OtherFieldConditionEffects.spikes;
 
+            case "toxic_spikes":
+                return OtherFieldConditionEffects.toxic_spikes;
+
             case "stealth_rock":
                 return OtherFieldConditionEffects.stealth_rock;
 

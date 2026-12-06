@@ -282,7 +282,7 @@
 * Outrage, Petal Dance, Raging Fury, Thrash, Uproar
   - Não escolhem um oponente aleatório como alvo em cada uso. Em vez disso, permitem que o alvo seja selecionado ao serem usados e continuam atacando essa posição.
 
-* Poison Gas, Poison Powder, Toxic
+* Poison Gas, Poison Powder, Toxic, Toxic Spikes
   - Ao serem empoderados com Poisonium Z, aumentam Ataque Especial em vez de Defesa em +1 estágio.
 
 * Relic Song

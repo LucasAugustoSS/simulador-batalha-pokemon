@@ -189,6 +189,38 @@
         "whirlwind"
     ],
 
+    "weedle": [
+        "bug_bite",
+        "poison_sting",
+        "string_shot"
+    ],
+
+    "kakuna": [
+        "bug_bite",
+        "harden",
+        "poison_sting",
+        "string_shot"
+    ],
+
+    "beedrill": [
+        "agility",
+        "assurance",
+        "bug_bite",
+        "endeavor",
+        "fell_stinger",
+        "focus_energy",
+        "fury_attack",
+        "fury_cutter",
+        "harden",
+        "laser_focus",
+        "pin_missile",
+        "poison_jab",
+        "poison_sting",
+        "string_shot",
+        "toxic_spikes",
+        "venoshock"
+    ],
+
     "pikachu": [
         "agility",
         "charm",

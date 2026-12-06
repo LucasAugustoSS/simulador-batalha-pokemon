@@ -10,6 +10,7 @@ import com.github.lucasaugustoss.data.classes.effectFunctions.FieldConditionEffe
 import com.github.lucasaugustoss.data.messages.MessageHandler;
 import com.github.lucasaugustoss.data.messages.MessageStorage;
 import com.github.lucasaugustoss.data.objects.Data;
+import com.github.lucasaugustoss.data.objects.templates.StatusConditionTemplate;
 import com.github.lucasaugustoss.data.objects.templates.TypeTemplate;
 import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
 import com.github.lucasaugustoss.data.properties.other.DamageSource;
@@ -79,6 +80,37 @@ public class OtherFieldConditionEffects {
             }
             if (activation == FieldActivation.TryRepeat || activation == FieldActivation.Repeat) {
                 if (thisCondition.getCounter() < 3) {
+                    if (activation == FieldActivation.Repeat) {
+                        thisCondition.setCounter(thisCondition.getCounter() + 1);
+
+                        MessageHandler.add(thisCondition.getMessages().getName(), "start", Map.of(
+                            "Team", String.valueOf(thisCondition.getField())
+                        ));
+                    }
+
+                    return true;
+                }
+                return false;
+            }
+            return null;
+        };
+
+    public static final FieldConditionEffectFunction toxic_spikes =
+        (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
+            if (activation == FieldActivation.Entry) {
+                if (pokemon.isGrounded(null)) {
+                    if (!pokemon.hasType(Data.get().getType("poison"))) {
+                        StatusConditionTemplate poison = thisCondition.getCounter() < 2 ?
+                            Data.get().getStatusCondition("poison") : Data.get().getStatusCondition("bad_poison");
+
+                        poison.apply(pokemon, thisCondition, null, true, false);
+                    } else {
+                        thisCondition.end();
+                    }
+                }
+            }
+            if (activation == FieldActivation.TryRepeat || activation == FieldActivation.Repeat) {
+                if (thisCondition.getCounter() < 2) {
                     if (activation == FieldActivation.Repeat) {
                         thisCondition.setCounter(thisCondition.getCounter() + 1);
 

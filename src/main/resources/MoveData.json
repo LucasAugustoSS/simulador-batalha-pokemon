@@ -13325,8 +13325,35 @@
         }
     },
 
-    "transform": {
+    "toxic_spikes": {
         "index": 549,
+        "id": "toxic_spikes",
+        "name": "Toxic Spikes",
+        "type": "poison",
+        "category": "Status",
+        "PP": 20,
+        "moveTarget": "OpponentField",
+        "primaryEffect": [
+            {
+                "type": "field_condition",
+                "effectTarget": "Target",
+                "fieldCondition": "toxic_spikes",
+                "activation": [
+                    "TryUseSelf",
+                    "AfterMove"
+                ]
+            }
+        ],
+        "zEffect": {
+            "type": "z_stat_change",
+            "stats": ["SpA"],
+            "stages": [1],
+            "activation": ["ZNormal"]
+        }
+    },
+
+    "transform": {
+        "index": 550,
         "id": "transform",
         "name": "Transform",
         "type": "normal",
@@ -13356,7 +13383,7 @@
     },
 
     "tri_attack": {
-        "index": 550,
+        "index": 551,
         "id": "tri_attack",
         "name": "Tri Attack",
         "type": "normal",
@@ -13382,7 +13409,7 @@
     },
 
     "trick": {
-        "index": 551,
+        "index": 552,
         "id": "trick",
         "name": "Trick",
         "type": "psychic",
@@ -13412,7 +13439,7 @@
     },
 
     "trick_room": {
-        "index": 552,
+        "index": 553,
         "id": "trick_room",
         "name": "Trick Room",
         "type": "psychic",
@@ -13440,7 +13467,7 @@
     },
 
     "triple_arrows": {
-        "index": 553,
+        "index": 554,
         "id": "triple_arrows",
         "name": "Triple Arrows",
         "type": "fighting",
@@ -13470,7 +13497,7 @@
     },
 
     "twister": {
-        "index": 554,
+        "index": 555,
         "id": "twister",
         "name": "Twister",
         "type": "dragon",
@@ -13493,7 +13520,7 @@
     },
 
     "u_turn": {
-        "index": 555,
+        "index": 556,
         "id": "u_turn",
         "name": "U-turn",
         "type": "bug",
@@ -13515,7 +13542,7 @@
     },
 
     "uproar": {
-        "index": 556,
+        "index": 557,
         "id": "uproar",
         "name": "Uproar",
         "type": "normal",
@@ -13541,7 +13568,7 @@
     },
 
     "v_create": {
-        "index": 557,
+        "index": 558,
         "id": "v_create",
         "name": "V-create",
         "type": "fire",
@@ -13565,7 +13592,7 @@
     },
 
     "vacuum_wave": {
-        "index": 558,
+        "index": 559,
         "id": "vacuum_wave",
         "name": "Vacuum Wave",
         "type": "fighting",
@@ -13579,7 +13606,7 @@
     },
 
     "veiled_assault": {
-        "index": 559,
+        "index": 560,
         "id": "veiled_assault",
         "name": "Veiled Assault",
         "type": "grass",
@@ -13594,7 +13621,7 @@
     },
 
     "venoshock": {
-        "index": 560,
+        "index": 561,
         "id": "venoshock",
         "name": "Venoshock",
         "type": "poison",
@@ -13620,7 +13647,7 @@
     },
 
     "vine_whip": {
-        "index": 561,
+        "index": 562,
         "id": "vine_whip",
         "name": "Vine Whip",
         "type": "grass",
@@ -13634,7 +13661,7 @@
     },
 
     "vise_grip": {
-        "index": 562,
+        "index": 563,
         "id": "vise_grip",
         "name": "Vise Grip",
         "type": "normal",
@@ -13648,7 +13675,7 @@
     },
 
     "volt_switch": {
-        "index": 563,
+        "index": 564,
         "id": "volt_switch",
         "name": "Volt Switch",
         "type": "electric",
@@ -13669,7 +13696,7 @@
     },
 
     "volt_tackle": {
-        "index": 564,
+        "index": 565,
         "id": "volt_tackle",
         "name": "Volt Tackle",
         "type": "electric",
@@ -13702,7 +13729,7 @@
     },
 
     "water_gun": {
-        "index": 565,
+        "index": 566,
         "id": "water_gun",
         "name": "Water Gun",
         "type": "water",
@@ -13715,7 +13742,7 @@
     },
 
     "water_pulse": {
-        "index": 566,
+        "index": 567,
         "id": "water_pulse",
         "name": "Water Pulse",
         "type": "water",
@@ -13738,7 +13765,7 @@
     },
 
     "water_shuriken": {
-        "index": 567,
+        "index": 568,
         "id": "water_shuriken",
         "name": "Water Shuriken",
         "type": "water",
@@ -13754,7 +13781,7 @@
     },
 
     "water_spout": {
-        "index": 568,
+        "index": 569,
         "id": "water_spout",
         "name": "Water Spout",
         "type": "water",
@@ -13775,7 +13802,7 @@
     },
 
     "wave_crash": {
-        "index": 569,
+        "index": 570,
         "id": "wave_crash",
         "name": "Wave Crash",
         "type": "water",
@@ -13799,7 +13826,7 @@
     },
 
     "weather_ball": {
-        "index": 570,
+        "index": 571,
         "id": "weather_ball",
         "name": "Weather Ball",
         "type": "normal",
@@ -13827,7 +13854,7 @@
     },
 
     "whirlpool": {
-        "index": 571,
+        "index": 572,
         "id": "whirlpool",
         "name": "Whirlpool",
         "type": "water",
@@ -13849,7 +13876,7 @@
     },
 
     "whirlwind": {
-        "index": 572,
+        "index": 573,
         "id": "whirlwind",
         "name": "Whirlwind",
         "type": "normal",
@@ -13883,7 +13910,7 @@
     },
 
     "wicked_blow": {
-        "index": 573,
+        "index": 574,
         "id": "wicked_blow",
         "name": "Wicked Blow",
         "type": "dark",
@@ -13897,7 +13924,7 @@
     },
 
     "wide_guard": {
-        "index": 574,
+        "index": 575,
         "id": "wide_guard",
         "name": "Wide Guard",
         "type": "rock",
@@ -13941,7 +13968,7 @@
     },
 
     "wild_charge": {
-        "index": 575,
+        "index": 576,
         "id": "wild_charge",
         "name": "Wild Charge",
         "type": "electric",
@@ -13974,7 +14001,7 @@
     },
 
     "wildbolt_storm": {
-        "index": 576,
+        "index": 577,
         "id": "wildbolt_storm",
         "name": "Wildbolt Storm",
         "type": "electric",
@@ -14009,7 +14036,7 @@
     },
 
     "will_o_wisp": {
-        "index": 577,
+        "index": 578,
         "id": "will_o_wisp",
         "name": "Will-O-Wisp",
         "type": "fire",
@@ -14038,7 +14065,7 @@
     },
 
     "wing_attack": {
-        "index": 578,
+        "index": 579,
         "id": "wing_attack",
         "name": "Wing Attack",
         "type": "flying",
@@ -14052,7 +14079,7 @@
     },
 
     "wish": {
-        "index": 579,
+        "index": 580,
         "id": "wish",
         "name": "Wish",
         "type": "normal",
@@ -14082,7 +14109,7 @@
     },
 
     "withdraw": {
-        "index": 580,
+        "index": 581,
         "id": "withdraw",
         "name": "Withdraw",
         "type": "water",
@@ -14110,7 +14137,7 @@
     },
 
     "wonder_room": {
-        "index": 581,
+        "index": 582,
         "id": "wonder_room",
         "name": "Wonder Room",
         "type": "psychic",
@@ -14137,7 +14164,7 @@
     },
 
     "wood_hammer": {
-        "index": 582,
+        "index": 583,
         "id": "wood_hammer",
         "name": "Wood Hammer",
         "type": "grass",
@@ -14161,7 +14188,7 @@
     },
 
     "work_up": {
-        "index": 583,
+        "index": 584,
         "id": "work_up",
         "name": "Work Up",
         "type": "normal",
@@ -14189,7 +14216,7 @@
     },
 
     "worry_seed": {
-        "index": 584,
+        "index": 585,
         "id": "worry_seed",
         "name": "Worry Seed",
         "type": "grass",
@@ -14217,7 +14244,7 @@
     },
 
     "wrap": {
-        "index": 585,
+        "index": 586,
         "id": "wrap",
         "name": "Wrap",
         "type": "normal",
@@ -14240,7 +14267,7 @@
     },
 
     "x_scissor": {
-        "index": 586,
+        "index": 587,
         "id": "x_scissor",
         "name": "X-Scissor",
         "type": "bug",
@@ -14255,7 +14282,7 @@
     },
 
     "yawn": {
-        "index": 587,
+        "index": 588,
         "id": "yawn",
         "name": "Yawn",
         "type": "normal",
@@ -14283,7 +14310,7 @@
     },
 
     "zap_cannon": {
-        "index": 588,
+        "index": 589,
         "id": "zap_cannon",
         "name": "Zap Cannon",
         "type": "electric",
@@ -14305,7 +14332,7 @@
     },
 
     "zen_headbutt": {
-        "index": 589,
+        "index": 590,
         "id": "zen_headbutt",
         "name": "Zen Headbutt",
         "type": "psychic",
@@ -14328,7 +14355,7 @@
     },
 
     "zing_zap": {
-        "index": 590,
+        "index": 591,
         "id": "zing_zap",
         "name": "Zing Zap",
         "type": "electric",
@@ -14351,7 +14378,7 @@
     },
 
     "breakneck_blitz": {
-        "index": 591,
+        "index": 592,
         "id": "breakneck_blitz",
         "name": "Breakneck Blitz",
         "zMove": true,
@@ -14363,7 +14390,7 @@
     },
 
     "all_out_pummeling": {
-        "index": 592,
+        "index": 593,
         "id": "all_out_pummeling",
         "name": "All-Out Pummeling",
         "zMove": true,
@@ -14375,7 +14402,7 @@
     },
 
     "supersonic_skystrike": {
-        "index": 593,
+        "index": 594,
         "id": "supersonic_skystrike",
         "name": "Supersonic Skystrike",
         "zMove": true,
@@ -14387,7 +14414,7 @@
     },
 
     "acid_downpour": {
-        "index": 594,
+        "index": 595,
         "id": "acid_downpour",
         "name": "Acid Downpour",
         "zMove": true,
@@ -14399,7 +14426,7 @@
     },
 
     "tectonic_rage": {
-        "index": 595,
+        "index": 596,
         "id": "tectonic_rage",
         "name": "Tectonic Rage",
         "zMove": true,
@@ -14411,7 +14438,7 @@
     },
 
     "continental_crush": {
-        "index": 596,
+        "index": 597,
         "id": "continental_crush",
         "name": "Continental Crush",
         "zMove": true,
@@ -14423,7 +14450,7 @@
     },
 
     "savage_spin_out": {
-        "index": 597,
+        "index": 598,
         "id": "savage_spin_out",
         "name": "Savage Spin-Out",
         "zMove": true,
@@ -14435,7 +14462,7 @@
     },
 
     "never_ending_nightmare": {
-        "index": 598,
+        "index": 599,
         "id": "never_ending_nightmare",
         "name": "Never-Ending Nightmare",
         "zMove": true,
@@ -14447,7 +14474,7 @@
     },
 
     "corkscrew_crash": {
-        "index": 599,
+        "index": 600,
         "id": "corkscrew_crash",
         "name": "Corkscrew Crash",
         "zMove": true,
@@ -14459,7 +14486,7 @@
     },
 
     "inferno_overdrive": {
-        "index": 600,
+        "index": 601,
         "id": "inferno_overdrive",
         "name": "Inferno Overdrive",
         "zMove": true,
@@ -14471,7 +14498,7 @@
     },
 
     "hydro_vortex": {
-        "index": 601,
+        "index": 602,
         "id": "hydro_vortex",
         "name": "Hydro Vortex",
         "zMove": true,
@@ -14483,7 +14510,7 @@
     },
 
     "bloom_doom": {
-        "index": 602,
+        "index": 603,
         "id": "bloom_doom",
         "name": "Bloom Doom",
         "zMove": true,
@@ -14495,7 +14522,7 @@
     },
 
     "gigavolt_havoc": {
-        "index": 603,
+        "index": 604,
         "id": "gigavolt_havoc",
         "name": "Gigavolt Havoc",
         "zMove": true,
@@ -14507,7 +14534,7 @@
     },
 
     "shattered_psyche": {
-        "index": 604,
+        "index": 605,
         "id": "shattered_psyche",
         "name": "Shattered Psyche",
         "zMove": true,
@@ -14519,7 +14546,7 @@
     },
 
     "subzero_slammer": {
-        "index": 605,
+        "index": 606,
         "id": "subzero_slammer",
         "name": "Subzero Slammer",
         "zMove": true,
@@ -14531,7 +14558,7 @@
     },
 
     "devastating_drake": {
-        "index": 606,
+        "index": 607,
         "id": "devastating_drake",
         "name": "Devastating Drake",
         "zMove": true,
@@ -14543,7 +14570,7 @@
     },
 
     "black_hole_eclipse": {
-        "index": 607,
+        "index": 608,
         "id": "black_hole_eclipse",
         "name": "Black Hole Eclipse",
         "zMove": true,
@@ -14555,7 +14582,7 @@
     },
 
     "twinkle_tackle": {
-        "index": 608,
+        "index": 609,
         "id": "twinkle_tackle",
         "name": "Twinkle Tackle",
         "zMove": true,
@@ -14567,7 +14594,7 @@
     },
 
     "catastropika": {
-        "index": 609,
+        "index": 610,
         "id": "catastropika",
         "name": "Catastropika",
         "zMove": true,
@@ -14582,7 +14609,7 @@
     },
 
     "10000000_volt_thunderbolt": {
-        "index": 610,
+        "index": 611,
         "id": "10000000_volt_thunderbolt",
         "name": "10,000,000 Volt Thunderbolt",
         "zMove": true,
@@ -14596,7 +14623,7 @@
     },
 
     "stoked_sparksurfer": {
-        "index": 611,
+        "index": 612,
         "id": "stoked_sparksurfer",
         "name": "Stoked Sparksurfer",
         "zMove": true,
@@ -14618,7 +14645,7 @@
     },
 
     "extreme_evoboost": {
-        "index": 612,
+        "index": 613,
         "id": "extreme_evoboost",
         "name": "Extreme Evoboost",
         "zMove": true,
@@ -14642,7 +14669,7 @@
     },
 
     "genesis_supernova": {
-        "index": 613,
+        "index": 614,
         "id": "genesis_supernova",
         "name": "Genesis Supernova",
         "zMove": true,
@@ -14664,7 +14691,7 @@
     },
 
     "sinister_arrow_raid": {
-        "index": 614,
+        "index": 615,
         "id": "sinister_arrow_raid",
         "name": "Sinister Arrow Raid",
         "zMove": true,
@@ -14678,7 +14705,7 @@
     },
 
     "malicious_moonsault": {
-        "index": 615,
+        "index": 616,
         "id": "malicious_moonsault",
         "name": "Malicious Moonsault",
         "zMove": true,
@@ -14693,7 +14720,7 @@
     },
 
     "oceanic_operetta": {
-        "index": 616,
+        "index": 617,
         "id": "oceanic_operetta",
         "name": "Oceanic Operetta",
         "zMove": true,
@@ -14707,7 +14734,7 @@
     },
 
     "clangorous_soulblaze": {
-        "index": 617,
+        "index": 618,
         "id": "clangorous_soulblaze",
         "name": "Clangorous Soulblaze",
         "zMove": true,
@@ -14732,7 +14759,7 @@
     },
 
     "guardian_of_alola": {
-        "index": 618,
+        "index": 619,
         "id": "guardian_of_alola",
         "name": "Guardian of Alola",
         "zMove": true,
@@ -14753,7 +14780,7 @@
     },
 
     "searing_sunraze_smash": {
-        "index": 619,
+        "index": 620,
         "id": "searing_sunraze_smash",
         "name": "Searing Sunraze Smash",
         "zMove": true,
@@ -14769,7 +14796,7 @@
     },
 
     "menacing_moonraze_maelstrom": {
-        "index": 620,
+        "index": 621,
         "id": "menacing_moonraze_maelstrom",
         "name": "Menacing Moonraze Maelstrom",
         "zMove": true,
@@ -14784,7 +14811,7 @@
     },
 
     "light_that_burns_the_sky": {
-        "index": 621,
+        "index": 622,
         "id": "light_that_burns_the_sky",
         "name": "Light That Burns the Sky",
         "zMove": true,
@@ -14807,7 +14834,7 @@
     },
 
     "soul_stealing_7_star_strike": {
-        "index": 622,
+        "index": 623,
         "id": "soul_stealing_7_star_strike",
         "name": "Soul-Stealing 7-Star Strike",
         "zMove": true,
@@ -14822,7 +14849,7 @@
     },
 
     "max_guard": {
-        "index": 623,
+        "index": 624,
         "id": "max_guard",
         "name": "Max Guard",
         "type": "normal",

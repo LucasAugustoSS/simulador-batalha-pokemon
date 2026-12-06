@@ -334,8 +334,30 @@
         "messages": "sticky_web"
     },
 
-    "mist": {
+    "toxic_spikes": {
         "index": 17,
+        "id": "toxic_spikes",
+        "name": "Toxic Spikes",
+        "type": "EntryHazard",
+        "effect": [
+            {
+                "type": "other",
+                "otherID": "toxic_spikes",
+                "activation": [
+                    "Entry",
+                    "TryRepeat",
+                    "Repeat"
+                ]
+            }
+        ],
+        "messages": "toxic_spikes",
+        "defaultParams": {
+            "Counter": 1
+        }
+    },
+
+    "mist": {
+        "index": 18,
         "id": "mist",
         "name": "Mist",
         "type": "Other",
@@ -353,7 +375,7 @@
     },
 
     "safeguard": {
-        "index": 18,
+        "index": 19,
         "id": "safeguard",
         "name": "Safeguard",
         "type": "Other",
@@ -381,7 +403,7 @@
     },
 
     "tailwind": {
-        "index": 19,
+        "index": 20,
         "id": "tailwind",
         "name": "Tailwind",
         "type": "Other",
@@ -399,7 +421,7 @@
     },
 
     "reflect": {
-        "index": 20,
+        "index": 21,
         "id": "reflect",
         "name": "Reflect",
         "type": "Other",
@@ -421,7 +443,7 @@
     },
 
     "light_screen": {
-        "index": 21,
+        "index": 22,
         "id": "light_screen",
         "name": "Light Screen",
         "type": "Other",
@@ -443,7 +465,7 @@
     },
 
     "aurora_veil": {
-        "index": 22,
+        "index": 23,
         "id": "aurora_veil",
         "name": "Aurora Veil",
         "type": "Other",
@@ -466,7 +488,7 @@
     },
 
     "quick_guard": {
-        "index": 23,
+        "index": 24,
         "id": "quick_guard",
         "name": "Quick Guard",
         "type": "Other",
@@ -487,7 +509,7 @@
     },
 
     "wide_guard": {
-        "index": 24,
+        "index": 25,
         "id": "wide_guard",
         "name": "Wide Guard",
         "type": "Other",
@@ -508,7 +530,7 @@
     },
 
     "magic_room": {
-        "index": 25,
+        "index": 26,
         "id": "magic_room",
         "name": "Magic Room",
         "type": "Other",
@@ -531,7 +553,7 @@
     },
 
     "uproar": {
-        "index": 26,
+        "index": 27,
         "id": "uproar",
         "name": "Uproar",
         "type": "Other",
@@ -551,7 +573,7 @@
     },
 
     "trick_room": {
-        "index": 27,
+        "index": 28,
         "id": "trick_room",
         "name": "Trick Room",
         "type": "Other",
@@ -569,7 +591,7 @@
     },
 
     "gravity": {
-        "index": 28,
+        "index": 29,
         "id": "gravity",
         "name": "Gravity",
         "type": "Other",
@@ -600,7 +622,7 @@
     },
 
     "wonder_room": {
-        "index": 29,
+        "index": 30,
         "id": "wonder_room",
         "name": "Wonder Room",
         "type": "Other",
@@ -626,7 +648,7 @@
     },
 
     "echoed_voice": {
-        "index": 30,
+        "index": 31,
         "id": "echoed_voice",
         "name": "Echoed Voice",
         "type": "Other",
@@ -643,7 +665,7 @@
     },
 
     "ion_deluge": {
-        "index": 31,
+        "index": 32,
         "id": "ion_deluge",
         "name": "Ion Deluge",
         "type": "Other",
