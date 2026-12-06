@@ -588,7 +588,6 @@
         "type": "fairy",
         "category": "Status",
         "PP": 20,
-        "priority": 5,
         "moveTarget": "Ally",
         "primaryEffect": [
             {
