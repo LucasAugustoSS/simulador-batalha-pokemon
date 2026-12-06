@@ -540,6 +540,9 @@ public class StatusConditionEffectFactory {
 
     private static StatusConditionEffectFunction getOther(String otherID) {
         switch (otherID) {
+            case "reset_counter":
+                return OtherStatusConditionEffects.reset_counter;
+
             case "freeze":
                 return OtherStatusConditionEffects.freeze;
 

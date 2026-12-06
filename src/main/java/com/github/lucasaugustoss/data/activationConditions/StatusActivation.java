@@ -34,6 +34,7 @@ public enum StatusActivation {
     OpponentTrySelectMove,
     OpponentTryUseMoveAny,
     OpponentTryUseMoveTargeted,
+    SwitchOut,
     TryAct,
     TryForceSwitch,
     TryMove,

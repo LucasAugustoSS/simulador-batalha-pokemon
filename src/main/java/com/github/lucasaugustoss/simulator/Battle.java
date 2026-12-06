@@ -1704,6 +1704,27 @@ public class Battle {
             }
         }
 
+        // falha por imunidade
+        // imunidade não aplica quando:
+        // - o usuário está carregando ou recarregando (ex: tipo Fantasma usando Razor Wind)
+        // - o movimento é atrasado e ainda não é hora de acertar
+        boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
+                            user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
+        boolean recharging = user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) != null;
+
+        boolean properHit = !move.isMoveType(MoveType.Delayed) ||
+                            move.getTemporaryProperties().contains(TemporaryProperty.FutureHit);
+        boolean immune = (move.getCategory() != Category.Status || move.hasInherentProperty(InherentProperty.TypeChartAffected)) && Damage.ineffective(move, target, check) ||
+                            move.getCategory() == Category.Status && Damage.ineffectiveStatus(move, target);
+        if (!charging && !recharging && properHit && immune) {
+            if (showMessages) {
+                MessageHandler.add("effectiveness", "ineffective", Map.of(
+                    "Pokemon", target.getName(true, false)
+                ));
+            }
+            return new boolean[] {false, true};
+        }
+
         // falha por condição própria dependente do alvo
         // ex: After You, Charm
         List<boolean[]> effectSuccesses = new ArrayList<>();
@@ -1740,27 +1761,6 @@ public class Battle {
             if (!success[0]) {
                 return new boolean[] {false, success[1]};
             }
-        }
-
-        // falha por imunidade
-        // imunidade não aplica quando:
-        // - o usuário está carregando ou recarregando (ex: tipo Fantasma usando Razor Wind)
-        // - o movimento é atrasado e ainda não é hora de acertar
-        boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
-                            user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
-        boolean recharging = user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) != null;
-
-        boolean properHit = !move.isMoveType(MoveType.Delayed) ||
-                            move.getTemporaryProperties().contains(TemporaryProperty.FutureHit);
-        boolean immune = (move.getCategory() != Category.Status || move.hasInherentProperty(InherentProperty.TypeChartAffected)) && Damage.ineffective(move, target, check) ||
-                            move.getCategory() == Category.Status && Damage.ineffectiveStatus(move, target);
-        if (!charging && !recharging && properHit && immune) {
-            if (showMessages) {
-                MessageHandler.add("effectiveness", "ineffective", Map.of(
-                    "Pokemon", target.getName(true, false)
-                ));
-            }
-            return new boolean[] {false, true};
         }
 
         return new boolean[] {true, true};
@@ -2460,6 +2460,10 @@ public class Battle {
 
             if (switchedPokemon.getAbility().shouldActivate(AbilityActivation.SwitchOut)) {
                 switchedPokemon.getAbility().activate(switchedPokemon, null, null, null, null, 0, null, null, null, 0, true, AbilityActivation.SwitchOut);
+            }
+
+            if (Arrays.asList(switchedPokemon.getNonVolatileStatus().getActivation()).contains(StatusActivation.SwitchOut)) {
+                switchedPokemon.getNonVolatileStatus().activate(switchedPokemon, null, null, null, 0, true, StatusActivation.SwitchOut);
             }
 
             List<StatusCondition> conditionsToActivate = new ArrayList<>();

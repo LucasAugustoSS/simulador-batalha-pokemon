@@ -25,6 +25,12 @@ import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.Action;
 
 public class OtherStatusConditionEffects {
+    public static final StatusConditionEffectFunction reset_counter =
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
+            thisCondition.setCounter(1);
+            return null;
+        };
+
     // inutilizado
     public static final StatusConditionEffectFunction freeze =
         (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {

@@ -73,6 +73,11 @@
                 "damageFraction": "1/16",
                 "damageIncreases": true,
                 "activation": ["EndOfTurn"]
+            },
+            {
+                "type": "other",
+                "otherID": "reset_counter",
+                "activation": ["SwitchOut"]
             }
         ],
         "messages": "bad_poison",
