@@ -16,7 +16,6 @@ import com.github.lucasaugustoss.data.objects.effects.FieldConditionEffect;
 import com.github.lucasaugustoss.data.objects.templates.FieldConditionTemplate;
 import com.github.lucasaugustoss.data.properties.fieldConditions.*;
 import com.github.lucasaugustoss.simulator.Battle;
-import com.github.lucasaugustoss.simulator.teams.Team;
 
 public class FieldCondition {
     private FieldConditionTemplate template;
@@ -50,6 +49,7 @@ public class FieldCondition {
         this.counter = counter;
         this.cause = cause;
         this.causer = causer;
+        this.field = field;
         this.activatedThisTurn = true;
     }
 
@@ -68,6 +68,7 @@ public class FieldCondition {
         this.counter = counter;
         this.cause = cause;
         this.causer = causer;
+        this.field = field;
         this.activatedThisTurn = true;
     }
 
@@ -129,40 +130,17 @@ public class FieldCondition {
         }
     }
 
-    public void countDown(Team team) { // team field
-        if (timer == -1) {
-            return;
-        }
-
-        if (activatedThisTurn && timer > 0) {
-            return;
-        }
-
-        if (timer > 0) {
-            for (Pokemon pokemon : Battle.orderActivePokemonList()) {
-                if (pokemon.getAbility().shouldActivate(AbilityActivation.TryFieldCountDown) &&
-                    !(boolean) pokemon.getAbility().activate(pokemon, null, null, null, null, 0, null, this, null, 0, true, AbilityActivation.TryFieldCountDown)) {
-                    return;
-                }
-            }
-        }
-
-        if (!compare(Data.get().getFieldCondition("placeholder"))) {
-            timer--;
-            if (timer <= 0) {
-                end(team);
-            }
-        }
-    }
-
     public void end() {
         if (messages != null) {
             if (causer != null) {
                 MessageHandler.add(messages.getName(), "end", Map.of(
-                    "Pokemon", causer.getName(true, false)
+                    "Pokemon", causer.getName(true, false),
+                    "Team", String.valueOf(field)
                 ));
             } else {
-                MessageHandler.add(messages.getName(), "end", null);
+                MessageHandler.add(messages.getName(), "end", Map.of(
+                    "Team", String.valueOf(field)
+                ));
             }
         }
 
@@ -170,19 +148,11 @@ public class FieldCondition {
             Battle.setWeather(Data.get().getFieldCondition("clear").cause(null, null, -1, null));
         } else if (type == FieldConditionType.Terrain) {
             Battle.setTerrain(Data.get().getFieldCondition("no_terrain").cause(null, null, -1, null));
+        } else if (field != -1) {
+            Battle.teams.get(field).removeFieldCondition(this);
         } else {
             Battle.removeGeneralFieldCondition(this);
         }
-    }
-
-    public void end(Team team) {
-        if (messages != null) {
-            MessageHandler.add(messages.getName(), "end", Map.of(
-                "Team", String.valueOf(team)
-            ));
-        }
-
-        Battle.teams.get(team.getTeamNumber()).removeFieldCondition(this);
     }
 
     public Object getCause() {
@@ -330,10 +300,10 @@ public class FieldCondition {
         boolean showMessages
     ) {
         Pokemon causer = null;
-        if (cause instanceof Ability) {
-            causer = ((Ability) cause).getPokemon();
-        } else if (cause instanceof Move) {
-            causer = ((Move) cause).getUser();
+        if (cause instanceof Ability c) {
+            causer = c.getPokemon();
+        } else if (cause instanceof Move c) {
+            causer = c.getUser();
         }
 
         boolean alreadyActive = false;
@@ -398,8 +368,8 @@ public class FieldCondition {
 
                     String key = "start";
 
-                    if (cause instanceof Ability) {
-                        names.put("Ability", ((Ability) cause).getName());
+                    if (cause instanceof Ability c) {
+                        names.put("Ability", c.getName());
                         key = "start by ability";
                     }
 

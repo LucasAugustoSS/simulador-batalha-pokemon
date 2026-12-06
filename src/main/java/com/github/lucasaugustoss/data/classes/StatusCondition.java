@@ -219,8 +219,8 @@ public class StatusCondition {
         for (Type type : target.getTypes()) {
             if (!type.isSuppressed()) {
                 for (Object immunity : type.getAdditionalImmunities()) {
-                    if (immunity instanceof StatusConditionTemplate &&
-                        ((StatusConditionTemplate) immunity).compare(this)) {
+                    if (immunity instanceof StatusConditionTemplate i &&
+                        i.compare(this)) {
                         return true;
                     }
                 }
@@ -298,18 +298,16 @@ public class StatusCondition {
         }
 
         Move causingMove = null;
-        if (cause instanceof Move) {
-            causingMove = (Move) cause;
-        }
+        if (cause instanceof Move c) causingMove = c;
 
         int counter = 0;
         Pokemon causer = null;
         Move affectedMove = null;
 
-        if (cause instanceof Move) {
-            causer = ((Move) cause).getUser();
-        } else if (cause instanceof Ability) {
-            causer = ((Ability) cause).getPokemon();
+        if (cause instanceof Move c) {
+            causer = c.getUser();
+        } else if (cause instanceof Ability c) {
+            causer = c.getPokemon();
         }
 
         params = joinedParams(params);
@@ -367,12 +365,15 @@ public class StatusCondition {
                         } else if (messages != null) {
                             String key = "start";
 
-                            if (cause instanceof Ability) {
-                                names.put("Ability", ((Ability) cause).getName());
+                            if (cause instanceof Ability c) {
+                                names.put("Ability", c.getName());
                                 key = "start by ability";
-                            } else if (cause instanceof Item) {
-                                names.put("Item", ((Item) cause).getName());
+                            } else if (cause instanceof Item c) {
+                                names.put("Item", c.getName());
                                 key = "start by item";
+                            } else if (cause instanceof FieldCondition c) {
+                                names.put("Field", c.getName());
+                                key = "start by field";
                             } else if (cause instanceof Move && zPowered) {
                                 key = "start Z";
                             }

@@ -389,7 +389,7 @@ public class FieldConditionEffectFactory {
                     Team team = Battle.teams.get(pokemon.getTeam());
                     for (FieldCondition fieldCondition : team.getFieldConditions()) {
                         if (fieldCondition == thisCondition) {
-                            fieldCondition.end(team);
+                            fieldCondition.end();
                             break;
                         }
                     }

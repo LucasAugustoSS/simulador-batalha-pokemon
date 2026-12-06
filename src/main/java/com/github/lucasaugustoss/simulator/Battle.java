@@ -1445,7 +1445,7 @@ public class Battle {
         // campos de equipes
         for (Team team : teams) {
             for (FieldCondition condition : team.getFieldConditions()) {
-                condition.countDown(team);
+                condition.countDown();
 
                 if (condition.shouldActivate(FieldActivation.EndOfTurn)) {
                     for (Pokemon pokemon : activePokemon) {

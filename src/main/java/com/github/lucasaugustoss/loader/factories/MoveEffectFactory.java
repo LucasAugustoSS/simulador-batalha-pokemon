@@ -984,7 +984,7 @@ public class MoveEffectFactory {
                     for (FieldConditionTemplate removedCondition : fieldConditions) {
                         for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
                             if (fieldCondition.compare(removedCondition)) {
-                                fieldCondition.end(battleTeam);
+                                fieldCondition.end();
                             }
                         }
                     }
@@ -1024,7 +1024,7 @@ public class MoveEffectFactory {
                         for (Team battleTeam : Battle.teams) {
                             for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
                                 if (fieldCondition.compare(removedCondition)) {
-                                    fieldCondition.end(battleTeam);
+                                    fieldCondition.end();
                                 }
                             }
                         }

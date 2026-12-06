@@ -1094,7 +1094,7 @@ public class AbilityEffectFactory {
             if (Arrays.asList(fieldTypes).contains("team_fields")) {
                 for (Team team : Battle.teams) {
                     for (FieldCondition activeCondition : team.getFieldConditions()) {
-                        activeCondition.end(team);
+                        activeCondition.end();
                     }
                 }
             }

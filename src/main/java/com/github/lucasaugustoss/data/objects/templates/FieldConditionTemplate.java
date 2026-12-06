@@ -150,10 +150,10 @@ public class FieldConditionTemplate extends Template {
         boolean showMessages
     ) {
         Pokemon causer = null;
-        if (cause instanceof Ability) {
-            causer = ((Ability) cause).getPokemon();
-        } else if (cause instanceof Move) {
-            causer = ((Move) cause).getUser();
+        if (cause instanceof Ability c) {
+            causer = c.getPokemon();
+        } else if (cause instanceof Move c) {
+            causer = c.getUser();
         }
 
         boolean alreadyActive = false;
@@ -218,8 +218,8 @@ public class FieldConditionTemplate extends Template {
 
                     String key = "start";
 
-                    if (cause instanceof Ability) {
-                        names.put("Ability", ((Ability) cause).getName());
+                    if (cause instanceof Ability c) {
+                        names.put("Ability", c.getName());
                         key = "start by ability";
                     }
 

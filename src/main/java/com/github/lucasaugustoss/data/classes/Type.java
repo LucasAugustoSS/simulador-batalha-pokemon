@@ -62,9 +62,7 @@ public class Type {
 
     public TypeTemplate[] getSuperEffective(Move move, boolean trueEffectiveness) {
         Pokemon pokemon = null;
-        if (source instanceof Pokemon) {
-            pokemon = (Pokemon) source;
-        }
+        if (source instanceof Pokemon s) pokemon = s;
 
         Type typeCopy = new Type(this, source);
 
@@ -107,9 +105,7 @@ public class Type {
 
     public TypeTemplate[] getNotVeryEffective(Move move, boolean trueEffectiveness) {
         Pokemon pokemon = null;
-        if (source instanceof Pokemon) {
-            pokemon = (Pokemon) source;
-        }
+        if (source instanceof Pokemon s) pokemon = s;
 
         Type typeCopy = new Type(this, source);
 
@@ -148,9 +144,7 @@ public class Type {
 
     public TypeTemplate[] getIneffective(Move move, boolean trueEffectiveness) {
         Pokemon pokemon = null;
-        if (source instanceof Pokemon) {
-            pokemon = (Pokemon) source;
-        }
+        if (source instanceof Pokemon s) pokemon = s;
 
         Type typeCopy = new Type(this, source);
 

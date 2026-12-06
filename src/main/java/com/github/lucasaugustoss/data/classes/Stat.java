@@ -209,19 +209,13 @@ public class Stat {
         }
 
         Move causingMove = null;
-        if (cause instanceof Move) {
-            causingMove = (Move) cause;
-        }
+        if (cause instanceof Move c) causingMove = c;
 
         Ability causingAbility = null;
-        if (cause instanceof Ability) {
-            causingAbility = (Ability) cause;
-        }
+        if (cause instanceof Ability c) causingAbility = c;
 
         Item causingItem = null;
-        if (cause instanceof Item) {
-            causingItem = (Item) cause;
-        }
+        if (cause instanceof Item c) causingItem = c;
 
         if (causer != pokemon) {
             if (pokemon.getAbility().shouldActivate(causingMove, AbilityActivation.TryStatChangeOnUser) &&
