@@ -272,6 +272,74 @@
         "wing_attack"
     ],
 
+    "rattata": [
+        "assurance",
+        "bite",
+        "crunch",
+        "double_edge",
+        "endeavor",
+        "focus_energy",
+        "hyper_fang",
+        "pursuit",
+        "quick_attack",
+        "sucker_punch",
+        "super_fang",
+        "tackle",
+        "tail_whip"
+    ],
+
+    "rattata_alola": [
+        "assurance",
+        "bite",
+        "crunch",
+        "double_edge",
+        "endeavor",
+        "focus_energy",
+        "hyper_fang",
+        "pursuit",
+        "quick_attack",
+        "sucker_punch",
+        "super_fang",
+        "tackle",
+        "tail_whip"
+    ],
+
+    "raticate": [
+        "assurance",
+        "bite",
+        "crunch",
+        "double_edge",
+        "endeavor",
+        "focus_energy",
+        "hyper_fang",
+        "pursuit",
+        "quick_attack",
+        "scary_face",
+        "sucker_punch",
+        "super_fang",
+        "swords_dance",
+        "tackle",
+        "tail_whip"
+    ],
+
+    "raticate_alola": [
+        "assurance",
+        "bite",
+        "crunch",
+        "double_edge",
+        "endeavor",
+        "focus_energy",
+        "hyper_fang",
+        "pursuit",
+        "quick_attack",
+        "scary_face",
+        "sucker_punch",
+        "super_fang",
+        "swords_dance",
+        "tackle",
+        "tail_whip"
+    ],
+
     "pikachu": [
         "agility",
         "charm",
