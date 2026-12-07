@@ -324,7 +324,7 @@
     },
 
     "big_pecks": {
-        "index": 191,
+        "index": 17,
         "id": "big_pecks",
         "name": "Big Pecks",
         "effect": [
@@ -339,7 +339,7 @@
     },
 
     "blaze": {
-        "index": 17,
+        "index": 18,
         "id": "blaze",
         "name": "Blaze",
         "effect": [
@@ -357,7 +357,7 @@
     },
 
     "bulletproof": {
-        "index": 18,
+        "index": 19,
         "id": "bulletproof",
         "name": "Bulletproof",
         "effect": [
@@ -372,7 +372,7 @@
     },
 
     "cheek_pouch": {
-        "index": 19,
+        "index": 20,
         "id": "cheek_pouch",
         "name": "Cheek Pouch",
         "effect": [
@@ -386,7 +386,7 @@
     },
 
     "chilling_neigh": {
-        "index": 20,
+        "index": 21,
         "id": "chilling_neigh",
         "name": "Chilling Neigh",
         "effect": [
@@ -401,7 +401,7 @@
     },
 
     "chlorophyll": {
-        "index": 21,
+        "index": 22,
         "id": "chlorophyll",
         "name": "Chlorophyll",
         "effect": [
@@ -418,7 +418,7 @@
     },
 
     "clear_body": {
-        "index": 22,
+        "index": 23,
         "id": "clear_body",
         "name": "Clear Body",
         "effect": [
@@ -432,7 +432,7 @@
     },
 
     "competitive": {
-        "index": 23,
+        "index": 24,
         "id": "competitive",
         "name": "Competitive",
         "effect": [
@@ -448,7 +448,7 @@
     },
 
     "compound_eyes": {
-        "index": 24,
+        "index": 25,
         "id": "compound_eyes",
         "name": "Compound Eyes",
         "effect": [
@@ -461,7 +461,7 @@
     },
 
     "contrary": {
-        "index": 25,
+        "index": 26,
         "id": "contrary",
         "name": "Contrary",
         "effect": [
@@ -475,7 +475,7 @@
     },
 
     "cursed_body": {
-        "index": 26,
+        "index": 27,
         "id": "cursed_body",
         "name": "Cursed Body",
         "effect": [
@@ -488,7 +488,7 @@
     },
 
     "cute_charm": {
-        "index": 27,
+        "index": 28,
         "id": "cute_charm",
         "name": "Cute Charm",
         "effect": [
@@ -504,7 +504,7 @@
     },
 
     "damp": {
-        "index": 28,
+        "index": 29,
         "id": "damp",
         "name": "Damp",
         "effect": [
@@ -522,7 +522,7 @@
     },
 
     "dancer": {
-        "index": 29,
+        "index": 30,
         "id": "dancer",
         "name": "Dancer",
         "effect": [
@@ -539,7 +539,7 @@
     },
 
     "dark_aura": {
-        "index": 30,
+        "index": 31,
         "id": "dark_aura",
         "name": "Dark Aura",
         "effect": [
@@ -563,7 +563,7 @@
     },
 
     "darkest_day": {
-        "index": 31,
+        "index": 32,
         "id": "darkest_day",
         "name": "Darkest Day",
         "effect": [
@@ -594,7 +594,7 @@
     },
 
     "dauntless_shield": {
-        "index": 32,
+        "index": 33,
         "id": "dauntless_shield",
         "name": "Dauntless Shield",
         "effect": [
@@ -617,7 +617,7 @@
     },
 
     "defiant": {
-        "index": 33,
+        "index": 34,
         "id": "defiant",
         "name": "Defiant",
         "effect": [
@@ -633,7 +633,7 @@
     },
 
     "delta_stream": {
-        "index": 34,
+        "index": 35,
         "id": "delta_stream",
         "name": "Delta Stream",
         "effect": [
@@ -652,7 +652,7 @@
     },
 
     "desolate_land": {
-        "index": 35,
+        "index": 36,
         "id": "desolate_land",
         "name": "Desolate Land",
         "effect": [
@@ -671,7 +671,7 @@
     },
 
     "download": {
-        "index": 36,
+        "index": 37,
         "id": "download",
         "name": "Download",
         "effect": [
@@ -687,7 +687,7 @@
     },
 
     "dragonize": {
-        "index": 37,
+        "index": 38,
         "id": "dragonize",
         "name": "Dragonize",
         "effect": [
@@ -708,7 +708,7 @@
     },
 
     "dragons_maw": {
-        "index": 38,
+        "index": 39,
         "id": "dragons_maw",
         "name": "Dragon's Maw",
         "effect": [
@@ -725,7 +725,7 @@
     },
 
     "drizzle": {
-        "index": 39,
+        "index": 40,
         "id": "drizzle",
         "name": "Drizzle",
         "effect": [
@@ -741,7 +741,7 @@
     },
 
     "drought": {
-        "index": 40,
+        "index": 41,
         "id": "drought",
         "name": "Drought",
         "effect": [
@@ -757,7 +757,7 @@
     },
 
     "early_bird": {
-        "index": 41,
+        "index": 42,
         "id": "early_bird",
         "name": "Early Bird",
         "effect": [
@@ -770,7 +770,7 @@
     },
 
     "effect_spore": {
-        "index": 42,
+        "index": 43,
         "id": "effect_spore",
         "name": "Effect Spore",
         "effect": [
@@ -783,7 +783,7 @@
     },
 
     "electric_surge": {
-        "index": 43,
+        "index": 44,
         "id": "electric_surge",
         "name": "Electric Surge",
         "effect": [
@@ -799,7 +799,7 @@
     },
 
     "fairy_aura": {
-        "index": 44,
+        "index": 45,
         "id": "fairy_aura",
         "name": "Fairy Aura",
         "effect": [
@@ -823,7 +823,7 @@
     },
 
     "flame_body": {
-        "index": 45,
+        "index": 46,
         "id": "flame_body",
         "name": "Flame Body",
         "effect": [
@@ -839,7 +839,7 @@
     },
 
     "flash_fire": {
-        "index": 46,
+        "index": 47,
         "id": "flash_fire",
         "name": "Flash Fire",
         "effect": [
@@ -859,7 +859,7 @@
     },
 
     "forecast": {
-        "index": 47,
+        "index": 48,
         "id": "forecast",
         "name": "Forecast",
         "effect": [
@@ -879,7 +879,7 @@
     },
 
     "friend_guard": {
-        "index": 48,
+        "index": 49,
         "id": "friend_guard",
         "name": "Friend Guard",
         "effect": [
@@ -891,7 +891,7 @@
     },
 
     "frisk": {
-        "index": 49,
+        "index": 50,
         "id": "frisk",
         "name": "Frisk",
         "effect": [
@@ -908,7 +908,7 @@
     },
 
     "full_metal_body": {
-        "index": 50,
+        "index": 51,
         "id": "full_metal_body",
         "name": "Full Metal Body",
         "effect": [
@@ -921,7 +921,7 @@
     },
 
     "gluttony": {
-        "index": 51,
+        "index": 52,
         "id": "gluttony",
         "name": "Gluttony",
         "effect": [
@@ -934,7 +934,7 @@
     },
 
     "gooey": {
-        "index": 52,
+        "index": 53,
         "id": "gooey",
         "name": "Gooey",
         "effect": [
@@ -950,7 +950,7 @@
     },
 
     "gorilla_tactics": {
-        "index": 53,
+        "index": 54,
         "id": "gorilla_tactics",
         "name": "Gorilla Tactics",
         "effect": [
@@ -972,7 +972,7 @@
     },
 
     "grassy_surge": {
-        "index": 54,
+        "index": 55,
         "id": "grassy_surge",
         "name": "Grassy Surge",
         "effect": [
@@ -988,7 +988,7 @@
     },
 
     "grim_neigh": {
-        "index": 55,
+        "index": 56,
         "id": "grim_neigh",
         "name": "Grim Neigh",
         "effect": [
@@ -1003,7 +1003,7 @@
     },
 
     "guard_dog": {
-        "index": 56,
+        "index": 57,
         "id": "guard_dog",
         "name": "Guard Dog",
         "effect": [
@@ -1030,7 +1030,7 @@
     },
 
     "guts": {
-        "index": 57,
+        "index": 58,
         "id": "guts",
         "name": "Guts",
         "effect": [
@@ -1052,7 +1052,7 @@
     },
 
     "hadron_engine": {
-        "index": 58,
+        "index": 59,
         "id": "hadron_engine",
         "name": "Hadron Engine",
         "effect": [
@@ -1071,7 +1071,7 @@
     },
 
     "heatproof": {
-        "index": 59,
+        "index": 60,
         "id": "heatproof",
         "name": "Heatproof",
         "effect": [
@@ -1095,7 +1095,7 @@
     },
 
     "hunger_switch": {
-        "index": 60,
+        "index": 61,
         "id": "hunger_switch",
         "name": "Hunger Switch",
         "effect": [
@@ -1110,7 +1110,7 @@
     },
 
     "hustle": {
-        "index": 61,
+        "index": 62,
         "id": "hustle",
         "name": "Hustle",
         "effect": [
@@ -1129,7 +1129,7 @@
     },
 
     "hydration": {
-        "index": 62,
+        "index": 63,
         "id": "hydration",
         "name": "Hydration",
         "effect": [
@@ -1155,7 +1155,7 @@
     },
 
     "ice_body": {
-        "index": 63,
+        "index": 64,
         "id": "ice_body",
         "name": "Ice Body",
         "effect": [
@@ -1170,7 +1170,7 @@
     },
 
     "illusion": {
-        "index": 64,
+        "index": 65,
         "id": "illusion",
         "name": "Illusion",
         "effect": [
@@ -1189,7 +1189,7 @@
     },
 
     "immovability": {
-        "index": 65,
+        "index": 66,
         "id": "immovability",
         "name": "Immovability",
         "effect": [
@@ -1220,13 +1220,13 @@
     },
 
     "infiltrator": {
-        "index": 66,
+        "index": 67,
         "id": "infiltrator",
         "name": "Infiltrator"
     },
 
     "inner_focus": {
-        "index": 67,
+        "index": 68,
         "id": "inner_focus",
         "name": "Inner Focus",
         "effect": [
@@ -1253,7 +1253,7 @@
     },
 
     "insomnia": {
-        "index": 68,
+        "index": 69,
         "id": "insomnia",
         "name": "Insomnia",
         "effect": [
@@ -1276,7 +1276,7 @@
     },
 
     "intimidate": {
-        "index": 69,
+        "index": 70,
         "id": "intimidate",
         "name": "Intimidate",
         "effect": [
@@ -1296,7 +1296,7 @@
     },
 
     "intrepid_sword": {
-        "index": 70,
+        "index": 71,
         "id": "intrepid_sword",
         "name": "Intrepid Sword",
         "effect": [
@@ -1319,7 +1319,7 @@
     },
 
     "iron_barbs": {
-        "index": 71,
+        "index": 72,
         "id": "iron_barbs",
         "name": "Iron Barbs",
         "effect": [
@@ -1335,7 +1335,7 @@
     },
 
     "iron_fist": {
-        "index": 72,
+        "index": 73,
         "id": "iron_fist",
         "name": "Iron Fist",
         "effect": [
@@ -1349,7 +1349,7 @@
     },
 
     "justified": {
-        "index": 73,
+        "index": 74,
         "id": "justified",
         "name": "Justified",
         "effect": [
@@ -1374,7 +1374,7 @@
     },
 
     "keen_eye": {
-        "index": 180,
+        "index": 75,
         "id": "keen_eye",
         "name": "Keen Eye",
         "effect": [
@@ -1394,7 +1394,7 @@
     },
 
     "leaf_guard": {
-        "index": 74,
+        "index": 76,
         "id": "leaf_guard",
         "name": "Leaf Guard",
         "effect": [
@@ -1420,14 +1420,14 @@
     },
 
     "levitate": {
-        "index": 75,
+        "index": 77,
         "id": "levitate",
         "name": "Levitate",
         "ignorable": true
     },
 
     "libero": {
-        "index": 76,
+        "index": 78,
         "id": "libero",
         "name": "Libero",
         "effect": [
@@ -1441,7 +1441,7 @@
     },
 
     "light_metal": {
-        "index": 77,
+        "index": 79,
         "id": "light_metal",
         "name": "Light Metal",
         "effect": [
@@ -1455,7 +1455,7 @@
     },
 
     "lightning_rod": {
-        "index": 78,
+        "index": 80,
         "id": "lightning_rod",
         "name": "Lightning Rod",
         "effect": [
@@ -1480,7 +1480,7 @@
     },
 
     "limber": {
-        "index": 79,
+        "index": 81,
         "id": "limber",
         "name": "Limber",
         "effect": [
@@ -1503,7 +1503,7 @@
     },
 
     "liquid_voice": {
-        "index": 80,
+        "index": 82,
         "id": "liquid_voice",
         "name": "Liquid Voice",
         "effect": [
@@ -1517,7 +1517,7 @@
     },
 
     "long_reach": {
-        "index": 81,
+        "index": 83,
         "id": "long_reach",
         "name": "Long Reach",
         "effect": [
@@ -1535,7 +1535,7 @@
     },
 
     "magic_bounce": {
-        "index": 82,
+        "index": 84,
         "id": "magic_bounce",
         "name": "Magic Bounce",
         "effect": [
@@ -1550,7 +1550,7 @@
     },
 
     "magic_guard": {
-        "index": 83,
+        "index": 85,
         "id": "magic_guard",
         "name": "Magic Guard",
         "effect": [
@@ -1563,7 +1563,7 @@
     },
 
     "magician": {
-        "index": 84,
+        "index": 86,
         "id": "magician",
         "name": "Magician",
         "effect": [
@@ -1576,7 +1576,7 @@
     },
 
     "magnet_pull": {
-        "index": 85,
+        "index": 87,
         "id": "magnet_pull",
         "name": "Magnet Pull",
         "effect": [
@@ -1590,7 +1590,7 @@
     },
 
     "marvel_scale": {
-        "index": 86,
+        "index": 88,
         "id": "marvel_scale",
         "name": "Marvel Scale",
         "effect": [
@@ -1613,7 +1613,7 @@
     },
 
     "mega_launcher": {
-        "index": 87,
+        "index": 89,
         "id": "mega_launcher",
         "name": "Mega Launcher",
         "effect": [
@@ -1627,7 +1627,7 @@
     },
 
     "mega_sol": {
-        "index": 88,
+        "index": 90,
         "id": "mega_sol",
         "name": "Mega Sol",
         "effect": [
@@ -1640,7 +1640,7 @@
     },
 
     "metatype": {
-        "index": 89,
+        "index": 91,
         "id": "metatype",
         "name": "Metatype",
         "effect": [
@@ -1653,7 +1653,7 @@
     },
 
     "minus": {
-        "index": 90,
+        "index": 92,
         "id": "minus",
         "name": "Minus",
         "effect": [
@@ -1664,7 +1664,7 @@
     },
 
     "misty_surge": {
-        "index": 91,
+        "index": 93,
         "id": "misty_surge",
         "name": "Misty Surge",
         "effect": [
@@ -1680,7 +1680,7 @@
     },
 
     "mold_breaker": {
-        "index": 92,
+        "index": 94,
         "id": "mold_breaker",
         "name": "Mold Breaker",
         "effect": [
@@ -1702,7 +1702,7 @@
     },
 
     "motor_drive": {
-        "index": 93,
+        "index": 95,
         "id": "motor_drive",
         "name": "Motor Drive",
         "effect": [
@@ -1727,7 +1727,7 @@
     },
 
     "moxie": {
-        "index": 94,
+        "index": 96,
         "id": "moxie",
         "name": "Moxie",
         "effect": [
@@ -1742,7 +1742,7 @@
     },
 
     "multiscale": {
-        "index": 95,
+        "index": 97,
         "id": "multiscale",
         "name": "Multiscale",
         "effect": [
@@ -1758,7 +1758,7 @@
     },
 
     "multitype": {
-        "index": 96,
+        "index": 98,
         "id": "multitype",
         "name": "Multitype",
         "notTransferable": true,
@@ -1767,7 +1767,7 @@
     },
 
     "natural_cure": {
-        "index": 97,
+        "index": 99,
         "id": "natural_cure",
         "name": "Natural Cure",
         "effect": [
@@ -1788,7 +1788,7 @@
     },
 
     "neuroforce": {
-        "index": 98,
+        "index": 100,
         "id": "neuroforce",
         "name": "Neuroforce",
         "effect": [
@@ -1803,7 +1803,7 @@
     },
 
     "no_guard": {
-        "index": 99,
+        "index": 101,
         "id": "no_guard",
         "name": "No Guard",
         "effect": [
@@ -1819,7 +1819,7 @@
     },
 
     "orichalcum_pulse": {
-        "index": 100,
+        "index": 102,
         "id": "orichalcum_pulse",
         "name": "Orichalcum Pulse",
         "effect": [
@@ -1838,7 +1838,7 @@
     },
 
     "overcoat": {
-        "index": 101,
+        "index": 103,
         "id": "overcoat",
         "name": "Overcoat",
         "effect": [
@@ -1859,7 +1859,7 @@
     },
 
     "overgrow": {
-        "index": 102,
+        "index": 104,
         "id": "overgrow",
         "name": "Overgrow",
         "effect": [
@@ -1877,7 +1877,7 @@
     },
 
     "overload": {
-        "index": 103,
+        "index": 105,
         "id": "overload",
         "name": "Overload",
         "effect": [
@@ -1895,7 +1895,7 @@
     },
 
     "own_tempo": {
-        "index": 104,
+        "index": 106,
         "id": "own_tempo",
         "name": "Own Tempo",
         "effect": [
@@ -1923,7 +1923,7 @@
     },
 
     "parental_bond": {
-        "index": 105,
+        "index": 107,
         "id": "parental_bond",
         "name": "Parental Bond",
         "effect": [
@@ -1939,7 +1939,7 @@
     },
 
     "perish_body": {
-        "index": 106,
+        "index": 108,
         "id": "perish_body",
         "name": "Perish Body",
         "effect": [
@@ -1953,7 +1953,7 @@
     },
 
     "pickup": {
-        "index": 107,
+        "index": 109,
         "id": "pickup",
         "name": "Pickup",
         "effect": [
@@ -1970,7 +1970,7 @@
     },
 
     "pixilate": {
-        "index": 108,
+        "index": 110,
         "id": "pixilate",
         "name": "Pixilate",
         "effect": [
@@ -1991,7 +1991,7 @@
     },
 
     "plus": {
-        "index": 109,
+        "index": 111,
         "id": "plus",
         "name": "Plus",
         "effect": [
@@ -2002,7 +2002,7 @@
     },
 
     "poison_puppeteer": {
-        "index": 110,
+        "index": 112,
         "id": "poison_puppeteer",
         "name": "Poison Puppeteer",
         "effect": [
@@ -2017,7 +2017,7 @@
     },
 
     "power_construct": {
-        "index": 111,
+        "index": 113,
         "id": "power_construct",
         "name": "Power Construct",
         "effect": [
@@ -2035,7 +2035,7 @@
     },
 
     "prankster": {
-        "index": 112,
+        "index": 114,
         "id": "prankster",
         "name": "Prankster",
         "effect": [
@@ -2048,7 +2048,7 @@
     },
 
     "pressure": {
-        "index": 113,
+        "index": 115,
         "id": "pressure",
         "name": "Pressure",
         "effect": [
@@ -2070,7 +2070,7 @@
     },
 
     "primordial_sea": {
-        "index": 114,
+        "index": 116,
         "id": "primordial_sea",
         "name": "Primordial Sea",
         "effect": [
@@ -2089,7 +2089,7 @@
     },
 
     "prism_armor": {
-        "index": 115,
+        "index": 117,
         "id": "prism_armor",
         "name": "Prism Armor",
         "effect": [
@@ -2104,7 +2104,7 @@
     },
 
     "protean": {
-        "index": 116,
+        "index": 118,
         "id": "protean",
         "name": "Protean",
         "effect": [
@@ -2118,7 +2118,7 @@
     },
 
     "psychic_surge": {
-        "index": 117,
+        "index": 119,
         "id": "psychic_surge",
         "name": "Psychic Surge",
         "effect": [
@@ -2134,7 +2134,7 @@
     },
 
     "quick_feet": {
-        "index": 118,
+        "index": 120,
         "id": "quick_feet",
         "name": "Quick Feet",
         "effect": [
@@ -2156,7 +2156,7 @@
     },
 
     "rain_dish": {
-        "index": 119,
+        "index": 121,
         "id": "rain_dish",
         "name": "Rain Dish",
         "effect": [
@@ -2174,7 +2174,7 @@
     },
 
     "reckless": {
-        "index": 120,
+        "index": 122,
         "id": "reckless",
         "name": "Reckless",
         "effect": [
@@ -2191,7 +2191,7 @@
     },
 
     "regenerator": {
-        "index": 121,
+        "index": 123,
         "id": "regenerator",
         "name": "Regenerator",
         "effect": [
@@ -2204,7 +2204,7 @@
     },
 
     "ripen": {
-        "index": 122,
+        "index": 124,
         "id": "ripen",
         "name": "Ripen",
         "effect": [
@@ -2217,7 +2217,7 @@
     },
 
     "rks_system": {
-        "index": 123,
+        "index": 125,
         "id": "rks_system",
         "name": "RKS System",
         "notTransferable": true,
@@ -2226,7 +2226,7 @@
     },
 
     "rock_head": {
-        "index": 124,
+        "index": 126,
         "id": "rock_head",
         "name": "Rock Head",
         "effect": [
@@ -2239,7 +2239,7 @@
     },
 
     "rocky_payload": {
-        "index": 125,
+        "index": 127,
         "id": "rocky_payload",
         "name": "Rocky Payload",
         "effect": [
@@ -2256,7 +2256,7 @@
     },
 
     "rough_skin": {
-        "index": 126,
+        "index": 128,
         "id": "rough_skin",
         "name": "Rough Skin",
         "effect": [
@@ -2272,7 +2272,7 @@
     },
 
     "run_away": {
-        "index": 127,
+        "index": 129,
         "id": "run_away",
         "name": "Run Away",
         "effect": [
@@ -2300,7 +2300,7 @@
     },
 
     "sand_force": {
-        "index": 128,
+        "index": 130,
         "id": "sand_force",
         "name": "Sand Force",
         "effect": [
@@ -2325,7 +2325,7 @@
     },
 
     "sand_spit": {
-        "index": 129,
+        "index": 131,
         "id": "sand_spit",
         "name": "Sand Spit",
         "effect": [
@@ -2338,7 +2338,7 @@
     },
 
     "sand_stream": {
-        "index": 130,
+        "index": 132,
         "id": "sand_stream",
         "name": "Sand Stream",
         "effect": [
@@ -2354,7 +2354,7 @@
     },
 
     "sand_veil": {
-        "index": 131,
+        "index": 133,
         "id": "sand_veil",
         "name": "Sand Veil",
         "effect": [
@@ -2375,7 +2375,7 @@
     },
 
     "sap_sipper": {
-        "index": 132,
+        "index": 134,
         "id": "sap_sipper",
         "name": "Sap Sipper",
         "effect": [
@@ -2400,7 +2400,7 @@
     },
 
     "scrappy": {
-        "index": 133,
+        "index": 135,
         "id": "scrappy",
         "name": "Scrappy",
         "effect": [
@@ -2418,7 +2418,7 @@
     },
 
     "serene_grace": {
-        "index": 134,
+        "index": 136,
         "id": "serene_grace",
         "name": "Serene Grace",
         "effect": [
@@ -2431,7 +2431,7 @@
     },
 
     "shadow_shield": {
-        "index": 135,
+        "index": 137,
         "id": "shadow_shield",
         "name": "Shadow Shield",
         "effect": [
@@ -2446,7 +2446,7 @@
     },
 
     "sharpness": {
-        "index": 136,
+        "index": 138,
         "id": "sharpness",
         "name": "Sharpness",
         "effect": [
@@ -2460,7 +2460,7 @@
     },
 
     "shed_skin": {
-        "index": 137,
+        "index": 139,
         "id": "shed_skin",
         "name": "Shed Skin",
         "effect": [
@@ -2483,7 +2483,7 @@
     },
 
     "sheer_force": {
-        "index": 138,
+        "index": 140,
         "id": "sheer_force",
         "name": "Sheer Force",
         "effect": [
@@ -2497,7 +2497,7 @@
     },
 
     "shell_armor": {
-        "index": 139,
+        "index": 141,
         "id": "shell_armor",
         "name": "Shell Armor",
         "effect": [
@@ -2511,7 +2511,7 @@
     },
 
     "shield_dust": {
-        "index": 140,
+        "index": 142,
         "id": "shield_dust",
         "name": "Shield Dust",
         "effect": [
@@ -2525,7 +2525,7 @@
     },
 
     "simple": {
-        "index": 141,
+        "index": 143,
         "id": "simple",
         "name": "Simple",
         "effect": [
@@ -2539,7 +2539,7 @@
     },
 
     "slow_start": {
-        "index": 142,
+        "index": 144,
         "id": "slow_start",
         "name": "Slow Start",
         "effect": [
@@ -2558,7 +2558,7 @@
     },
 
     "sniper": {
-        "index": 143,
+        "index": 145,
         "id": "sniper",
         "name": "Sniper",
         "effect": [
@@ -2571,7 +2571,7 @@
     },
 
     "snow_cloak": {
-        "index": 144,
+        "index": 146,
         "id": "snow_cloak",
         "name": "Snow Cloak",
         "effect": [
@@ -2586,7 +2586,7 @@
     },
 
     "snow_warning": {
-        "index": 145,
+        "index": 147,
         "id": "snow_warning",
         "name": "Snow Warning",
         "effect": [
@@ -2602,7 +2602,7 @@
     },
 
     "solar_power": {
-        "index": 146,
+        "index": 148,
         "id": "solar_power",
         "name": "Solar Power",
         "effect": [
@@ -2630,7 +2630,7 @@
     },
 
     "soul_heart": {
-        "index": 147,
+        "index": 149,
         "id": "soul_heart",
         "name": "Soul-Heart",
         "effect": [
@@ -2645,7 +2645,7 @@
     },
 
     "soundproof": {
-        "index": 148,
+        "index": 150,
         "id": "soundproof",
         "name": "Soundproof",
         "effect": [
@@ -2660,7 +2660,7 @@
     },
 
     "speed_boost": {
-        "index": 149,
+        "index": 151,
         "id": "speed_boost",
         "name": "Speed Boost",
         "effect": [
@@ -2675,7 +2675,7 @@
     },
 
     "stance_change": {
-        "index": 150,
+        "index": 152,
         "id": "stance_change",
         "name": "Stance Change",
         "effect": [
@@ -2693,7 +2693,7 @@
     },
 
     "static": {
-        "index": 151,
+        "index": 153,
         "id": "static",
         "name": "Static",
         "effect": [
@@ -2709,7 +2709,7 @@
     },
 
     "steadfast": {
-        "index": 152,
+        "index": 154,
         "id": "steadfast",
         "name": "Steadfast",
         "effect": [
@@ -2724,7 +2724,7 @@
     },
 
     "steelworker": {
-        "index": 153,
+        "index": 155,
         "id": "steelworker",
         "name": "Steelworker",
         "effect": [
@@ -2741,7 +2741,7 @@
     },
 
     "sticky_hold": {
-        "index": 154,
+        "index": 156,
         "id": "sticky_hold",
         "name": "Sticky Hold",
         "effect": [
@@ -2760,7 +2760,7 @@
     },
 
     "storm_drain": {
-        "index": 155,
+        "index": 157,
         "id": "storm_drain",
         "name": "Storm Drain",
         "effect": [
@@ -2785,7 +2785,7 @@
     },
 
     "sturdy": {
-        "index": 156,
+        "index": 158,
         "id": "sturdy",
         "name": "Sturdy",
         "effect": [
@@ -2808,7 +2808,7 @@
     },
 
     "super_luck": {
-        "index": 157,
+        "index": 159,
         "id": "super_luck",
         "name": "Super Luck",
         "effect": [
@@ -2821,7 +2821,7 @@
     },
 
     "supersweet_syrup": {
-        "index": 158,
+        "index": 160,
         "id": "supersweet_syrup",
         "name": "Supersweet Syrup",
         "effect": [
@@ -2844,7 +2844,7 @@
     },
 
     "surge_surfer": {
-        "index": 159,
+        "index": 161,
         "id": "surge_surfer",
         "name": "Surge Surfer",
         "effect": [
@@ -2858,7 +2858,7 @@
     },
 
     "swarm": {
-        "index": 160,
+        "index": 162,
         "id": "swarm",
         "name": "Swarm",
         "effect": [
@@ -2876,7 +2876,7 @@
     },
 
     "swift_swim": {
-        "index": 161,
+        "index": 163,
         "id": "swift_swim",
         "name": "Swift Swim",
         "effect": [
@@ -2893,7 +2893,7 @@
     },
 
     "sword_of_ruin": {
-        "index": 162,
+        "index": 164,
         "id": "sword_of_ruin",
         "name": "Sword of Ruin",
         "effect": [
@@ -2917,7 +2917,7 @@
     },
 
     "synchronize": {
-        "index": 163,
+        "index": 165,
         "id": "synchronize",
         "name": "Synchronize",
         "effect": [
@@ -2930,7 +2930,7 @@
     },
 
     "tablets_of_ruin": {
-        "index": 164,
+        "index": 166,
         "id": "tablets_of_ruin",
         "name": "Tablets of Ruin",
         "effect": [
@@ -2954,7 +2954,7 @@
     },
 
     "tangled_feet": {
-        "index": 144,
+        "index": 167,
         "id": "tangled_feet",
         "name": "Tangled Feet",
         "effect": [
@@ -2969,7 +2969,7 @@
     },
 
     "technician": {
-        "index": 165,
+        "index": 168,
         "id": "technician",
         "name": "Technician",
         "effect": [
@@ -2983,7 +2983,7 @@
     },
 
     "telepathy": {
-        "index": 166,
+        "index": 169,
         "id": "telepathy",
         "name": "Telepathy",
         "effect": [
@@ -2995,7 +2995,7 @@
     },
 
     "tera_shell": {
-        "index": 167,
+        "index": 170,
         "id": "tera_shell",
         "name": "Tera Shell",
         "effect": [
@@ -3014,7 +3014,7 @@
     },
 
     "tera_shift": {
-        "index": 168,
+        "index": 171,
         "id": "tera_shift",
         "name": "Tera Shift",
         "effect": [
@@ -3031,7 +3031,7 @@
     },
 
     "teraform_zero": {
-        "index": 169,
+        "index": 172,
         "id": "teraform_zero",
         "name": "Teraform Zero",
         "effect": [
@@ -3055,7 +3055,7 @@
     },
 
     "teravolt": {
-        "index": 170,
+        "index": 173,
         "id": "teravolt",
         "name": "Teravolt",
         "effect": [
@@ -3077,7 +3077,7 @@
     },
 
     "thermal_exchange": {
-        "index": 171,
+        "index": 174,
         "id": "thermal_exchange",
         "name": "Thermal Exchange",
         "effect": [
@@ -3108,7 +3108,7 @@
     },
 
     "thick_fat": {
-        "index": 172,
+        "index": 175,
         "id": "thick_fat",
         "name": "Thick Fat",
         "effect": [
@@ -3126,7 +3126,7 @@
     },
 
     "tinted_lens": {
-        "index": 173,
+        "index": 176,
         "id": "tinted_lens",
         "name": "Tinted Lens",
         "effect": [
@@ -3141,7 +3141,7 @@
     },
 
     "torrent": {
-        "index": 174,
+        "index": 177,
         "id": "torrent",
         "name": "Torrent",
         "effect": [
@@ -3159,7 +3159,7 @@
     },
 
     "tough_claws": {
-        "index": 175,
+        "index": 178,
         "id": "tough_claws",
         "name": "Tough Claws",
         "effect": [
@@ -3173,7 +3173,7 @@
     },
 
     "toxic_chain": {
-        "index": 176,
+        "index": 179,
         "id": "toxic_chain",
         "name": "Toxic Chain",
         "effect": [
@@ -3188,7 +3188,7 @@
     },
 
     "transistor": {
-        "index": 177,
+        "index": 180,
         "id": "transistor",
         "name": "Transistor",
         "effect": [
@@ -3205,7 +3205,7 @@
     },
 
     "turboblaze": {
-        "index": 178,
+        "index": 181,
         "id": "turboblaze",
         "name": "Turboblaze",
         "effect": [
@@ -3227,7 +3227,7 @@
     },
 
     "ultimate_weapon": {
-        "index": 179,
+        "index": 182,
         "id": "ultimate_weapon",
         "name": "Ultimate Weapon",
         "effect": [
@@ -3243,7 +3243,7 @@
     },
 
     "unaware": {
-        "index": 180,
+        "index": 183,
         "id": "unaware",
         "name": "Unaware",
         "effect": [
@@ -3256,7 +3256,7 @@
     },
 
     "unburden": {
-        "index": 181,
+        "index": 184,
         "id": "unburden",
         "name": "Unburden",
         "effect": [
@@ -3273,7 +3273,7 @@
     },
 
     "unnerve": {
-        "index": 182,
+        "index": 185,
         "id": "unnerve",
         "name": "Unnerve",
         "effect": [
@@ -3295,7 +3295,7 @@
     },
 
     "unseen_fist": {
-        "index": 183,
+        "index": 186,
         "id": "unseen_fist",
         "name": "Unseen Fist",
         "effect": [
@@ -3311,7 +3311,7 @@
     },
 
     "unstoppability": {
-        "index": 184,
+        "index": 187,
         "id": "unstoppability",
         "name": "Unstoppability",
         "effect": [
@@ -3338,7 +3338,7 @@
     },
 
     "vessel_of_ruin": {
-        "index": 185,
+        "index": 188,
         "id": "vessel_of_ruin",
         "name": "Vessel of Ruin",
         "effect": [
@@ -3362,7 +3362,7 @@
     },
 
     "victory_star": {
-        "index": 186,
+        "index": 189,
         "id": "victory_star",
         "name": "Victory Star",
         "effect": [
@@ -3375,7 +3375,7 @@
     },
 
     "volt_absorb": {
-        "index": 187,
+        "index": 190,
         "id": "volt_absorb",
         "name": "Volt Absorb",
         "effect": [
@@ -3398,7 +3398,7 @@
     },
 
     "water_absorb": {
-        "index": 188,
+        "index": 191,
         "id": "water_absorb",
         "name": "Water Absorb",
         "effect": [
@@ -3421,7 +3421,7 @@
     },
 
     "water_compaction": {
-        "index": 189,
+        "index": 192,
         "id": "water_compaction",
         "name": "Water Compaction",
         "effect": [
@@ -3439,7 +3439,7 @@
     },
 
     "water_veil": {
-        "index": 190,
+        "index": 193,
         "id": "water_veil",
         "name": "Water Veil",
         "effect": [
@@ -3462,7 +3462,7 @@
     },
 
     "white_smoke": {
-        "index": 191,
+        "index": 194,
         "id": "white_smoke",
         "name": "White Smoke",
         "effect": [
@@ -3476,7 +3476,7 @@
     },
 
     "wind_rider": {
-        "index": 192,
+        "index": 195,
         "id": "wind_rider",
         "name": "Wind Rider",
         "effect": [
@@ -3518,7 +3518,7 @@
     },
 
     "wonder_guard": {
-        "index": 193,
+        "index": 196,
         "id": "wonder_guard",
         "name": "Wonder Guard",
         "effect": [
@@ -3537,7 +3537,7 @@
     },
 
     "zen_mode": {
-        "index": 194,
+        "index": 197,
         "id": "zen_mode",
         "name": "Zen Mode",
         "effect": [
@@ -3555,7 +3555,7 @@
     },
 
     "zero_to_hero": {
-        "index": 195,
+        "index": 198,
         "id": "zero_to_hero",
         "name": "Zero to Hero",
         "effect": [
