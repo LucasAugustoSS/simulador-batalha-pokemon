@@ -1687,8 +1687,20 @@
         }
     },
 
-    "pikanium_z": {
+    "pidgeotite": {
         "index": 111,
+        "id": "pidgeotite",
+        "name": "Pidgeotite",
+        "categories": ["MegaStone", "Signature"],
+        "type": "MegaStone",
+        "users": ["pidgeot", "pidgeot_mega"],
+        "tetheredToValidUser": true,
+        "transformsInto": "pidgeot_mega",
+        "flingPower": 80
+    },
+
+    "pikanium_z": {
+        "index": 112,
         "id": "pikanium_z",
         "name": "Pikanium Z",
         "categories": ["ZCrystal", "Signature"],
@@ -1699,7 +1711,7 @@
     },
 
     "pikashunium_z": {
-        "index": 112,
+        "index": 113,
         "id": "pikashunium_z",
         "name": "Pikashunium Z",
         "categories": ["ZCrystal", "Signature"],
@@ -1710,7 +1722,7 @@
     },
 
     "pixie_plate": {
-        "index": 113,
+        "index": 114,
         "id": "pixie_plate",
         "name": "Pixie Plate",
         "categories": ["FormChanging", "TypeEnhancing"],
@@ -1731,7 +1743,7 @@
     },
 
     "poison_barb": {
-        "index": 114,
+        "index": 115,
         "id": "poison_barb",
         "name": "Poison Barb",
         "categories": ["TypeEnhancing"],
@@ -1747,7 +1759,7 @@
     },
 
     "poison_memory": {
-        "index": 115,
+        "index": 116,
         "id": "poison_memory",
         "name": "Poison Memory",
         "categories": ["FormChanging", "Signature"],
@@ -1760,7 +1772,7 @@
     },
 
     "poisonium_z": {
-        "index": 116,
+        "index": 117,
         "id": "poisonium_z",
         "name": "Poisonium Z",
         "categories": ["ZCrystal"],
@@ -1769,7 +1781,7 @@
     },
 
     "primarium_z": {
-        "index": 117,
+        "index": 118,
         "id": "primarium_z",
         "name": "Primarium Z",
         "categories": ["ZCrystal", "Signature"],
@@ -1780,7 +1792,7 @@
     },
 
     "psychic_memory": {
-        "index": 118,
+        "index": 119,
         "id": "psychic_memory",
         "name": "Psychic Memory",
         "categories": ["FormChanging", "Signature"],
@@ -1793,7 +1805,7 @@
     },
 
     "psychium_z": {
-        "index": 119,
+        "index": 120,
         "id": "psychium_z",
         "name": "Psychium Z",
         "categories": ["ZCrystal"],
@@ -1802,7 +1814,7 @@
     },
 
     "raichunite_x": {
-        "index": 120,
+        "index": 121,
         "id": "raichunite_x",
         "name": "Raichunite X",
         "categories": ["MegaStone", "Signature"],
@@ -1814,7 +1826,7 @@
     },
 
     "raichunite_y": {
-        "index": 121,
+        "index": 122,
         "id": "raichunite_y",
         "name": "Raichunite Y",
         "categories": ["MegaStone", "Signature"],
@@ -1826,7 +1838,7 @@
     },
 
     "red_orb": {
-        "index": 122,
+        "index": 123,
         "id": "red_orb",
         "name": "Red Orb",
         "categories": ["FormChanging", "Signature"],
@@ -1843,7 +1855,7 @@
     },
 
     "rock_memory": {
-        "index": 123,
+        "index": 124,
         "id": "rock_memory",
         "name": "Rock Memory",
         "categories": ["FormChanging", "Signature"],
@@ -1856,7 +1868,7 @@
     },
 
     "rockium_z": {
-        "index": 124,
+        "index": 125,
         "id": "rockium_z",
         "name": "Rockium Z",
         "categories": ["ZCrystal"],
@@ -1865,7 +1877,7 @@
     },
 
     "rocky_helmet": {
-        "index": 125,
+        "index": 126,
         "id": "rocky_helmet",
         "name": "Rocky Helmet",
         "effect": [
@@ -1882,7 +1894,7 @@
     },
 
     "rusted_shield": {
-        "index": 126,
+        "index": 127,
         "id": "rusted_shield",
         "name": "Rusted Shield",
         "categories": ["FormChanging", "Signature"],
@@ -1892,7 +1904,7 @@
     },
 
     "rusted_sword": {
-        "index": 127,
+        "index": 128,
         "id": "rusted_sword",
         "name": "Rusted Sword",
         "categories": ["FormChanging", "Signature"],
@@ -1902,7 +1914,7 @@
     },
 
     "salac_berry": {
-        "index": 128,
+        "index": 129,
         "id": "salac_berry",
         "name": "Salac Berry",
         "consumable": true,
@@ -1934,7 +1946,7 @@
     },
 
     "salamencite": {
-        "index": 129,
+        "index": 130,
         "id": "salamencite",
         "name": "Salamencite",
         "categories": ["MegaStone", "Signature"],
@@ -1946,7 +1958,7 @@
     },
 
     "sceptilite": {
-        "index": 130,
+        "index": 131,
         "id": "sceptilite",
         "name": "Sceptilite",
         "categories": ["MegaStone", "Signature"],
@@ -1958,7 +1970,7 @@
     },
 
     "sharp_beak": {
-        "index": 131,
+        "index": 132,
         "id": "sharp_beak",
         "name": "Sharp Beak",
         "categories": ["TypeEnhancing"],
@@ -1974,7 +1986,7 @@
     },
 
     "shock_drive": {
-        "index": 132,
+        "index": 133,
         "id": "shock_drive",
         "name": "Shock Drive",
         "categories": ["FormChanging", "Signature"],
@@ -1987,7 +1999,7 @@
     },
 
     "silk_scarf": {
-        "index": 133,
+        "index": 134,
         "id": "silk_scarf",
         "name": "Silk Scarf",
         "categories": ["TypeEnhancing"],
@@ -2003,7 +2015,7 @@
     },
 
     "silver_powder": {
-        "index": 134,
+        "index": 135,
         "id": "silver_powder",
         "name": "Silver Powder",
         "categories": ["TypeEnhancing"],
@@ -2019,7 +2031,7 @@
     },
 
     "sitrus_berry": {
-        "index": 135,
+        "index": 136,
         "id": "sitrus_berry",
         "name": "Sitrus Berry",
         "consumable": true,
@@ -2050,7 +2062,7 @@
     },
 
     "sky_plate": {
-        "index": 136,
+        "index": 137,
         "id": "sky_plate",
         "name": "Sky Plate",
         "categories": ["FormChanging", "TypeEnhancing"],
@@ -2071,7 +2083,7 @@
     },
 
     "soft_sand": {
-        "index": 137,
+        "index": 138,
         "id": "soft_sand",
         "name": "Soft Sand",
         "categories": ["TypeEnhancing"],
@@ -2087,7 +2099,7 @@
     },
 
     "solganium_z": {
-        "index": 138,
+        "index": 139,
         "id": "solganium_z",
         "name": "Solganium Z",
         "categories": ["ZCrystal", "Signature"],
@@ -2098,7 +2110,7 @@
     },
 
     "soul_dew": {
-        "index": 139,
+        "index": 140,
         "id": "soul_dew",
         "name": "Soul Dew",
         "categories": ["TypeEnhancing", "Signature"],
@@ -2116,7 +2128,7 @@
     },
 
     "spell_tag": {
-        "index": 140,
+        "index": 141,
         "id": "spell_tag",
         "name": "Spell Tag",
         "categories": ["TypeEnhancing"],
@@ -2132,7 +2144,7 @@
     },
 
     "splash_plate": {
-        "index": 141,
+        "index": 142,
         "id": "splash_plate",
         "name": "Splash Plate",
         "categories": ["FormChanging", "TypeEnhancing"],
@@ -2153,7 +2165,7 @@
     },
 
     "spooky_plate": {
-        "index": 142,
+        "index": 143,
         "id": "spooky_plate",
         "name": "Spooky Plate",
         "categories": ["FormChanging", "TypeEnhancing"],
@@ -2174,7 +2186,7 @@
     },
 
     "steel_memory": {
-        "index": 143,
+        "index": 144,
         "id": "steel_memory",
         "name": "Steel Memory",
         "categories": ["FormChanging", "Signature"],
@@ -2187,7 +2199,7 @@
     },
 
     "steelium_z": {
-        "index": 144,
+        "index": 145,
         "id": "steelium_z",
         "name": "Steelium Z",
         "categories": ["ZCrystal"],
@@ -2196,7 +2208,7 @@
     },
 
     "stellar_orb": {
-        "index": 145,
+        "index": 146,
         "id": "stellar_orb",
         "name": "Stellar Orb",
         "categories": ["FormChanging", "Signature"],
@@ -2206,7 +2218,7 @@
     },
 
     "stone_plate": {
-        "index": 146,
+        "index": 147,
         "id": "stone_plate",
         "name": "Stone Plate",
         "categories": ["FormChanging", "TypeEnhancing"],
@@ -2227,7 +2239,7 @@
     },
 
     "swampertite": {
-        "index": 147,
+        "index": 148,
         "id": "swampertite",
         "name": "Swampertite",
         "categories": ["MegaStone", "Signature"],
@@ -2239,7 +2251,7 @@
     },
 
     "tapunium_z": {
-        "index": 148,
+        "index": 149,
         "id": "tapunium_z",
         "name": "Tapunium Z",
         "categories": ["ZCrystal", "Signature"],
@@ -2250,7 +2262,7 @@
     },
 
     "toxic_orb": {
-        "index": 149,
+        "index": 150,
         "id": "toxic_orb",
         "name": "Toxic Orb",
         "effect": [
@@ -2270,7 +2282,7 @@
     },
 
     "toxic_plate": {
-        "index": 150,
+        "index": 151,
         "id": "toxic_plate",
         "name": "Toxic Plate",
         "categories": ["FormChanging", "TypeEnhancing"],
@@ -2291,7 +2303,7 @@
     },
 
     "twisted_spoon": {
-        "index": 151,
+        "index": 152,
         "id": "twisted_spoon",
         "name": "Twisted Spoon",
         "categories": ["TypeEnhancing"],
@@ -2307,7 +2319,7 @@
     },
 
     "tyranitarite": {
-        "index": 152,
+        "index": 153,
         "id": "tyranitarite",
         "name": "Tyranitarite",
         "categories": ["MegaStone", "Signature"],
@@ -2319,7 +2331,7 @@
     },
 
     "ultranecrozium_z": {
-        "index": 153,
+        "index": 154,
         "id": "ultranecrozium_z",
         "name": "Ultranecrozium Z",
         "categories": ["ZCrystal", "Signature"],
@@ -2330,7 +2342,7 @@
     },
 
     "venusaurite": {
-        "index": 154,
+        "index": 155,
         "id": "venusaurite",
         "name": "Venusaurite",
         "categories": ["MegaStone", "Signature"],
@@ -2342,7 +2354,7 @@
     },
 
     "water_memory": {
-        "index": 155,
+        "index": 156,
         "id": "water_memory",
         "name": "Water Memory",
         "categories": ["FormChanging", "Signature"],
@@ -2355,7 +2367,7 @@
     },
 
     "waterium_z": {
-        "index": 156,
+        "index": 157,
         "id": "waterium_z",
         "name": "Waterium Z",
         "categories": ["ZCrystal"],
@@ -2364,7 +2376,7 @@
     },
 
     "wellspring_mask": {
-        "index": 157,
+        "index": 158,
         "id": "wellspring_mask",
         "name": "Wellspring Mask",
         "categories": ["FormChanging", "Signature"],
@@ -2385,7 +2397,7 @@
     },
 
     "zap_plate": {
-        "index": 158,
+        "index": 159,
         "id": "zap_plate",
         "name": "Zap Plate",
         "categories": ["FormChanging", "TypeEnhancing"],

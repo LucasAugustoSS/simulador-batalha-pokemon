@@ -221,6 +221,57 @@
         "venoshock"
     ],
 
+    "pidgey": [
+        "aerial_ace",
+        "agility",
+        "air_slash",
+        "feather_dance",
+        "gust",
+        "hurricane",
+        "quick_attack",
+        "roost",
+        "sand_attack",
+        "tackle",
+        "tailwind",
+        "twister",
+        "whirlwind",
+        "wing_attack"
+    ],
+
+    "pidgeotto": [
+        "aerial_ace",
+        "agility",
+        "air_slash",
+        "feather_dance",
+        "gust",
+        "hurricane",
+        "quick_attack",
+        "roost",
+        "sand_attack",
+        "tackle",
+        "tailwind",
+        "twister",
+        "whirlwind",
+        "wing_attack"
+    ],
+
+    "pidgeot": [
+        "aerial_ace",
+        "agility",
+        "air_slash",
+        "feather_dance",
+        "gust",
+        "hurricane",
+        "quick_attack",
+        "roost",
+        "sand_attack",
+        "tackle",
+        "tailwind",
+        "twister",
+        "whirlwind",
+        "wing_attack"
+    ],
+
     "pikachu": [
         "agility",
         "charm",

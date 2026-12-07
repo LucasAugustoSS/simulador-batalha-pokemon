@@ -323,6 +323,21 @@
         ]
     },
 
+    "big_pecks": {
+        "index": 191,
+        "id": "big_pecks",
+        "name": "Big Pecks",
+        "effect": [
+            {
+                "type": "block_stat_drops",
+                "stats": ["Def"],
+                "activation": ["TryStatChangeOnUser"]
+            }
+        ],
+        "ignorable": true,
+        "messages": "big_pecks"
+    },
+
     "blaze": {
         "index": 17,
         "id": "blaze",
@@ -408,8 +423,7 @@
         "name": "Clear Body",
         "effect": [
             {
-                "type": "other",
-                "otherID": "block_stat_drops",
+                "type": "block_stat_drops",
                 "activation": ["TryStatChangeOnUser"]
             }
         ],
@@ -899,8 +913,7 @@
         "name": "Full Metal Body",
         "effect": [
             {
-                "type": "other",
-                "otherID": "block_stat_drops",
+                "type": "block_stat_drops",
                 "activation": ["TryStatChangeOnUser"]
             }
         ],
@@ -1358,6 +1371,26 @@
         ],
         "ignorable": true,
         "messages": "justified"
+    },
+
+    "keen_eye": {
+        "index": 180,
+        "id": "keen_eye",
+        "name": "Keen Eye",
+        "effect": [
+            {
+                "type": "block_stat_drops",
+                "stats": ["Acc"],
+                "activation": ["TryStatChangeOnUser"]
+            },
+            {
+                "type": "ignore_stats",
+                "stats": ["Eva"],
+                "activation": ["CallOpponentStatStages"]
+            }
+        ],
+        "ignorable": true,
+        "messages": "keen_eye"
     },
 
     "leaf_guard": {
@@ -2920,6 +2953,21 @@
         "messages": "tablets_of_ruin"
     },
 
+    "tangled_feet": {
+        "index": 144,
+        "id": "tangled_feet",
+        "name": "Tangled Feet",
+        "effect": [
+            {
+                "type": "modify_stat",
+                "modifier": "1/2",
+                "statusConditions": ["confusion"],
+                "activation": ["OpponentAccuracyCalc"]
+            }
+        ],
+        "ignorable": true
+    },
+
     "technician": {
         "index": 165,
         "id": "technician",
@@ -3200,8 +3248,7 @@
         "name": "Unaware",
         "effect": [
             {
-                "type": "fixed_int",
-                "intValue": 0,
+                "type": "ignore_stats",
                 "activation": ["CallOpponentStatStages"]
             }
         ],
@@ -3420,8 +3467,7 @@
         "name": "White Smoke",
         "effect": [
             {
-                "type": "other",
-                "otherID": "block_stat_drops",
+                "type": "block_stat_drops",
                 "activation": ["TryStatChangeOnUser"]
             }
         ],

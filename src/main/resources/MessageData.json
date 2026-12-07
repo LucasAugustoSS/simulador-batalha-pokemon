@@ -787,6 +787,14 @@
         }
     },
 
+    "big_pecks": {
+        "name": "big_pecks",
+        "type": "ability",
+        "messages": {
+            "block stat drop": "(Pokemon)'s Big Pecks prevent its Defense from being lowered!"
+        }
+    },
+
     "bulletproof": {
         "name": "bulletproof",
         "type": "ability",
@@ -965,6 +973,14 @@
         "type": "ability",
         "messages": {
             "block move": "(Pokemon)'s Justified suppressed the move!"
+        }
+    },
+
+    "keen_eye": {
+        "name": "keen_eye",
+        "type": "ability",
+        "messages": {
+            "block stat drop": "(Pokemon)'s Keen Eye prevents its Accuracy from being lowered!"
         }
     },
 

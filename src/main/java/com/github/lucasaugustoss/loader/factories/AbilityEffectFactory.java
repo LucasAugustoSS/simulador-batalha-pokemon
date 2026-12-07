@@ -98,6 +98,14 @@ public class AbilityEffectFactory {
                 effect = buildStatChange(dto, abilityMap, typeMap, fieldConditionMap);
                 break;
 
+            case "block_stat_drops":
+                effect = buildBlockStatDrops(dto, statMap);
+                break;
+
+            case "ignore_stats":
+                effect = buildIgnoreStats(dto, statMap);
+                break;
+
             case "status_condition":
                 effect = buildStatusCondition(dto, statusConditionMap);
                 break;
@@ -801,6 +809,67 @@ public class AbilityEffectFactory {
         };
     }
 
+    public static AbilityEffectFunction buildBlockStatDrops(
+        AbilityEffectDTO dto,
+        Map<String, StatTemplate> statMap
+    ) {
+        final StatTemplate[] stats = FactoryTools.convertObjectArray(dto.stats, statMap).toArray(new StatTemplate[0]);
+
+        return (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
+            if (statChangeStages >= 0) {
+                return false;
+            }
+
+            boolean rightStat = false;
+            if (stats.length > 0) {
+                for (StatTemplate protectedStat : stats) {
+                    if (protectedStat.compare(stat)) {
+                        rightStat = true;
+                        break;
+                    }
+                }
+            } else {
+                rightStat = true;
+            }
+
+            if (!rightStat) {
+                return false;
+            }
+
+            MessageHandler.add(thisAbility.getMessages().getName(), "block stat drop", Map.of(
+                "Pokemon", self.getName(true, false)
+            ));
+            return true;
+        };
+    }
+
+    public static AbilityEffectFunction buildIgnoreStats(
+        AbilityEffectDTO dto,
+        Map<String, StatTemplate> statMap
+    ) {
+        final StatTemplate[] stats = FactoryTools.convertObjectArray(dto.stats, statMap).toArray(new StatTemplate[0]);
+
+        return (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
+            boolean rightStat = false;
+            if (stats.length > 0) {
+                for (StatTemplate ignoredStat : stats) {
+                    if (ignoredStat.compare(stat)) {
+                        rightStat = true;
+                        break;
+                    }
+                }
+            } else {
+                rightStat = true;
+            }
+
+            if (!rightStat) {
+                return stat.getTrueStages();
+            }
+
+            return 0;
+        };
+    }
+
     public static AbilityEffectFunction buildStatusCondition(
         AbilityEffectDTO dto,
         Map<String, StatusConditionTemplate> statusConditionMap
@@ -1441,9 +1510,6 @@ public class AbilityEffectFactory {
 
             case "antithesis":
                 return OtherAbilityEffects.antithesis;
-
-            case "block_stat_drops":
-                return OtherAbilityEffects.block_stat_drops;
 
             case "cursed_body":
                 return OtherAbilityEffects.cursed_body;

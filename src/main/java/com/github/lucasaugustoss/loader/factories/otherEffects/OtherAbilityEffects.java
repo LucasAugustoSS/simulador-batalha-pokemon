@@ -170,17 +170,6 @@ public class OtherAbilityEffects {
             return null;
         };
 
-    public static final AbilityEffectFunction block_stat_drops =
-        (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            if (statChangeStages < 0) {
-                MessageHandler.add(thisAbility.getMessages().getName(), "block stat drop", Map.of(
-                    "Pokemon", self.getName(true, false)
-                ));
-                return true;
-            }
-            return false;
-        };
-
     public static final AbilityEffectFunction cursed_body =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             if (Math.random() < 3.0/10.0) {

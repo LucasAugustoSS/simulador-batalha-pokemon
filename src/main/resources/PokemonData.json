@@ -323,8 +323,73 @@
         "forms": ["beedrill", "beedrill_mega"]
     },
 
-    "pikachu": {
+    "pidgey": {
         "index": 20,
+        "id": "pidgey",
+        "pokedexNumber": 16,
+        "name": "Pidgey",
+        "generation": 1,
+        "type": ["normal", "flying"],
+        "genderRatio": [50, 50],
+        "weight": 1.8,
+        "ability": ["keen_eye", "tangled_feet", "big_pecks"],
+        "learnset": "pidgey",
+        "stats": [40, 45, 40, 35, 35, 56],
+        "evolutions": ["pidgeotto"]
+    },
+
+    "pidgeotto": {
+        "index": 21,
+        "id": "pidgeotto",
+        "pokedexNumber": 17,
+        "name": "Pidgeotto",
+        "generation": 1,
+        "type": ["normal", "flying"],
+        "genderRatio": [50, 50],
+        "weight": 30,
+        "ability": ["keen_eye", "tangled_feet", "big_pecks"],
+        "learnset": "pidgeotto",
+        "stats": [63, 60, 55, 50, 50, 71],
+        "evolutions": ["pidgeot"]
+    },
+
+    "pidgeot": {
+        "index": 22,
+        "id": "pidgeot",
+        "pokedexNumber": 18,
+        "name": "Pidgeot",
+        "generation": 1,
+        "type": ["normal", "flying"],
+        "genderRatio": [50, 50],
+        "weight": 39.5,
+        "ability": ["keen_eye", "tangled_feet", "big_pecks"],
+        "learnset": "pidgeot",
+        "stats": [83, 80, 75, 70, 70, 101],
+        "forms": ["pidgeot", "pidgeot_mega"]
+    },
+
+    "pidgeot_mega": {
+        "index": 23,
+        "id": "pidgeot_mega",
+        "pokedexNumber": 18,
+        "formNumber": 1,
+        "name": "Pidgeot",
+        "form": "Mega",
+        "formChangeInBattle": true,
+        "generation": 1,
+        "type": ["normal", "flying"],
+        "genderRatio": [50, 50],
+        "weight": 50.5,
+        "ability": ["no_guard"],
+        "learnset": "pidgeot",
+        "stats": [83, 80, 80, 135, 80, 121],
+        "baseForm": "pidgeot",
+        "itemsNeeded": ["pidgeotite"],
+        "forms": ["pidgeot", "pidgeot_mega"]
+    },
+
+    "pikachu": {
+        "index": 24,
         "id": "pikachu",
         "pokedexNumber": 25,
         "name": "Pikachu",
@@ -341,7 +406,7 @@
     },
 
     "pikachu_cap": {
-        "index": 21,
+        "index": 25,
         "id": "pikachu_cap",
         "pokedexNumber": 25,
         "formNumber": 1,
@@ -359,7 +424,7 @@
     },
 
     "raichu": {
-        "index": 22,
+        "index": 26,
         "id": "raichu",
         "pokedexNumber": 26,
         "name": "Raichu",
@@ -375,7 +440,7 @@
     },
 
     "raichu_mega_x": {
-        "index": 23,
+        "index": 27,
         "id": "raichu_mega_x",
         "pokedexNumber": 26,
         "formNumber": 1,
@@ -395,7 +460,7 @@
     },
 
     "raichu_mega_y": {
-        "index": 24,
+        "index": 28,
         "id": "raichu_mega_y",
         "pokedexNumber": 26,
         "formNumber": 2,
@@ -415,7 +480,7 @@
     },
 
     "raichu_alola": {
-        "index": 25,
+        "index": 29,
         "id": "raichu_alola",
         "pokedexNumber": 26,
         "formNumber": 3,
@@ -433,7 +498,7 @@
     },
 
     "kangaskhan": {
-        "index": 26,
+        "index": 30,
         "id": "kangaskhan",
         "pokedexNumber": 115,
         "name": "Kangaskhan",
@@ -448,7 +513,7 @@
     },
 
     "kangaskhan_mega": {
-        "index": 27,
+        "index": 31,
         "id": "kangaskhan_mega",
         "pokedexNumber": 115,
         "formNumber": 1,
@@ -468,7 +533,7 @@
     },
 
     "eevee": {
-        "index": 28,
+        "index": 32,
         "id": "eevee",
         "pokedexNumber": 133,
         "name": "Eevee",
@@ -486,7 +551,7 @@
     },
 
     "vaporeon": {
-        "index": 29,
+        "index": 33,
         "id": "vaporeon",
         "pokedexNumber": 134,
         "name": "Vaporeon",
@@ -500,7 +565,7 @@
     },
 
     "jolteon": {
-        "index": 30,
+        "index": 34,
         "id": "jolteon",
         "pokedexNumber": 135,
         "name": "Jolteon",
@@ -514,7 +579,7 @@
     },
 
     "flareon": {
-        "index": 31,
+        "index": 35,
         "id": "flareon",
         "pokedexNumber": 136,
         "name": "Flareon",
@@ -528,7 +593,7 @@
     },
 
     "articuno": {
-        "index": 32,
+        "index": 36,
         "id": "articuno",
         "pokedexNumber": 144,
         "name": "Articuno",
@@ -544,7 +609,7 @@
     },
 
     "articuno_galar": {
-        "index": 33,
+        "index": 37,
         "id": "articuno_galar",
         "pokedexNumber": 144,
         "formNumber": 1,
@@ -562,7 +627,7 @@
     },
 
     "zapdos": {
-        "index": 34,
+        "index": 38,
         "id": "zapdos",
         "pokedexNumber": 145,
         "name": "Zapdos",
@@ -578,7 +643,7 @@
     },
 
     "zapdos_galar": {
-        "index": 35,
+        "index": 39,
         "id": "zapdos_galar",
         "pokedexNumber": 145,
         "formNumber": 1,
@@ -596,7 +661,7 @@
     },
 
     "moltres": {
-        "index": 36,
+        "index": 40,
         "id": "moltres",
         "pokedexNumber": 146,
         "name": "Moltres",
@@ -612,7 +677,7 @@
     },
 
     "moltres_galar": {
-        "index": 37,
+        "index": 41,
         "id": "moltres_galar",
         "pokedexNumber": 146,
         "formNumber": 1,
@@ -630,7 +695,7 @@
     },
 
     "dratini": {
-        "index": 38,
+        "index": 42,
         "id": "dratini",
         "pokedexNumber": 147,
         "name": "Dratini",
@@ -645,7 +710,7 @@
     },
 
     "dragonair": {
-        "index": 39,
+        "index": 43,
         "id": "dragonair",
         "pokedexNumber": 148,
         "name": "Dragonair",
@@ -660,7 +725,7 @@
     },
 
     "dragonite": {
-        "index": 40,
+        "index": 44,
         "id": "dragonite",
         "pokedexNumber": 149,
         "name": "Dragonite",
@@ -675,7 +740,7 @@
     },
 
     "dragonite_mega": {
-        "index": 41,
+        "index": 45,
         "id": "dragonite_mega",
         "pokedexNumber": 149,
         "formNumber": 1,
@@ -695,7 +760,7 @@
     },
 
     "mewtwo": {
-        "index": 42,
+        "index": 46,
         "id": "mewtwo",
         "pokedexNumber": 150,
         "name": "Mewtwo",
@@ -710,7 +775,7 @@
     },
 
     "mewtwo_mega_x": {
-        "index": 43,
+        "index": 47,
         "id": "mewtwo_mega_x",
         "pokedexNumber": 150,
         "formNumber": 1,
@@ -730,7 +795,7 @@
     },
 
     "mewtwo_mega_y": {
-        "index": 44,
+        "index": 48,
         "id": "mewtwo_mega_y",
         "pokedexNumber": 150,
         "formNumber": 2,
@@ -750,7 +815,7 @@
     },
 
     "mew": {
-        "index": 45,
+        "index": 49,
         "id": "mew",
         "pokedexNumber": 151,
         "name": "Mew",
@@ -764,7 +829,7 @@
     },
 
     "chikorita": {
-        "index": 46,
+        "index": 50,
         "id": "chikorita",
         "pokedexNumber": 152,
         "name": "Chikorita",
@@ -779,7 +844,7 @@
     },
 
     "bayleef": {
-        "index": 47,
+        "index": 51,
         "id": "bayleef",
         "pokedexNumber": 153,
         "name": "Bayleef",
@@ -794,7 +859,7 @@
     },
 
     "meganium": {
-        "index": 48,
+        "index": 52,
         "id": "meganium",
         "pokedexNumber": 154,
         "name": "Meganium",
@@ -809,7 +874,7 @@
     },
 
     "meganium_mega": {
-        "index": 49,
+        "index": 53,
         "id": "meganium_mega",
         "pokedexNumber": 154,
         "formNumber": 1,
@@ -829,7 +894,7 @@
     },
 
     "cyndaquil": {
-        "index": 50,
+        "index": 54,
         "id": "cyndaquil",
         "pokedexNumber": 155,
         "name": "Cyndaquil",
@@ -844,7 +909,7 @@
     },
 
     "quilava": {
-        "index": 51,
+        "index": 55,
         "id": "quilava",
         "pokedexNumber": 156,
         "name": "Quilava",
@@ -859,7 +924,7 @@
     },
 
     "typhlosion": {
-        "index": 52,
+        "index": 56,
         "id": "typhlosion",
         "pokedexNumber": 157,
         "name": "Typhlosion",
@@ -875,7 +940,7 @@
     },
 
     "typhlosion_hisui": {
-        "index": 53,
+        "index": 57,
         "id": "typhlosion_hisui",
         "pokedexNumber": 157,
         "formNumber": 1,
@@ -893,7 +958,7 @@
     },
 
     "totodile": {
-        "index": 54,
+        "index": 58,
         "id": "totodile",
         "pokedexNumber": 158,
         "name": "Totodile",
@@ -908,7 +973,7 @@
     },
 
     "croconaw": {
-        "index": 55,
+        "index": 59,
         "id": "croconaw",
         "pokedexNumber": 159,
         "name": "Croconaw",
@@ -923,7 +988,7 @@
     },
 
     "feraligatr": {
-        "index": 56,
+        "index": 60,
         "id": "feraligatr",
         "pokedexNumber": 160,
         "name": "Feraligatr",
@@ -938,7 +1003,7 @@
     },
 
     "feraligatr_mega": {
-        "index": 57,
+        "index": 61,
         "id": "feraligatr_mega",
         "pokedexNumber": 160,
         "formNumber": 1,
@@ -958,7 +1023,7 @@
     },
 
     "pichu": {
-        "index": 58,
+        "index": 62,
         "id": "pichu",
         "pokedexNumber": 172,
         "name": "Pichu",
@@ -973,7 +1038,7 @@
     },
 
     "togepi": {
-        "index": 59,
+        "index": 63,
         "id": "togepi",
         "pokedexNumber": 175,
         "name": "Togepi",
@@ -988,7 +1053,7 @@
     },
 
     "togetic": {
-        "index": 60,
+        "index": 64,
         "id": "togetic",
         "pokedexNumber": 176,
         "name": "Togetic",
@@ -1003,7 +1068,7 @@
     },
 
     "espeon": {
-        "index": 61,
+        "index": 65,
         "id": "espeon",
         "pokedexNumber": 196,
         "name": "Espeon",
@@ -1017,7 +1082,7 @@
     },
 
     "umbreon": {
-        "index": 62,
+        "index": 66,
         "id": "umbreon",
         "pokedexNumber": 197,
         "name": "Umbreon",
@@ -1031,7 +1096,7 @@
     },
 
     "unown": {
-        "index": 63,
+        "index": 67,
         "id": "unown",
         "pokedexNumber": 201,
         "name": "Unown",
@@ -1045,7 +1110,7 @@
     },
 
     "raikou": {
-        "index": 64,
+        "index": 68,
         "id": "raikou",
         "pokedexNumber": 243,
         "name": "Raikou",
@@ -1059,7 +1124,7 @@
     },
 
     "entei": {
-        "index": 65,
+        "index": 69,
         "id": "entei",
         "pokedexNumber": 244,
         "name": "Entei",
@@ -1073,7 +1138,7 @@
     },
 
     "suicune": {
-        "index": 66,
+        "index": 70,
         "id": "suicune",
         "pokedexNumber": 245,
         "name": "Suicune",
@@ -1087,7 +1152,7 @@
     },
 
     "larvitar": {
-        "index": 67,
+        "index": 71,
         "id": "larvitar",
         "pokedexNumber": 246,
         "name": "Larvitar",
@@ -1102,7 +1167,7 @@
     },
 
     "pupitar": {
-        "index": 68,
+        "index": 72,
         "id": "pupitar",
         "pokedexNumber": 247,
         "name": "Pupitar",
@@ -1117,7 +1182,7 @@
     },
 
     "tyranitar": {
-        "index": 69,
+        "index": 73,
         "id": "tyranitar",
         "pokedexNumber": 248,
         "name": "Tyranitar",
@@ -1132,7 +1197,7 @@
     },
 
     "tyranitar_mega": {
-        "index": 70,
+        "index": 74,
         "id": "tyranitar_mega",
         "pokedexNumber": 248,
         "formNumber": 1,
@@ -1152,7 +1217,7 @@
     },
 
     "lugia": {
-        "index": 71,
+        "index": 75,
         "id": "lugia",
         "pokedexNumber": 249,
         "name": "Lugia",
@@ -1166,7 +1231,7 @@
     },
 
     "ho_oh": {
-        "index": 72,
+        "index": 76,
         "id": "ho_oh",
         "pokedexNumber": 250,
         "name": "Ho-Oh",
@@ -1180,7 +1245,7 @@
     },
 
     "celebi": {
-        "index": 73,
+        "index": 77,
         "id": "celebi",
         "pokedexNumber": 251,
         "name": "Celebi",
@@ -1194,7 +1259,7 @@
     },
 
     "treecko": {
-        "index": 74,
+        "index": 78,
         "id": "treecko",
         "pokedexNumber": 252,
         "name": "Treecko",
@@ -1209,7 +1274,7 @@
     },
 
     "grovyle": {
-        "index": 75,
+        "index": 79,
         "id": "grovyle",
         "pokedexNumber": 253,
         "name": "Grovyle",
@@ -1224,7 +1289,7 @@
     },
 
     "sceptile": {
-        "index": 76,
+        "index": 80,
         "id": "sceptile",
         "pokedexNumber": 254,
         "name": "Sceptile",
@@ -1239,7 +1304,7 @@
     },
 
     "sceptile_mega": {
-        "index": 77,
+        "index": 81,
         "id": "sceptile_mega",
         "pokedexNumber": 254,
         "formNumber": 1,
@@ -1259,7 +1324,7 @@
     },
 
     "torchic": {
-        "index": 78,
+        "index": 82,
         "id": "torchic",
         "pokedexNumber": 255,
         "name": "Torchic",
@@ -1274,7 +1339,7 @@
     },
 
     "combusken": {
-        "index": 79,
+        "index": 83,
         "id": "combusken",
         "pokedexNumber": 256,
         "name": "Combusken",
@@ -1289,7 +1354,7 @@
     },
 
     "blaziken": {
-        "index": 80,
+        "index": 84,
         "id": "blaziken",
         "pokedexNumber": 257,
         "name": "Blaziken",
@@ -1304,7 +1369,7 @@
     },
 
     "blaziken_mega": {
-        "index": 81,
+        "index": 85,
         "id": "blaziken_mega",
         "pokedexNumber": 257,
         "formNumber": 1,
@@ -1324,7 +1389,7 @@
     },
 
     "mudkip": {
-        "index": 82,
+        "index": 86,
         "id": "mudkip",
         "pokedexNumber": 258,
         "name": "Mudkip",
@@ -1339,7 +1404,7 @@
     },
 
     "marshtomp": {
-        "index": 83,
+        "index": 87,
         "id": "marshtomp",
         "pokedexNumber": 259,
         "name": "Marshtomp",
@@ -1354,7 +1419,7 @@
     },
 
     "swampert": {
-        "index": 84,
+        "index": 88,
         "id": "swampert",
         "pokedexNumber": 260,
         "name": "Swampert",
@@ -1369,7 +1434,7 @@
     },
 
     "swampert_mega": {
-        "index": 85,
+        "index": 89,
         "id": "swampert_mega",
         "pokedexNumber": 260,
         "formNumber": 1,
@@ -1389,7 +1454,7 @@
     },
 
     "nincada": {
-        "index": 86,
+        "index": 90,
         "id": "nincada",
         "pokedexNumber": 290,
         "name": "Nincada",
@@ -1404,7 +1469,7 @@
     },
 
     "ninjask": {
-        "index": 87,
+        "index": 91,
         "id": "ninjask",
         "pokedexNumber": 291,
         "name": "Ninjask",
@@ -1418,7 +1483,7 @@
     },
 
     "shedinja": {
-        "index": 88,
+        "index": 92,
         "id": "shedinja",
         "pokedexNumber": 292,
         "name": "Shedinja",
@@ -1432,7 +1497,7 @@
     },
 
     "plusle": {
-        "index": 89,
+        "index": 93,
         "id": "plusle",
         "pokedexNumber": 311,
         "name": "Plusle",
@@ -1446,7 +1511,7 @@
     },
 
     "minun": {
-        "index": 90,
+        "index": 94,
         "id": "minun",
         "pokedexNumber": 312,
         "name": "Minun",
@@ -1460,7 +1525,7 @@
     },
 
     "castform": {
-        "index": 91,
+        "index": 95,
         "id": "castform",
         "pokedexNumber": 351,
         "name": "Castform",
@@ -1476,7 +1541,7 @@
     },
 
     "castform_sunny": {
-        "index": 92,
+        "index": 96,
         "id": "castform_sunny",
         "pokedexNumber": 351,
         "formNumber": 1,
@@ -1496,7 +1561,7 @@
     },
 
     "castform_rainy": {
-        "index": 93,
+        "index": 97,
         "id": "castform_rainy",
         "pokedexNumber": 351,
         "formNumber": 2,
@@ -1516,7 +1581,7 @@
     },
 
     "castform_snowy": {
-        "index": 94,
+        "index": 98,
         "id": "castform_snowy",
         "pokedexNumber": 351,
         "formNumber": 3,
@@ -1536,7 +1601,7 @@
     },
 
     "bagon": {
-        "index": 95,
+        "index": 99,
         "id": "bagon",
         "pokedexNumber": 371,
         "name": "Bagon",
@@ -1551,7 +1616,7 @@
     },
 
     "shelgon": {
-        "index": 96,
+        "index": 100,
         "id": "shelgon",
         "pokedexNumber": 372,
         "name": "Shelgon",
@@ -1566,7 +1631,7 @@
     },
 
     "salamence": {
-        "index": 97,
+        "index": 101,
         "id": "salamence",
         "pokedexNumber": 373,
         "name": "Salamence",
@@ -1581,7 +1646,7 @@
     },
 
     "salamence_mega": {
-        "index": 98,
+        "index": 102,
         "id": "salamence_mega",
         "pokedexNumber": 373,
         "formNumber": 1,
@@ -1601,7 +1666,7 @@
     },
 
     "beldum": {
-        "index": 99,
+        "index": 103,
         "id": "beldum",
         "pokedexNumber": 374,
         "name": "Beldum",
@@ -1616,7 +1681,7 @@
     },
 
     "metang": {
-        "index": 100,
+        "index": 104,
         "id": "metang",
         "pokedexNumber": 375,
         "name": "Metang",
@@ -1631,7 +1696,7 @@
     },
 
     "metagross": {
-        "index": 101,
+        "index": 105,
         "id": "metagross",
         "pokedexNumber": 376,
         "name": "Metagross",
@@ -1646,7 +1711,7 @@
     },
 
     "metagross_mega": {
-        "index": 102,
+        "index": 106,
         "id": "metagross_mega",
         "pokedexNumber": 376,
         "formNumber": 1,
@@ -1666,7 +1731,7 @@
     },
 
     "regirock": {
-        "index": 103,
+        "index": 107,
         "id": "regirock",
         "pokedexNumber": 377,
         "name": "Regirock",
@@ -1680,7 +1745,7 @@
     },
 
     "regice": {
-        "index": 104,
+        "index": 108,
         "id": "regice",
         "pokedexNumber": 378,
         "name": "Regice",
@@ -1694,7 +1759,7 @@
     },
 
     "registeel": {
-        "index": 105,
+        "index": 109,
         "id": "registeel",
         "pokedexNumber": 379,
         "name": "Registeel",
@@ -1708,7 +1773,7 @@
     },
 
     "latias": {
-        "index": 106,
+        "index": 110,
         "id": "latias",
         "pokedexNumber": 380,
         "name": "Latias",
@@ -1723,7 +1788,7 @@
     },
 
     "latias_mega": {
-        "index": 107,
+        "index": 111,
         "id": "latias_mega",
         "pokedexNumber": 380,
         "formNumber": 1,
@@ -1743,7 +1808,7 @@
     },
 
     "latios": {
-        "index": 108,
+        "index": 112,
         "id": "latios",
         "pokedexNumber": 381,
         "name": "Latios",
@@ -1758,7 +1823,7 @@
     },
 
     "latios_mega": {
-        "index": 109,
+        "index": 113,
         "id": "latios_mega",
         "pokedexNumber": 381,
         "formNumber": 1,
@@ -1778,7 +1843,7 @@
     },
 
     "kyogre": {
-        "index": 110,
+        "index": 114,
         "id": "kyogre",
         "pokedexNumber": 382,
         "name": "Kyogre",
@@ -1793,7 +1858,7 @@
     },
 
     "kyogre_primal": {
-        "index": 111,
+        "index": 115,
         "id": "kyogre_primal",
         "pokedexNumber": 382,
         "formNumber": 1,
@@ -1813,7 +1878,7 @@
     },
 
     "groudon": {
-        "index": 112,
+        "index": 116,
         "id": "groudon",
         "pokedexNumber": 383,
         "name": "Groudon",
@@ -1828,7 +1893,7 @@
     },
 
     "groudon_primal": {
-        "index": 113,
+        "index": 117,
         "id": "groudon_primal",
         "pokedexNumber": 383,
         "formNumber": 1,
@@ -1848,7 +1913,7 @@
     },
 
     "rayquaza": {
-        "index": 114,
+        "index": 118,
         "id": "rayquaza",
         "pokedexNumber": 384,
         "name": "Rayquaza",
@@ -1863,7 +1928,7 @@
     },
 
     "rayquaza_mega": {
-        "index": 115,
+        "index": 119,
         "id": "rayquaza_mega",
         "pokedexNumber": 384,
         "formNumber": 1,
@@ -1884,7 +1949,7 @@
     },
 
     "jirachi": {
-        "index": 116,
+        "index": 120,
         "id": "jirachi",
         "pokedexNumber": 385,
         "name": "Jirachi",
@@ -1898,7 +1963,7 @@
     },
 
     "deoxys": {
-        "index": 117,
+        "index": 121,
         "id": "deoxys",
         "pokedexNumber": 386,
         "name": "Deoxys",
@@ -1914,7 +1979,7 @@
     },
 
     "deoxys_attack": {
-        "index": 118,
+        "index": 122,
         "id": "deoxys_attack",
         "pokedexNumber": 386,
         "formNumber": 1,
@@ -1932,7 +1997,7 @@
     },
 
     "deoxys_defense": {
-        "index": 119,
+        "index": 123,
         "id": "deoxys_defense",
         "pokedexNumber": 386,
         "formNumber": 2,
@@ -1950,7 +2015,7 @@
     },
 
     "deoxys_speed": {
-        "index": 120,
+        "index": 124,
         "id": "deoxys_speed",
         "pokedexNumber": 386,
         "formNumber": 3,
@@ -1968,7 +2033,7 @@
     },
 
     "turtwig": {
-        "index": 121,
+        "index": 125,
         "id": "turtwig",
         "pokedexNumber": 387,
         "name": "Turtwig",
@@ -1983,7 +2048,7 @@
     },
 
     "grotle": {
-        "index": 122,
+        "index": 126,
         "id": "grotle",
         "pokedexNumber": 388,
         "name": "Grotle",
@@ -1998,7 +2063,7 @@
     },
 
     "torterra": {
-        "index": 123,
+        "index": 127,
         "id": "torterra",
         "pokedexNumber": 389,
         "name": "Torterra",
@@ -2012,7 +2077,7 @@
     },
 
     "chimchar": {
-        "index": 124,
+        "index": 128,
         "id": "chimchar",
         "pokedexNumber": 390,
         "name": "Chimchar",
@@ -2027,7 +2092,7 @@
     },
 
     "monferno": {
-        "index": 125,
+        "index": 129,
         "id": "monferno",
         "pokedexNumber": 391,
         "name": "Monferno",
@@ -2042,7 +2107,7 @@
     },
 
     "infernape": {
-        "index": 126,
+        "index": 130,
         "id": "infernape",
         "pokedexNumber": 392,
         "name": "Infernape",
@@ -2056,7 +2121,7 @@
     },
 
     "piplup": {
-        "index": 127,
+        "index": 131,
         "id": "piplup",
         "pokedexNumber": 393,
         "name": "Piplup",
@@ -2071,7 +2136,7 @@
     },
 
     "prinplup": {
-        "index": 128,
+        "index": 132,
         "id": "prinplup",
         "pokedexNumber": 394,
         "name": "Prinplup",
@@ -2086,7 +2151,7 @@
     },
 
     "empoleon": {
-        "index": 129,
+        "index": 133,
         "id": "empoleon",
         "pokedexNumber": 395,
         "name": "Empoleon",
@@ -2100,7 +2165,7 @@
     },
 
     "pachirisu": {
-        "index": 130,
+        "index": 134,
         "id": "pachirisu",
         "pokedexNumber": 417,
         "name": "Pachirisu",
@@ -2114,7 +2179,7 @@
     },
 
     "gible": {
-        "index": 131,
+        "index": 135,
         "id": "gible",
         "pokedexNumber": 443,
         "name": "Gible",
@@ -2129,7 +2194,7 @@
     },
 
     "gabite": {
-        "index": 132,
+        "index": 136,
         "id": "gabite",
         "pokedexNumber": 444,
         "name": "Gabite",
@@ -2144,7 +2209,7 @@
     },
 
     "garchomp": {
-        "index": 133,
+        "index": 137,
         "id": "garchomp",
         "pokedexNumber": 445,
         "name": "Garchomp",
@@ -2159,7 +2224,7 @@
     },
 
     "garchomp_mega": {
-        "index": 134,
+        "index": 138,
         "id": "garchomp_mega",
         "pokedexNumber": 445,
         "formNumber": 1,
@@ -2179,7 +2244,7 @@
     },
 
     "garchomp_mega_z": {
-        "index": 135,
+        "index": 139,
         "id": "garchomp_mega_z",
         "pokedexNumber": 445,
         "formNumber": 2,
@@ -2199,7 +2264,7 @@
     },
 
     "riolu": {
-        "index": 136,
+        "index": 140,
         "id": "riolu",
         "pokedexNumber": 447,
         "name": "Riolu",
@@ -2214,7 +2279,7 @@
     },
 
     "lucario": {
-        "index": 137,
+        "index": 141,
         "id": "lucario",
         "pokedexNumber": 448,
         "name": "Lucario",
@@ -2229,7 +2294,7 @@
     },
 
     "lucario_mega": {
-        "index": 138,
+        "index": 142,
         "id": "lucario_mega",
         "pokedexNumber": 448,
         "formNumber": 1,
@@ -2249,7 +2314,7 @@
     },
 
     "lucario_mega_z": {
-        "index": 139,
+        "index": 143,
         "id": "lucario_mega_z",
         "pokedexNumber": 448,
         "formNumber": 2,
@@ -2269,7 +2334,7 @@
     },
 
     "snover": {
-        "index": 140,
+        "index": 144,
         "id": "snover",
         "pokedexNumber": 459,
         "name": "Snover",
@@ -2284,7 +2349,7 @@
     },
 
     "abomasnow": {
-        "index": 141,
+        "index": 145,
         "id": "abomasnow",
         "pokedexNumber": 460,
         "name": "Abomasnow",
@@ -2299,7 +2364,7 @@
     },
 
     "abomasnow_mega": {
-        "index": 142,
+        "index": 146,
         "id": "abomasnow_mega",
         "pokedexNumber": 460,
         "formNumber": 1,
@@ -2319,7 +2384,7 @@
     },
 
     "togekiss": {
-        "index": 143,
+        "index": 147,
         "id": "togekiss",
         "pokedexNumber": 468,
         "name": "Togekiss",
@@ -2333,7 +2398,7 @@
     },
 
     "leafeon": {
-        "index": 144,
+        "index": 148,
         "id": "leafeon",
         "pokedexNumber": 470,
         "name": "Leafeon",
@@ -2347,7 +2412,7 @@
     },
 
     "glaceon": {
-        "index": 145,
+        "index": 149,
         "id": "glaceon",
         "pokedexNumber": 471,
         "name": "Glaceon",
@@ -2361,7 +2426,7 @@
     },
 
     "uxie": {
-        "index": 146,
+        "index": 150,
         "id": "uxie",
         "pokedexNumber": 480,
         "name": "Uxie",
@@ -2377,7 +2442,7 @@
     },
 
     "uxie_bralia": {
-        "index": 147,
+        "index": 151,
         "id": "uxie_bralia",
         "pokedexNumber": 480,
         "formNumber": 1,
@@ -2395,7 +2460,7 @@
     },
 
     "mesprit": {
-        "index": 148,
+        "index": 152,
         "id": "mesprit",
         "pokedexNumber": 481,
         "name": "Mesprit",
@@ -2411,7 +2476,7 @@
     },
 
     "mesprit_bralia": {
-        "index": 149,
+        "index": 153,
         "id": "mesprit_bralia",
         "pokedexNumber": 481,
         "formNumber": 1,
@@ -2429,7 +2494,7 @@
     },
 
     "azelf": {
-        "index": 150,
+        "index": 154,
         "id": "azelf",
         "pokedexNumber": 482,
         "name": "Azelf",
@@ -2445,7 +2510,7 @@
     },
 
     "azelf_bralia": {
-        "index": 151,
+        "index": 155,
         "id": "azelf_bralia",
         "pokedexNumber": 482,
         "formNumber": 1,
@@ -2463,7 +2528,7 @@
     },
 
     "dialga": {
-        "index": 152,
+        "index": 156,
         "id": "dialga",
         "pokedexNumber": 483,
         "name": "Dialga",
@@ -2479,7 +2544,7 @@
     },
 
     "dialga_origin": {
-        "index": 153,
+        "index": 157,
         "id": "dialga_origin",
         "pokedexNumber": 483,
         "formNumber": 1,
@@ -2498,7 +2563,7 @@
     },
 
     "palkia": {
-        "index": 154,
+        "index": 158,
         "id": "palkia",
         "pokedexNumber": 484,
         "name": "Palkia",
@@ -2514,7 +2579,7 @@
     },
 
     "palkia_origin": {
-        "index": 155,
+        "index": 159,
         "id": "palkia_origin",
         "pokedexNumber": 484,
         "formNumber": 1,
@@ -2533,7 +2598,7 @@
     },
 
     "heatran": {
-        "index": 156,
+        "index": 160,
         "id": "heatran",
         "pokedexNumber": 485,
         "name": "Heatran",
@@ -2548,7 +2613,7 @@
     },
 
     "heatran_mega": {
-        "index": 157,
+        "index": 161,
         "id": "heatran_mega",
         "pokedexNumber": 485,
         "formNumber": 1,
@@ -2568,7 +2633,7 @@
     },
 
     "regigigas": {
-        "index": 158,
+        "index": 162,
         "id": "regigigas",
         "pokedexNumber": 486,
         "name": "Regigigas",
@@ -2582,7 +2647,7 @@
     },
 
     "giratina": {
-        "index": 159,
+        "index": 163,
         "id": "giratina",
         "pokedexNumber": 487,
         "name": "Giratina",
@@ -2598,7 +2663,7 @@
     },
 
     "giratina_origin": {
-        "index": 160,
+        "index": 164,
         "id": "giratina_origin",
         "pokedexNumber": 487,
         "formNumber": 1,
@@ -2617,7 +2682,7 @@
     },
 
     "cresselia": {
-        "index": 161,
+        "index": 165,
         "id": "cresselia",
         "pokedexNumber": 488,
         "name": "Cresselia",
@@ -2631,7 +2696,7 @@
     },
 
     "phione": {
-        "index": 162,
+        "index": 166,
         "id": "phione",
         "pokedexNumber": 489,
         "name": "Phione",
@@ -2645,7 +2710,7 @@
     },
 
     "manaphy": {
-        "index": 163,
+        "index": 167,
         "id": "manaphy",
         "pokedexNumber": 490,
         "name": "Manaphy",
@@ -2659,7 +2724,7 @@
     },
 
     "darkrai": {
-        "index": 164,
+        "index": 168,
         "id": "darkrai",
         "pokedexNumber": 491,
         "name": "Darkrai",
@@ -2673,7 +2738,7 @@
     },
 
     "shaymin": {
-        "index": 165,
+        "index": 169,
         "id": "shaymin",
         "pokedexNumber": 492,
         "name": "Shaymin",
@@ -2689,7 +2754,7 @@
     },
 
     "shaymin_sky": {
-        "index": 166,
+        "index": 170,
         "id": "shaymin_sky",
         "pokedexNumber": 492,
         "formNumber": 1,
@@ -2707,7 +2772,7 @@
     },
 
     "arceus": {
-        "index": 167,
+        "index": 171,
         "id": "arceus",
         "pokedexNumber": 493,
         "name": "Arceus",
@@ -2728,7 +2793,7 @@
     },
 
     "arceus_fighting": {
-        "index": 168,
+        "index": 172,
         "id": "arceus_fighting",
         "pokedexNumber": 493,
         "formNumber": 1,
@@ -2752,7 +2817,7 @@
     },
 
     "arceus_flying": {
-        "index": 169,
+        "index": 173,
         "id": "arceus_flying",
         "pokedexNumber": 493,
         "formNumber": 2,
@@ -2776,7 +2841,7 @@
     },
 
     "arceus_poison": {
-        "index": 170,
+        "index": 174,
         "id": "arceus_poison",
         "pokedexNumber": 493,
         "formNumber": 3,
@@ -2800,7 +2865,7 @@
     },
 
     "arceus_ground": {
-        "index": 171,
+        "index": 175,
         "id": "arceus_ground",
         "pokedexNumber": 493,
         "formNumber": 4,
@@ -2824,7 +2889,7 @@
     },
 
     "arceus_rock": {
-        "index": 172,
+        "index": 176,
         "id": "arceus_rock",
         "pokedexNumber": 493,
         "formNumber": 5,
@@ -2848,7 +2913,7 @@
     },
 
     "arceus_bug": {
-        "index": 173,
+        "index": 177,
         "id": "arceus_bug",
         "pokedexNumber": 493,
         "formNumber": 6,
@@ -2872,7 +2937,7 @@
     },
 
     "arceus_ghost": {
-        "index": 174,
+        "index": 178,
         "id": "arceus_ghost",
         "pokedexNumber": 493,
         "formNumber": 7,
@@ -2896,7 +2961,7 @@
     },
 
     "arceus_steel": {
-        "index": 175,
+        "index": 179,
         "id": "arceus_steel",
         "pokedexNumber": 493,
         "formNumber": 8,
@@ -2920,7 +2985,7 @@
     },
 
     "arceus_fire": {
-        "index": 176,
+        "index": 180,
         "id": "arceus_fire",
         "pokedexNumber": 493,
         "formNumber": 9,
@@ -2944,7 +3009,7 @@
     },
 
     "arceus_water": {
-        "index": 177,
+        "index": 181,
         "id": "arceus_water",
         "pokedexNumber": 493,
         "formNumber": 10,
@@ -2968,7 +3033,7 @@
     },
 
     "arceus_grass": {
-        "index": 178,
+        "index": 182,
         "id": "arceus_grass",
         "pokedexNumber": 493,
         "formNumber": 11,
@@ -2992,7 +3057,7 @@
     },
 
     "arceus_electric": {
-        "index": 179,
+        "index": 183,
         "id": "arceus_electric",
         "pokedexNumber": 493,
         "formNumber": 12,
@@ -3016,7 +3081,7 @@
     },
 
     "arceus_psychic": {
-        "index": 180,
+        "index": 184,
         "id": "arceus_psychic",
         "pokedexNumber": 493,
         "formNumber": 13,
@@ -3040,7 +3105,7 @@
     },
 
     "arceus_ice": {
-        "index": 181,
+        "index": 185,
         "id": "arceus_ice",
         "pokedexNumber": 493,
         "formNumber": 14,
@@ -3064,7 +3129,7 @@
     },
 
     "arceus_dragon": {
-        "index": 182,
+        "index": 186,
         "id": "arceus_dragon",
         "pokedexNumber": 493,
         "formNumber": 15,
@@ -3088,7 +3153,7 @@
     },
 
     "arceus_dark": {
-        "index": 183,
+        "index": 187,
         "id": "arceus_dark",
         "pokedexNumber": 493,
         "formNumber": 16,
@@ -3112,7 +3177,7 @@
     },
 
     "arceus_fairy": {
-        "index": 184,
+        "index": 188,
         "id": "arceus_fairy",
         "pokedexNumber": 493,
         "formNumber": 17,
@@ -3136,7 +3201,7 @@
     },
 
     "victini": {
-        "index": 185,
+        "index": 189,
         "id": "victini",
         "pokedexNumber": 494,
         "name": "Victini",
@@ -3150,7 +3215,7 @@
     },
 
     "snivy": {
-        "index": 186,
+        "index": 190,
         "id": "snivy",
         "pokedexNumber": 495,
         "name": "Snivy",
@@ -3165,7 +3230,7 @@
     },
 
     "servine": {
-        "index": 187,
+        "index": 191,
         "id": "servine",
         "pokedexNumber": 496,
         "name": "Servine",
@@ -3180,7 +3245,7 @@
     },
 
     "serperior": {
-        "index": 188,
+        "index": 192,
         "id": "serperior",
         "pokedexNumber": 497,
         "name": "Serperior",
@@ -3194,7 +3259,7 @@
     },
 
     "tepig": {
-        "index": 189,
+        "index": 193,
         "id": "tepig",
         "pokedexNumber": 498,
         "name": "Tepig",
@@ -3209,7 +3274,7 @@
     },
 
     "pignite": {
-        "index": 190,
+        "index": 194,
         "id": "pignite",
         "pokedexNumber": 499,
         "name": "Pignite",
@@ -3224,7 +3289,7 @@
     },
 
     "emboar": {
-        "index": 191,
+        "index": 195,
         "id": "emboar",
         "pokedexNumber": 500,
         "name": "Emboar",
@@ -3239,7 +3304,7 @@
     },
 
     "emboar_mega": {
-        "index": 192,
+        "index": 196,
         "id": "emboar_mega",
         "pokedexNumber": 500,
         "formNumber": 1,
@@ -3259,7 +3324,7 @@
     },
 
     "oshawott": {
-        "index": 193,
+        "index": 197,
         "id": "oshawott",
         "pokedexNumber": 501,
         "name": "Oshawott",
@@ -3274,7 +3339,7 @@
     },
 
     "dewott": {
-        "index": 194,
+        "index": 198,
         "id": "dewott",
         "pokedexNumber": 502,
         "name": "Dewott",
@@ -3289,7 +3354,7 @@
     },
 
     "samurott": {
-        "index": 195,
+        "index": 199,
         "id": "samurott",
         "pokedexNumber": 503,
         "name": "Samurott",
@@ -3305,7 +3370,7 @@
     },
 
     "samurott_hisui": {
-        "index": 196,
+        "index": 200,
         "id": "samurott_hisui",
         "pokedexNumber": 503,
         "formNumber": 1,
@@ -3323,7 +3388,7 @@
     },
 
     "darumaka": {
-        "index": 197,
+        "index": 201,
         "id": "darumaka",
         "pokedexNumber": 554,
         "name": "Darumaka",
@@ -3340,7 +3405,7 @@
     },
 
     "darumaka_galar": {
-        "index": 198,
+        "index": 202,
         "id": "darumaka_galar",
         "pokedexNumber": 554,
         "formNumber": 1,
@@ -3359,7 +3424,7 @@
     },
 
     "darmanitan": {
-        "index": 199,
+        "index": 203,
         "id": "darmanitan",
         "pokedexNumber": 555,
         "name": "Darmanitan",
@@ -3375,7 +3440,7 @@
     },
 
     "darmanitan_zen": {
-        "index": 200,
+        "index": 204,
         "id": "darmanitan_zen",
         "pokedexNumber": 555,
         "formNumber": 1,
@@ -3394,7 +3459,7 @@
     },
 
     "darmanitan_galar": {
-        "index": 201,
+        "index": 205,
         "id": "darmanitan_galar",
         "pokedexNumber": 555,
         "formNumber": 2,
@@ -3412,7 +3477,7 @@
     },
 
     "darmanitan_galar_zen": {
-        "index": 202,
+        "index": 206,
         "id": "darmanitan_galar_zen",
         "pokedexNumber": 555,
         "formNumber": 3,
@@ -3431,7 +3496,7 @@
     },
 
     "zorua": {
-        "index": 203,
+        "index": 207,
         "id": "zorua",
         "pokedexNumber": 570,
         "name": "Zorua",
@@ -3448,7 +3513,7 @@
     },
 
     "zorua_hisui": {
-        "index": 204,
+        "index": 208,
         "id": "zorua_hisui",
         "pokedexNumber": 570,
         "formNumber": 1,
@@ -3467,7 +3532,7 @@
     },
 
     "zoroark": {
-        "index": 205,
+        "index": 209,
         "id": "zoroark",
         "pokedexNumber": 571,
         "name": "Zoroark",
@@ -3483,7 +3548,7 @@
     },
 
     "zoroark_hisui": {
-        "index": 206,
+        "index": 210,
         "id": "zoroark_hisui",
         "pokedexNumber": 571,
         "formNumber": 1,
@@ -3501,7 +3566,7 @@
     },
 
     "emolga": {
-        "index": 207,
+        "index": 211,
         "id": "emolga",
         "pokedexNumber": 587,
         "name": "Emolga",
@@ -3515,7 +3580,7 @@
     },
 
     "deino": {
-        "index": 208,
+        "index": 212,
         "id": "deino",
         "pokedexNumber": 633,
         "name": "Deino",
@@ -3530,7 +3595,7 @@
     },
 
     "zweilous": {
-        "index": 209,
+        "index": 213,
         "id": "zweilous",
         "pokedexNumber": 634,
         "name": "Zweilous",
@@ -3545,7 +3610,7 @@
     },
 
     "hydreigon": {
-        "index": 210,
+        "index": 214,
         "id": "hydreigon",
         "pokedexNumber": 635,
         "name": "Hydreigon",
@@ -3559,7 +3624,7 @@
     },
 
     "cobalion": {
-        "index": 211,
+        "index": 215,
         "id": "cobalion",
         "pokedexNumber": 638,
         "name": "Cobalion",
@@ -3573,7 +3638,7 @@
     },
 
     "terrakion": {
-        "index": 212,
+        "index": 216,
         "id": "terrakion",
         "pokedexNumber": 639,
         "name": "Terrakion",
@@ -3587,7 +3652,7 @@
     },
 
     "virizion": {
-        "index": 213,
+        "index": 217,
         "id": "virizion",
         "pokedexNumber": 640,
         "name": "Virizion",
@@ -3601,7 +3666,7 @@
     },
 
     "tornadus": {
-        "index": 214,
+        "index": 218,
         "id": "tornadus",
         "pokedexNumber": 641,
         "name": "Tornadus",
@@ -3617,7 +3682,7 @@
     },
 
     "tornadus_therian": {
-        "index": 215,
+        "index": 219,
         "id": "tornadus_therian",
         "pokedexNumber": 641,
         "formNumber": 1,
@@ -3635,7 +3700,7 @@
     },
 
     "thundurus": {
-        "index": 216,
+        "index": 220,
         "id": "thundurus",
         "pokedexNumber": 642,
         "name": "Thundurus",
@@ -3651,7 +3716,7 @@
     },
 
     "thundurus_therian": {
-        "index": 217,
+        "index": 221,
         "id": "thundurus_therian",
         "pokedexNumber": 642,
         "formNumber": 1,
@@ -3669,7 +3734,7 @@
     },
 
     "reshiram": {
-        "index": 218,
+        "index": 222,
         "id": "reshiram",
         "pokedexNumber": 643,
         "name": "Reshiram",
@@ -3683,7 +3748,7 @@
     },
 
     "zekrom": {
-        "index": 219,
+        "index": 223,
         "id": "zekrom",
         "pokedexNumber": 644,
         "name": "Zekrom",
@@ -3697,7 +3762,7 @@
     },
 
     "landorus": {
-        "index": 220,
+        "index": 224,
         "id": "landorus",
         "pokedexNumber": 645,
         "name": "Landorus",
@@ -3713,7 +3778,7 @@
     },
 
     "landorus_therian": {
-        "index": 221,
+        "index": 225,
         "id": "landorus_therian",
         "pokedexNumber": 645,
         "formNumber": 1,
@@ -3731,7 +3796,7 @@
     },
 
     "kyurem": {
-        "index": 222,
+        "index": 226,
         "id": "kyurem",
         "pokedexNumber": 646,
         "name": "Kyurem",
@@ -3747,7 +3812,7 @@
     },
 
     "kyurem_white": {
-        "index": 223,
+        "index": 227,
         "id": "kyurem_white",
         "pokedexNumber": 646,
         "formNumber": 1,
@@ -3765,7 +3830,7 @@
     },
 
     "kyurem_black": {
-        "index": 224,
+        "index": 228,
         "id": "kyurem_black",
         "pokedexNumber": 646,
         "formNumber": 2,
@@ -3783,7 +3848,7 @@
     },
 
     "keldeo": {
-        "index": 225,
+        "index": 229,
         "id": "keldeo",
         "pokedexNumber": 647,
         "name": "Keldeo",
@@ -3799,7 +3864,7 @@
     },
 
     "keldeo_resolute": {
-        "index": 226,
+        "index": 230,
         "id": "keldeo_resolute",
         "pokedexNumber": 647,
         "formNumber": 1,
@@ -3818,7 +3883,7 @@
     },
 
     "meloetta": {
-        "index": 227,
+        "index": 231,
         "id": "meloetta",
         "pokedexNumber": 648,
         "name": "Meloetta",
@@ -3834,7 +3899,7 @@
     },
 
     "meloetta_pirouette": {
-        "index": 228,
+        "index": 232,
         "id": "meloetta_pirouette",
         "pokedexNumber": 648,
         "formNumber": 1,
@@ -3853,7 +3918,7 @@
     },
 
     "genesect": {
-        "index": 229,
+        "index": 233,
         "id": "genesect",
         "pokedexNumber": 649,
         "name": "Genesect",
@@ -3869,7 +3934,7 @@
     },
 
     "genesect_douse": {
-        "index": 230,
+        "index": 234,
         "id": "genesect_douse",
         "pokedexNumber": 649,
         "formNumber": 1,
@@ -3888,7 +3953,7 @@
     },
 
     "genesect_shock": {
-        "index": 231,
+        "index": 235,
         "id": "genesect_shock",
         "pokedexNumber": 649,
         "formNumber": 2,
@@ -3907,7 +3972,7 @@
     },
 
     "genesect_burn": {
-        "index": 232,
+        "index": 236,
         "id": "genesect_burn",
         "pokedexNumber": 649,
         "formNumber": 3,
@@ -3926,7 +3991,7 @@
     },
 
     "genesect_chill": {
-        "index": 233,
+        "index": 237,
         "id": "genesect_chill",
         "pokedexNumber": 649,
         "formNumber": 4,
@@ -3945,7 +4010,7 @@
     },
 
     "chespin": {
-        "index": 234,
+        "index": 238,
         "id": "chespin",
         "pokedexNumber": 650,
         "name": "Chespin",
@@ -3960,7 +4025,7 @@
     },
 
     "quilladin": {
-        "index": 235,
+        "index": 239,
         "id": "quilladin",
         "pokedexNumber": 651,
         "name": "Quilladin",
@@ -3975,7 +4040,7 @@
     },
 
     "chesnaught": {
-        "index": 236,
+        "index": 240,
         "id": "chesnaught",
         "pokedexNumber": 652,
         "name": "Chesnaught",
@@ -3990,7 +4055,7 @@
     },
 
     "chesnaught_mega": {
-        "index": 237,
+        "index": 241,
         "id": "chesnaught_mega",
         "pokedexNumber": 652,
         "formNumber": 1,
@@ -4010,7 +4075,7 @@
     },
 
     "fennekin": {
-        "index": 238,
+        "index": 242,
         "id": "fennekin",
         "pokedexNumber": 653,
         "name": "Fennekin",
@@ -4025,7 +4090,7 @@
     },
 
     "braixen": {
-        "index": 239,
+        "index": 243,
         "id": "braixen",
         "pokedexNumber": 654,
         "name": "Braixen",
@@ -4040,7 +4105,7 @@
     },
 
     "delphox": {
-        "index": 240,
+        "index": 244,
         "id": "delphox",
         "pokedexNumber": 655,
         "name": "Delphox",
@@ -4055,7 +4120,7 @@
     },
 
     "delphox_mega": {
-        "index": 241,
+        "index": 245,
         "id": "delphox_mega",
         "pokedexNumber": 655,
         "formNumber": 1,
@@ -4075,7 +4140,7 @@
     },
 
     "froakie": {
-        "index": 242,
+        "index": 246,
         "id": "froakie",
         "pokedexNumber": 656,
         "name": "Froakie",
@@ -4090,7 +4155,7 @@
     },
 
     "frogadier": {
-        "index": 243,
+        "index": 247,
         "id": "frogadier",
         "pokedexNumber": 657,
         "name": "Frogadier",
@@ -4105,7 +4170,7 @@
     },
 
     "greninja": {
-        "index": 244,
+        "index": 248,
         "id": "greninja",
         "pokedexNumber": 658,
         "name": "Greninja",
@@ -4120,7 +4185,7 @@
     },
 
     "greninja_mega": {
-        "index": 245,
+        "index": 249,
         "id": "greninja_mega",
         "pokedexNumber": 658,
         "formNumber": 1,
@@ -4140,7 +4205,7 @@
     },
 
     "honedge": {
-        "index": 246,
+        "index": 250,
         "id": "honedge",
         "pokedexNumber": 679,
         "name": "Honedge",
@@ -4155,7 +4220,7 @@
     },
 
     "doublade": {
-        "index": 247,
+        "index": 251,
         "id": "doublade",
         "pokedexNumber": 680,
         "name": "Doublade",
@@ -4170,7 +4235,7 @@
     },
 
     "aegislash": {
-        "index": 248,
+        "index": 252,
         "id": "aegislash",
         "pokedexNumber": 681,
         "name": "Aegislash",
@@ -4186,7 +4251,7 @@
     },
 
     "aegislash_blade": {
-        "index": 249,
+        "index": 253,
         "id": "aegislash_blade",
         "pokedexNumber": 681,
         "formNumber": 1,
@@ -4206,7 +4271,7 @@
     },
 
     "sylveon": {
-        "index": 250,
+        "index": 254,
         "id": "sylveon",
         "pokedexNumber": 700,
         "name": "Sylveon",
@@ -4220,7 +4285,7 @@
     },
 
     "hawlucha": {
-        "index": 251,
+        "index": 255,
         "id": "hawlucha",
         "pokedexNumber": 701,
         "name": "Hawlucha",
@@ -4235,7 +4300,7 @@
     },
 
     "hawlucha_mega": {
-        "index": 252,
+        "index": 256,
         "id": "hawlucha_mega",
         "pokedexNumber": 701,
         "formNumber": 1,
@@ -4255,7 +4320,7 @@
     },
 
     "dedenne": {
-        "index": 253,
+        "index": 257,
         "id": "dedenne",
         "pokedexNumber": 702,
         "name": "Dedenne",
@@ -4269,7 +4334,7 @@
     },
 
     "goomy": {
-        "index": 254,
+        "index": 258,
         "id": "goomy",
         "pokedexNumber": 704,
         "name": "Goomy",
@@ -4284,7 +4349,7 @@
     },
 
     "sliggoo": {
-        "index": 255,
+        "index": 259,
         "id": "sliggoo",
         "pokedexNumber": 705,
         "name": "Sliggoo",
@@ -4301,7 +4366,7 @@
     },
 
     "sliggoo_hisui": {
-        "index": 256,
+        "index": 260,
         "id": "sliggoo_hisui",
         "pokedexNumber": 705,
         "formNumber": 1,
@@ -4320,7 +4385,7 @@
     },
 
     "goodra": {
-        "index": 257,
+        "index": 261,
         "id": "goodra",
         "pokedexNumber": 706,
         "name": "Goodra",
@@ -4336,7 +4401,7 @@
     },
 
     "goodra_hisui": {
-        "index": 258,
+        "index": 262,
         "id": "goodra_hisui",
         "pokedexNumber": 706,
         "formNumber": 1,
@@ -4354,7 +4419,7 @@
     },
 
     "xerneas": {
-        "index": 259,
+        "index": 263,
         "id": "xerneas",
         "pokedexNumber": 716,
         "name": "Xerneas",
@@ -4368,7 +4433,7 @@
     },
 
     "yveltal": {
-        "index": 260,
+        "index": 264,
         "id": "yveltal",
         "pokedexNumber": 717,
         "name": "Yveltal",
@@ -4382,7 +4447,7 @@
     },
 
     "zygarde": {
-        "index": 261,
+        "index": 265,
         "id": "zygarde",
         "pokedexNumber": 718,
         "name": "Zygarde",
@@ -4398,7 +4463,7 @@
     },
 
     "zygarde_10": {
-        "index": 262,
+        "index": 266,
         "id": "zygarde_10",
         "pokedexNumber": 718,
         "formNumber": 1,
@@ -4416,7 +4481,7 @@
     },
 
     "zygarde_complete": {
-        "index": 263,
+        "index": 267,
         "id": "zygarde_complete",
         "pokedexNumber": 718,
         "formNumber": 2,
@@ -4435,7 +4500,7 @@
     },
 
     "diancie": {
-        "index": 264,
+        "index": 268,
         "id": "diancie",
         "pokedexNumber": 719,
         "name": "Diancie",
@@ -4450,7 +4515,7 @@
     },
 
     "diancie_mega": {
-        "index": 265,
+        "index": 269,
         "id": "diancie_mega",
         "pokedexNumber": 719,
         "formNumber": 1,
@@ -4470,7 +4535,7 @@
     },
 
     "hoopa": {
-        "index": 266,
+        "index": 270,
         "id": "hoopa",
         "pokedexNumber": 720,
         "name": "Hoopa",
@@ -4486,7 +4551,7 @@
     },
 
     "hoopa_unbound": {
-        "index": 267,
+        "index": 271,
         "id": "hoopa_unbound",
         "pokedexNumber": 720,
         "formNumber": 1,
@@ -4504,7 +4569,7 @@
     },
 
     "volcanion": {
-        "index": 268,
+        "index": 272,
         "id": "volcanion",
         "pokedexNumber": 721,
         "name": "Volcanion",
@@ -4518,7 +4583,7 @@
     },
 
     "rowlet": {
-        "index": 269,
+        "index": 273,
         "id": "rowlet",
         "pokedexNumber": 722,
         "name": "Rowlet",
@@ -4533,7 +4598,7 @@
     },
 
     "dartrix": {
-        "index": 270,
+        "index": 274,
         "id": "dartrix",
         "pokedexNumber": 723,
         "name": "Dartrix",
@@ -4548,7 +4613,7 @@
     },
 
     "decidueye": {
-        "index": 271,
+        "index": 275,
         "id": "decidueye",
         "pokedexNumber": 724,
         "name": "Decidueye",
@@ -4564,7 +4629,7 @@
     },
 
     "decidueye_hisui": {
-        "index": 272,
+        "index": 276,
         "id": "decidueye_hisui",
         "pokedexNumber": 724,
         "formNumber": 1,
@@ -4582,7 +4647,7 @@
     },
 
     "litten": {
-        "index": 273,
+        "index": 277,
         "id": "litten",
         "pokedexNumber": 725,
         "name": "Litten",
@@ -4597,7 +4662,7 @@
     },
 
     "torracat": {
-        "index": 274,
+        "index": 278,
         "id": "torracat",
         "pokedexNumber": 726,
         "name": "Torracat",
@@ -4612,7 +4677,7 @@
     },
 
     "incineroar": {
-        "index": 275,
+        "index": 279,
         "id": "incineroar",
         "pokedexNumber": 727,
         "name": "Incineroar",
@@ -4626,7 +4691,7 @@
     },
 
     "popplio": {
-        "index": 276,
+        "index": 280,
         "id": "popplio",
         "pokedexNumber": 728,
         "name": "Popplio",
@@ -4641,7 +4706,7 @@
     },
 
     "brionne": {
-        "index": 277,
+        "index": 281,
         "id": "brionne",
         "pokedexNumber": 729,
         "name": "Brionne",
@@ -4656,7 +4721,7 @@
     },
 
     "primarina": {
-        "index": 278,
+        "index": 282,
         "id": "primarina",
         "pokedexNumber": 730,
         "name": "Primarina",
@@ -4670,7 +4735,7 @@
     },
 
     "grubbin": {
-        "index": 279,
+        "index": 283,
         "id": "grubbin",
         "pokedexNumber": 736,
         "name": "Grubbin",
@@ -4685,7 +4750,7 @@
     },
 
     "charjabug": {
-        "index": 280,
+        "index": 284,
         "id": "charjabug",
         "pokedexNumber": 737,
         "name": "Charjabug",
@@ -4700,7 +4765,7 @@
     },
 
     "vikavolt": {
-        "index": 281,
+        "index": 285,
         "id": "vikavolt",
         "pokedexNumber": 738,
         "name": "Vikavolt",
@@ -4714,7 +4779,7 @@
     },
 
     "oricorio": {
-        "index": 282,
+        "index": 286,
         "id": "oricorio",
         "pokedexNumber": 741,
         "name": "Oricorio",
@@ -4730,7 +4795,7 @@
     },
 
     "oricorio_pom_pom": {
-        "index": 283,
+        "index": 287,
         "id": "oricorio_pom_pom",
         "pokedexNumber": 741,
         "formNumber": 1,
@@ -4748,7 +4813,7 @@
     },
 
     "oricorio_pau": {
-        "index": 284,
+        "index": 288,
         "id": "oricorio_pau",
         "pokedexNumber": 741,
         "formNumber": 2,
@@ -4766,7 +4831,7 @@
     },
 
     "oricorio_sensu": {
-        "index": 285,
+        "index": 289,
         "id": "oricorio_sensu",
         "pokedexNumber": 741,
         "formNumber": 3,
@@ -4784,7 +4849,7 @@
     },
 
     "type_null": {
-        "index": 286,
+        "index": 290,
         "id": "type_null",
         "pokedexNumber": 772,
         "name": "Type: Null",
@@ -4799,7 +4864,7 @@
     },
 
     "silvally": {
-        "index": 287,
+        "index": 291,
         "id": "silvally",
         "pokedexNumber": 773,
         "name": "Silvally",
@@ -4820,7 +4885,7 @@
     },
 
     "silvally_fighting": {
-        "index": 288,
+        "index": 292,
         "id": "silvally_fighting",
         "pokedexNumber": 773,
         "formNumber": 1,
@@ -4844,7 +4909,7 @@
     },
 
     "silvally_flying": {
-        "index": 289,
+        "index": 293,
         "id": "silvally_flying",
         "pokedexNumber": 773,
         "formNumber": 2,
@@ -4868,7 +4933,7 @@
     },
 
     "silvally_poison": {
-        "index": 290,
+        "index": 294,
         "id": "silvally_poison",
         "pokedexNumber": 773,
         "formNumber": 3,
@@ -4892,7 +4957,7 @@
     },
 
     "silvally_ground": {
-        "index": 291,
+        "index": 295,
         "id": "silvally_ground",
         "pokedexNumber": 773,
         "formNumber": 4,
@@ -4916,7 +4981,7 @@
     },
 
     "silvally_rock": {
-        "index": 292,
+        "index": 296,
         "id": "silvally_rock",
         "pokedexNumber": 773,
         "formNumber": 5,
@@ -4940,7 +5005,7 @@
     },
 
     "silvally_bug": {
-        "index": 293,
+        "index": 297,
         "id": "silvally_bug",
         "pokedexNumber": 773,
         "formNumber": 6,
@@ -4964,7 +5029,7 @@
     },
 
     "silvally_ghost": {
-        "index": 294,
+        "index": 298,
         "id": "silvally_ghost",
         "pokedexNumber": 773,
         "formNumber": 7,
@@ -4988,7 +5053,7 @@
     },
 
     "silvally_steel": {
-        "index": 295,
+        "index": 299,
         "id": "silvally_steel",
         "pokedexNumber": 773,
         "formNumber": 8,
@@ -5012,7 +5077,7 @@
     },
 
     "silvally_fire": {
-        "index": 296,
+        "index": 300,
         "id": "silvally_fire",
         "pokedexNumber": 773,
         "formNumber": 9,
@@ -5036,7 +5101,7 @@
     },
 
     "silvally_water": {
-        "index": 297,
+        "index": 301,
         "id": "silvally_water",
         "pokedexNumber": 773,
         "formNumber": 10,
@@ -5060,7 +5125,7 @@
     },
 
     "silvally_grass": {
-        "index": 298,
+        "index": 302,
         "id": "silvally_grass",
         "pokedexNumber": 773,
         "formNumber": 11,
@@ -5084,7 +5149,7 @@
     },
 
     "silvally_electric": {
-        "index": 299,
+        "index": 303,
         "id": "silvally_electric",
         "pokedexNumber": 773,
         "formNumber": 12,
@@ -5108,7 +5173,7 @@
     },
 
     "silvally_psychic": {
-        "index": 300,
+        "index": 304,
         "id": "silvally_psychic",
         "pokedexNumber": 773,
         "formNumber": 13,
@@ -5132,7 +5197,7 @@
     },
 
     "silvally_ice": {
-        "index": 301,
+        "index": 305,
         "id": "silvally_ice",
         "pokedexNumber": 773,
         "formNumber": 14,
@@ -5156,7 +5221,7 @@
     },
 
     "silvally_dragon": {
-        "index": 302,
+        "index": 306,
         "id": "silvally_dragon",
         "pokedexNumber": 773,
         "formNumber": 15,
@@ -5180,7 +5245,7 @@
     },
 
     "silvally_dark": {
-        "index": 303,
+        "index": 307,
         "id": "silvally_dark",
         "pokedexNumber": 773,
         "formNumber": 16,
@@ -5204,7 +5269,7 @@
     },
 
     "silvally_fairy": {
-        "index": 304,
+        "index": 308,
         "id": "silvally_fairy",
         "pokedexNumber": 773,
         "formNumber": 17,
@@ -5228,7 +5293,7 @@
     },
 
     "togedemaru": {
-        "index": 305,
+        "index": 309,
         "id": "togedemaru",
         "pokedexNumber": 777,
         "name": "Togedemaru",
@@ -5242,7 +5307,7 @@
     },
 
     "jangmo_o": {
-        "index": 306,
+        "index": 310,
         "id": "jangmo_o",
         "pokedexNumber": 782,
         "name": "Jangmo-o",
@@ -5257,7 +5322,7 @@
     },
 
     "hakamo_o": {
-        "index": 307,
+        "index": 311,
         "id": "hakamo_o",
         "pokedexNumber": 783,
         "name": "Hakamo-o",
@@ -5272,7 +5337,7 @@
     },
 
     "kommo_o": {
-        "index": 308,
+        "index": 312,
         "id": "kommo_o",
         "pokedexNumber": 784,
         "name": "Kommo-o",
@@ -5286,7 +5351,7 @@
     },
 
     "tapu_koko": {
-        "index": 309,
+        "index": 313,
         "id": "tapu_koko",
         "pokedexNumber": 785,
         "name": "Tapu Koko",
@@ -5300,7 +5365,7 @@
     },
 
     "tapu_lele": {
-        "index": 310,
+        "index": 314,
         "id": "tapu_lele",
         "pokedexNumber": 786,
         "name": "Tapu Lele",
@@ -5314,7 +5379,7 @@
     },
 
     "tapu_bulu": {
-        "index": 311,
+        "index": 315,
         "id": "tapu_bulu",
         "pokedexNumber": 787,
         "name": "Tapu Bulu",
@@ -5328,7 +5393,7 @@
     },
 
     "tapu_fini": {
-        "index": 312,
+        "index": 316,
         "id": "tapu_fini",
         "pokedexNumber": 788,
         "name": "Tapu Fini",
@@ -5342,7 +5407,7 @@
     },
 
     "cosmog": {
-        "index": 313,
+        "index": 317,
         "id": "cosmog",
         "pokedexNumber": 789,
         "name": "Cosmog",
@@ -5357,7 +5422,7 @@
     },
 
     "cosmoem": {
-        "index": 314,
+        "index": 318,
         "id": "cosmoem",
         "pokedexNumber": 790,
         "name": "Cosmoem",
@@ -5372,7 +5437,7 @@
     },
 
     "solgaleo": {
-        "index": 315,
+        "index": 319,
         "id": "solgaleo",
         "pokedexNumber": 791,
         "name": "Solgaleo",
@@ -5386,7 +5451,7 @@
     },
 
     "lunala": {
-        "index": 316,
+        "index": 320,
         "id": "lunala",
         "pokedexNumber": 792,
         "name": "Lunala",
@@ -5400,7 +5465,7 @@
     },
 
     "necrozma": {
-        "index": 317,
+        "index": 321,
         "id": "necrozma",
         "pokedexNumber": 800,
         "name": "Necrozma",
@@ -5416,7 +5481,7 @@
     },
 
     "necrozma_dusk_mane": {
-        "index": 318,
+        "index": 322,
         "id": "necrozma_dusk_mane",
         "pokedexNumber": 800,
         "formNumber": 1,
@@ -5434,7 +5499,7 @@
     },
 
     "necrozma_dawn_wings": {
-        "index": 319,
+        "index": 323,
         "id": "necrozma_dawn_wings",
         "pokedexNumber": 800,
         "formNumber": 2,
@@ -5452,7 +5517,7 @@
     },
 
     "necrozma_ultra": {
-        "index": 320,
+        "index": 324,
         "id": "necrozma_ultra",
         "pokedexNumber": 800,
         "formNumber": 3,
@@ -5472,7 +5537,7 @@
     },
 
     "magearna": {
-        "index": 321,
+        "index": 325,
         "id": "magearna",
         "pokedexNumber": 801,
         "name": "Magearna",
@@ -5486,7 +5551,7 @@
     },
 
     "marshadow": {
-        "index": 322,
+        "index": 326,
         "id": "marshadow",
         "pokedexNumber": 802,
         "name": "Marshadow",
@@ -5500,7 +5565,7 @@
     },
 
     "zeraora": {
-        "index": 323,
+        "index": 327,
         "id": "zeraora",
         "pokedexNumber": 807,
         "name": "Zeraora",
@@ -5514,7 +5579,7 @@
     },
 
     "meltan": {
-        "index": 324,
+        "index": 328,
         "id": "meltan",
         "pokedexNumber": 808,
         "name": "Meltan",
@@ -5529,7 +5594,7 @@
     },
 
     "melmetal": {
-        "index": 325,
+        "index": 329,
         "id": "melmetal",
         "pokedexNumber": 809,
         "name": "Melmetal",
@@ -5543,7 +5608,7 @@
     },
 
     "grookey": {
-        "index": 326,
+        "index": 330,
         "id": "grookey",
         "pokedexNumber": 810,
         "name": "Grookey",
@@ -5558,7 +5623,7 @@
     },
 
     "thwackey": {
-        "index": 327,
+        "index": 331,
         "id": "thwackey",
         "pokedexNumber": 811,
         "name": "Thwackey",
@@ -5573,7 +5638,7 @@
     },
 
     "rillaboom": {
-        "index": 328,
+        "index": 332,
         "id": "rillaboom",
         "pokedexNumber": 812,
         "name": "Rillaboom",
@@ -5587,7 +5652,7 @@
     },
 
     "scorbunny": {
-        "index": 329,
+        "index": 333,
         "id": "scorbunny",
         "pokedexNumber": 813,
         "name": "Scorbunny",
@@ -5602,7 +5667,7 @@
     },
 
     "raboot": {
-        "index": 330,
+        "index": 334,
         "id": "raboot",
         "pokedexNumber": 814,
         "name": "Raboot",
@@ -5617,7 +5682,7 @@
     },
 
     "cinderace": {
-        "index": 331,
+        "index": 335,
         "id": "cinderace",
         "pokedexNumber": 815,
         "name": "Cinderace",
@@ -5631,7 +5696,7 @@
     },
 
     "sobble": {
-        "index": 332,
+        "index": 336,
         "id": "sobble",
         "pokedexNumber": 816,
         "name": "Sobble",
@@ -5646,7 +5711,7 @@
     },
 
     "drizzile": {
-        "index": 333,
+        "index": 337,
         "id": "drizzile",
         "pokedexNumber": 817,
         "name": "Drizzile",
@@ -5661,7 +5726,7 @@
     },
 
     "inteleon": {
-        "index": 334,
+        "index": 338,
         "id": "inteleon",
         "pokedexNumber": 818,
         "name": "Inteleon",
@@ -5675,7 +5740,7 @@
     },
 
     "applin": {
-        "index": 335,
+        "index": 339,
         "id": "applin",
         "pokedexNumber": 840,
         "name": "Applin",
@@ -5690,7 +5755,7 @@
     },
 
     "flapple": {
-        "index": 336,
+        "index": 340,
         "id": "flapple",
         "pokedexNumber": 841,
         "name": "Flapple",
@@ -5704,7 +5769,7 @@
     },
 
     "appletun": {
-        "index": 337,
+        "index": 341,
         "id": "appletun",
         "pokedexNumber": 842,
         "name": "Appletun",
@@ -5718,7 +5783,7 @@
     },
 
     "indeedee": {
-        "index": 338,
+        "index": 342,
         "id": "indeedee",
         "pokedexNumber": 876,
         "name": "Indeedee",
@@ -5734,7 +5799,7 @@
     },
 
     "indeedee_female": {
-        "index": 339,
+        "index": 343,
         "id": "indeedee_female",
         "pokedexNumber": 876,
         "formNumber": 1,
@@ -5752,7 +5817,7 @@
     },
 
     "morpeko": {
-        "index": 340,
+        "index": 344,
         "id": "morpeko",
         "pokedexNumber": 877,
         "name": "Morpeko",
@@ -5768,7 +5833,7 @@
     },
 
     "morpeko_hangry": {
-        "index": 341,
+        "index": 345,
         "id": "morpeko_hangry",
         "pokedexNumber": 877,
         "formNumber": 1,
@@ -5788,7 +5853,7 @@
     },
 
     "dreepy": {
-        "index": 342,
+        "index": 346,
         "id": "dreepy",
         "pokedexNumber": 885,
         "name": "Dreepy",
@@ -5803,7 +5868,7 @@
     },
 
     "drakloak": {
-        "index": 343,
+        "index": 347,
         "id": "drakloak",
         "pokedexNumber": 886,
         "name": "Drakloak",
@@ -5818,7 +5883,7 @@
     },
 
     "dragapult": {
-        "index": 344,
+        "index": 348,
         "id": "dragapult",
         "pokedexNumber": 887,
         "name": "Dragapult",
@@ -5832,7 +5897,7 @@
     },
 
     "zacian": {
-        "index": 345,
+        "index": 349,
         "id": "zacian",
         "pokedexNumber": 888,
         "name": "Zacian",
@@ -5848,7 +5913,7 @@
     },
 
     "zacian_crowned": {
-        "index": 346,
+        "index": 350,
         "id": "zacian_crowned",
         "pokedexNumber": 888,
         "formNumber": 1,
@@ -5867,7 +5932,7 @@
     },
 
     "zamazenta": {
-        "index": 347,
+        "index": 351,
         "id": "zamazenta",
         "pokedexNumber": 889,
         "name": "Zamazenta",
@@ -5883,7 +5948,7 @@
     },
 
     "zamazenta_crowned": {
-        "index": 348,
+        "index": 352,
         "id": "zamazenta_crowned",
         "pokedexNumber": 889,
         "formNumber": 1,
@@ -5902,7 +5967,7 @@
     },
 
     "eternatus": {
-        "index": 349,
+        "index": 353,
         "id": "eternatus",
         "pokedexNumber": 890,
         "name": "Eternatus",
@@ -5918,7 +5983,7 @@
     },
 
     "eternatus_eternamax": {
-        "index": 350,
+        "index": 354,
         "id": "eternatus_eternamax",
         "pokedexNumber": 890,
         "formNumber": 1,
@@ -5939,7 +6004,7 @@
     },
 
     "kubfu": {
-        "index": 351,
+        "index": 355,
         "id": "kubfu",
         "pokedexNumber": 891,
         "name": "Kubfu",
@@ -5954,7 +6019,7 @@
     },
 
     "urshifu": {
-        "index": 352,
+        "index": 356,
         "id": "urshifu",
         "pokedexNumber": 892,
         "name": "Urshifu",
@@ -5970,7 +6035,7 @@
     },
 
     "urshifu_rapid": {
-        "index": 353,
+        "index": 357,
         "id": "urshifu_rapid",
         "pokedexNumber": 892,
         "formNumber": 1,
@@ -5988,7 +6053,7 @@
     },
 
     "zarude": {
-        "index": 354,
+        "index": 358,
         "id": "zarude",
         "pokedexNumber": 893,
         "name": "Zarude",
@@ -6002,7 +6067,7 @@
     },
 
     "regieleki": {
-        "index": 355,
+        "index": 359,
         "id": "regieleki",
         "pokedexNumber": 894,
         "name": "Regieleki",
@@ -6016,7 +6081,7 @@
     },
 
     "regidrago": {
-        "index": 356,
+        "index": 360,
         "id": "regidrago",
         "pokedexNumber": 895,
         "name": "Regidrago",
@@ -6030,7 +6095,7 @@
     },
 
     "glastrier": {
-        "index": 357,
+        "index": 361,
         "id": "glastrier",
         "pokedexNumber": 896,
         "name": "Glastrier",
@@ -6044,7 +6109,7 @@
     },
 
     "spectrier": {
-        "index": 358,
+        "index": 362,
         "id": "spectrier",
         "pokedexNumber": 897,
         "name": "Spectrier",
@@ -6058,7 +6123,7 @@
     },
 
     "calyrex": {
-        "index": 359,
+        "index": 363,
         "id": "calyrex",
         "pokedexNumber": 898,
         "name": "Calyrex",
@@ -6074,7 +6139,7 @@
     },
 
     "calyrex_ice": {
-        "index": 360,
+        "index": 364,
         "id": "calyrex_ice",
         "pokedexNumber": 898,
         "formNumber": 1,
@@ -6092,7 +6157,7 @@
     },
 
     "calyrex_shadow": {
-        "index": 361,
+        "index": 365,
         "id": "calyrex_shadow",
         "pokedexNumber": 898,
         "formNumber": 2,
@@ -6110,7 +6175,7 @@
     },
 
     "enamorus": {
-        "index": 362,
+        "index": 366,
         "id": "enamorus",
         "pokedexNumber": 905,
         "name": "Enamorus",
@@ -6126,7 +6191,7 @@
     },
 
     "enamorus_therian": {
-        "index": 363,
+        "index": 367,
         "id": "enamorus_therian",
         "pokedexNumber": 905,
         "formNumber": 1,
@@ -6144,7 +6209,7 @@
     },
 
     "sprigatito": {
-        "index": 364,
+        "index": 368,
         "id": "sprigatito",
         "pokedexNumber": 906,
         "name": "Sprigatito",
@@ -6159,7 +6224,7 @@
     },
 
     "floragato": {
-        "index": 365,
+        "index": 369,
         "id": "floragato",
         "pokedexNumber": 907,
         "name": "Floragato",
@@ -6174,7 +6239,7 @@
     },
 
     "meowscarada": {
-        "index": 366,
+        "index": 370,
         "id": "meowscarada",
         "pokedexNumber": 908,
         "name": "Meowscarada",
@@ -6188,7 +6253,7 @@
     },
 
     "fuecoco": {
-        "index": 367,
+        "index": 371,
         "id": "fuecoco",
         "pokedexNumber": 909,
         "name": "Fuecoco",
@@ -6203,7 +6268,7 @@
     },
 
     "crocalor": {
-        "index": 368,
+        "index": 372,
         "id": "crocalor",
         "pokedexNumber": 910,
         "name": "Crocalor",
@@ -6218,7 +6283,7 @@
     },
 
     "skeledirge": {
-        "index": 369,
+        "index": 373,
         "id": "skeledirge",
         "pokedexNumber": 911,
         "name": "Skeledirge",
@@ -6232,7 +6297,7 @@
     },
 
     "quaxly": {
-        "index": 370,
+        "index": 374,
         "id": "quaxly",
         "pokedexNumber": 912,
         "name": "Quaxly",
@@ -6247,7 +6312,7 @@
     },
 
     "quaxwell": {
-        "index": 371,
+        "index": 375,
         "id": "quaxwell",
         "pokedexNumber": 913,
         "name": "Quaxwell",
@@ -6262,7 +6327,7 @@
     },
 
     "quaquaval": {
-        "index": 372,
+        "index": 376,
         "id": "quaquaval",
         "pokedexNumber": 914,
         "name": "Quaquaval",
@@ -6276,7 +6341,7 @@
     },
 
     "pawmi": {
-        "index": 373,
+        "index": 377,
         "id": "pawmi",
         "pokedexNumber": 921,
         "name": "Pawmi",
@@ -6291,7 +6356,7 @@
     },
 
     "pawmo": {
-        "index": 374,
+        "index": 378,
         "id": "pawmo",
         "pokedexNumber": 922,
         "name": "Pawmo",
@@ -6306,7 +6371,7 @@
     },
 
     "pawmot": {
-        "index": 375,
+        "index": 379,
         "id": "pawmot",
         "pokedexNumber": 923,
         "name": "Pawmot",
@@ -6320,7 +6385,7 @@
     },
 
     "tandemaus": {
-        "index": 376,
+        "index": 380,
         "id": "tandemaus",
         "pokedexNumber": 924,
         "name": "Tandemaus",
@@ -6335,7 +6400,7 @@
     },
 
     "maushold": {
-        "index": 377,
+        "index": 381,
         "id": "maushold",
         "pokedexNumber": 925,
         "name": "Maushold",
@@ -6351,7 +6416,7 @@
     },
 
     "maushold_three": {
-        "index": 378,
+        "index": 382,
         "id": "maushold_three",
         "pokedexNumber": 925,
         "formNumber": 1,
@@ -6369,7 +6434,7 @@
     },
 
     "finizen": {
-        "index": 379,
+        "index": 383,
         "id": "finizen",
         "pokedexNumber": 963,
         "name": "Finizen",
@@ -6384,7 +6449,7 @@
     },
 
     "palafin": {
-        "index": 380,
+        "index": 384,
         "id": "palafin",
         "pokedexNumber": 964,
         "name": "Palafin",
@@ -6400,7 +6465,7 @@
     },
 
     "palafin_hero": {
-        "index": 381,
+        "index": 385,
         "id": "palafin_hero",
         "pokedexNumber": 964,
         "formNumber": 1,
@@ -6419,7 +6484,7 @@
     },
 
     "frigibax": {
-        "index": 382,
+        "index": 386,
         "id": "frigibax",
         "pokedexNumber": 996,
         "name": "Frigibax",
@@ -6434,7 +6499,7 @@
     },
 
     "arctibax": {
-        "index": 383,
+        "index": 387,
         "id": "arctibax",
         "pokedexNumber": 997,
         "name": "Arctibax",
@@ -6449,7 +6514,7 @@
     },
 
     "baxcalibur": {
-        "index": 384,
+        "index": 388,
         "id": "baxcalibur",
         "pokedexNumber": 998,
         "name": "Baxcalibur",
@@ -6464,7 +6529,7 @@
     },
 
     "baxcalibur_mega": {
-        "index": 385,
+        "index": 389,
         "id": "baxcalibur_mega",
         "pokedexNumber": 998,
         "formNumber": 1,
@@ -6484,7 +6549,7 @@
     },
 
     "wo_chien": {
-        "index": 386,
+        "index": 390,
         "id": "wo_chien",
         "pokedexNumber": 1001,
         "name": "Wo-Chien",
@@ -6498,7 +6563,7 @@
     },
 
     "chien_pao": {
-        "index": 387,
+        "index": 391,
         "id": "chien_pao",
         "pokedexNumber": 1002,
         "name": "Chien-Pao",
@@ -6512,7 +6577,7 @@
     },
 
     "ting_lu": {
-        "index": 388,
+        "index": 392,
         "id": "ting_lu",
         "pokedexNumber": 1003,
         "name": "Ting-Lu",
@@ -6526,7 +6591,7 @@
     },
 
     "chi_yu": {
-        "index": 389,
+        "index": 393,
         "id": "chi_yu",
         "pokedexNumber": 1004,
         "name": "Chi-Yu",
@@ -6540,7 +6605,7 @@
     },
 
     "koraidon": {
-        "index": 390,
+        "index": 394,
         "id": "koraidon",
         "pokedexNumber": 1007,
         "name": "Koraidon",
@@ -6554,7 +6619,7 @@
     },
 
     "miraidon": {
-        "index": 391,
+        "index": 395,
         "id": "miraidon",
         "pokedexNumber": 1008,
         "name": "Miraidon",
@@ -6568,7 +6633,7 @@
     },
 
     "dipplin": {
-        "index": 392,
+        "index": 396,
         "id": "dipplin",
         "pokedexNumber": 1011,
         "name": "Dipplin",
@@ -6583,7 +6648,7 @@
     },
 
     "okidogi": {
-        "index": 393,
+        "index": 397,
         "id": "okidogi",
         "pokedexNumber": 1014,
         "name": "Okidogi",
@@ -6597,7 +6662,7 @@
     },
 
     "munkidori": {
-        "index": 394,
+        "index": 398,
         "id": "munkidori",
         "pokedexNumber": 1015,
         "name": "Munkidori",
@@ -6611,7 +6676,7 @@
     },
 
     "fezandipiti": {
-        "index": 395,
+        "index": 399,
         "id": "fezandipiti",
         "pokedexNumber": 1016,
         "name": "Fezandipiti",
@@ -6625,7 +6690,7 @@
     },
 
     "ogerpon": {
-        "index": 396,
+        "index": 400,
         "id": "ogerpon",
         "pokedexNumber": 1017,
         "name": "Ogerpon",
@@ -6641,7 +6706,7 @@
     },
 
     "ogerpon_wellspring": {
-        "index": 397,
+        "index": 401,
         "id": "ogerpon_wellspring",
         "pokedexNumber": 1017,
         "formNumber": 1,
@@ -6660,7 +6725,7 @@
     },
 
     "ogerpon_hearthflame": {
-        "index": 398,
+        "index": 402,
         "id": "ogerpon_hearthflame",
         "pokedexNumber": 1017,
         "formNumber": 2,
@@ -6679,7 +6744,7 @@
     },
 
     "ogerpon_cornerstone": {
-        "index": 399,
+        "index": 403,
         "id": "ogerpon_cornerstone",
         "pokedexNumber": 1017,
         "formNumber": 3,
@@ -6698,7 +6763,7 @@
     },
 
     "hydrapple": {
-        "index": 400,
+        "index": 404,
         "id": "hydrapple",
         "pokedexNumber": 1019,
         "name": "Hydrapple",
@@ -6712,7 +6777,7 @@
     },
 
     "terapagos": {
-        "index": 401,
+        "index": 405,
         "id": "terapagos",
         "pokedexNumber": 1024,
         "name": "Terapagos",
@@ -6727,7 +6792,7 @@
     },
 
     "terapagos_terastal": {
-        "index": 402,
+        "index": 406,
         "id": "terapagos_terastal",
         "pokedexNumber": 1024,
         "formNumber": 1,
@@ -6746,7 +6811,7 @@
     },
 
     "terapagos_stellar": {
-        "index": 403,
+        "index": 407,
         "id": "terapagos_stellar",
         "pokedexNumber": 1024,
         "formNumber": 2,
@@ -6766,7 +6831,7 @@
     },
 
     "pecharunt": {
-        "index": 404,
+        "index": 408,
         "id": "pecharunt",
         "pokedexNumber": 1025,
         "name": "Pecharunt",
@@ -6780,7 +6845,7 @@
     },
 
     "chrysprout": {
-        "index": 405,
+        "index": 409,
         "id": "chrysprout",
         "pokedexNumber": -1,
         "name": "Chrysprout",
@@ -6795,7 +6860,7 @@
     },
 
     "chrysora": {
-        "index": 406,
+        "index": 410,
         "id": "chrysora",
         "pokedexNumber": -2,
         "name": "Chrysora",
@@ -6810,7 +6875,7 @@
     },
 
     "chrypuscule": {
-        "index": 407,
+        "index": 411,
         "id": "chrypuscule",
         "pokedexNumber": -3,
         "name": "Chrypuscule",
@@ -6824,7 +6889,7 @@
     },
 
     "blasnake": {
-        "index": 408,
+        "index": 412,
         "id": "blasnake",
         "pokedexNumber": -4,
         "name": "Blasnake",
@@ -6839,7 +6904,7 @@
     },
 
     "slinflame": {
-        "index": 409,
+        "index": 413,
         "id": "slinflame",
         "pokedexNumber": -5,
         "name": "Slinflame",
@@ -6854,7 +6919,7 @@
     },
 
     "boitabright": {
-        "index": 410,
+        "index": 414,
         "id": "boitabright",
         "pokedexNumber": -6,
         "name": "Boitabright",
@@ -6868,7 +6933,7 @@
     },
 
     "flowphin": {
-        "index": 411,
+        "index": 415,
         "id": "flowphin",
         "pokedexNumber": -7,
         "name": "Flowphin",
@@ -6883,7 +6948,7 @@
     },
 
     "cetaqua": {
-        "index": 412,
+        "index": 416,
         "id": "cetaqua",
         "pokedexNumber": -8,
         "name": "Cetaqua",
@@ -6898,7 +6963,7 @@
     },
 
     "botempest": {
-        "index": 413,
+        "index": 417,
         "id": "botempest",
         "pokedexNumber": -9,
         "name": "Botempest",
@@ -6912,7 +6977,7 @@
     },
 
     "beevee": {
-        "index": 414,
+        "index": 418,
         "id": "beevee",
         "pokedexNumber": -10,
         "name": "Beevee",
@@ -6930,7 +6995,7 @@
     },
 
     "draconytron": {
-        "index": 415,
+        "index": 419,
         "id": "draconytron",
         "pokedexNumber": -11,
         "name": "Draconytron",
@@ -6944,7 +7009,7 @@
     },
 
     "jabytron": {
-        "index": 416,
+        "index": 420,
         "id": "jabytron",
         "pokedexNumber": -12,
         "name": "Jabytron",
@@ -6958,7 +7023,7 @@
     },
 
     "flapytron": {
-        "index": 417,
+        "index": 421,
         "id": "flapytron",
         "pokedexNumber": -13,
         "name": "Flapytron",
@@ -6972,7 +7037,7 @@
     },
 
     "wispytron": {
-        "index": 418,
+        "index": 422,
         "id": "wispytron",
         "pokedexNumber": -14,
         "name": "Wispytron",
@@ -6986,7 +7051,7 @@
     },
 
     "fungytron": {
-        "index": 419,
+        "index": 423,
         "id": "fungytron",
         "pokedexNumber": -15,
         "name": "Fungytron",
@@ -7000,7 +7065,7 @@
     },
 
     "limytron": {
-        "index": 420,
+        "index": 424,
         "id": "limytron",
         "pokedexNumber": -16,
         "name": "Limytron",
@@ -7014,7 +7079,7 @@
     },
 
     "glassytron": {
-        "index": 421,
+        "index": 425,
         "id": "glassytron",
         "pokedexNumber": -17,
         "name": "Glassytron",
@@ -7028,7 +7093,7 @@
     },
 
     "silvytron": {
-        "index": 422,
+        "index": 426,
         "id": "silvytron",
         "pokedexNumber": -18,
         "name": "Silvytron",

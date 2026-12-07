@@ -180,8 +180,7 @@ public class Stat {
     }
 
     public int getStages(Pokemon opponent, Move move) {
-        if (opponent != null &&
-            pokemon != opponent) {
+        if (opponent != null && pokemon != opponent) {
             if (opponent.getAbility().shouldActivate(move, AbilityActivation.CallOpponentStatStages)) {
                 return (int) opponent.getAbility().activate(opponent, pokemon, move, null, null, 0, null, null, this, 0, true, AbilityActivation.CallOpponentStatStages);
             }
