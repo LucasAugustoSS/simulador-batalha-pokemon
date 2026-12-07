@@ -71,112 +71,32 @@ public class MoveEffectFactory {
                 effect = buildPrintMessage(dto);
                 break;
 
-            case "heal":
-                effect = buildHeal(dto, effectTarget, abilityMap, fieldConditionMap);
-                break;
-
-            case "remove_status":
-                effect = buildRemoveStatus(dto, effectTarget, statusConditionMap);
-                break;
-
-            case "status_condition":
-                effect = buildStatusCondition(dto, effectTarget, statusConditionMap);
-                break;
-
-            case "drain":
-                effect = buildDrain(dto);
-                break;
-
-            case "stat_change":
-                effect = buildStatChange(dto, effectTarget, fieldConditionMap);
-                break;
-
-            case "fail_alone":
-                effect = buildFailAlone(dto);
-                break;
-
-            case "cut_hp_stat_change":
-                effect = buildCutHPStatChange(dto, abilityMap, statusConditionMap);
-                break;
-
             case "modify_power":
                 effect = buildModifyPower(dto, itemMap, statusConditionMap, fieldConditionMap);
-                break;
-
-            case "field_condition":
-                effect = buildFieldCondition(dto, effectTarget, fieldConditionMap);
-                break;
-
-            case "modify_accuracy":
-                effect = buildModifyAccuracy(dto, fieldConditionMap);
-                break;
-
-            case "call_stat":
-                effect = buildCallStat(dto);
-                break;
-
-            case "charge":
-                effect = buildCharge(dto, statusConditionMap, fieldConditionMap);
-                break;
-
-            case "recoil":
-                effect = buildRecoil(dto);
-                break;
-
-            case "remove_field":
-                effect = buildRemoveField(dto, effectTarget, fieldConditionMap);
-                break;
-
-            case "reset_stats":
-                effect = buildResetStats(effectTarget);
-                break;
-
-            case "counter":
-                effect = buildCounter(dto, statusConditionMap);
                 break;
 
             case "hp_power_scale_calc":
                 effect = buildHPPowerScaleCalc(dto);
                 break;
 
-            case "ignore_stats":
-                effect = buildIgnoreStats(dto, statMap);
-                break;
-
-            case "requires_status":
-                effect = buildRequiresStatus(dto, statusConditionMap);
-                break;
-
-            case "modify_target":
-                effect = buildModifyTarget(dto, abilityMap, fieldConditionMap);
-                break;
-
-            case "ohko":
-                effect = buildOHKO(dto, typeMap);
-                break;
-
             case "power_scale_fixed":
                 effect = buildPowerScaleFixed(dto);
                 break;
 
-            case "fusion":
-                effect = buildFusion(dto, moveMap);
+            case "fixed_damage":
+                effect = buildFixedDamage(dto);
                 break;
 
-            case "split_stats":
-                effect = buildSplitStats(dto);
-                break;
-
-            case "swap_stat_stages":
-                effect = buildSwapStatStages(dto);
+            case "heal":
+                effect = buildHeal(dto, effectTarget, abilityMap, fieldConditionMap);
                 break;
 
             case "sacrifice_heal":
                 effect = buildSacrificeHeal(dto, moveMap, statusConditionMap);
                 break;
 
-            case "remove_item":
-                effect = buildRemoveItem(dto, effectTarget, itemMap);
+            case "drain":
+                effect = buildDrain(dto);
                 break;
 
             case "call_type":
@@ -187,12 +107,88 @@ public class MoveEffectFactory {
                 effect = buildRemoveType(dto, effectTarget, typeMap);
                 break;
 
-            case "fixed_damage":
-                effect = buildFixedDamage(dto);
+            case "modify_accuracy":
+                effect = buildModifyAccuracy(dto, fieldConditionMap);
+                break;
+
+            case "modify_target":
+                effect = buildModifyTarget(dto, abilityMap, fieldConditionMap);
+                break;
+
+            case "status_condition":
+                effect = buildStatusCondition(dto, effectTarget, statusConditionMap);
+                break;
+
+            case "requires_status":
+                effect = buildRequiresStatus(dto, statusConditionMap);
+                break;
+
+            case "remove_status":
+                effect = buildRemoveStatus(dto, effectTarget, statusConditionMap);
+                break;
+
+            case "call_stat":
+                effect = buildCallStat(dto);
+                break;
+
+            case "stat_change":
+                effect = buildStatChange(dto, effectTarget, fieldConditionMap);
+                break;
+
+            case "cut_hp_stat_change":
+                effect = buildCutHPStatChange(dto, abilityMap, statusConditionMap);
+                break;
+
+            case "split_stats":
+                effect = buildSplitStats(dto);
+                break;
+
+            case "swap_stat_stages":
+                effect = buildSwapStatStages(dto);
+                break;
+
+            case "reset_stats":
+                effect = buildResetStats(effectTarget);
+                break;
+
+            case "ignore_stats":
+                effect = buildIgnoreStats(dto, statMap);
+                break;
+
+            case "field_condition":
+                effect = buildFieldCondition(dto, effectTarget, fieldConditionMap);
+                break;
+
+            case "remove_field":
+                effect = buildRemoveField(dto, effectTarget, fieldConditionMap);
+                break;
+
+            case "remove_item":
+                effect = buildRemoveItem(dto, effectTarget, itemMap);
+                break;
+
+            case "charge":
+                effect = buildCharge(dto, statusConditionMap, fieldConditionMap);
                 break;
 
             case "lock":
                 effect = buildLock(dto, statusConditionMap);
+                break;
+
+            case "recoil":
+                effect = buildRecoil(dto);
+                break;
+
+            case "counter":
+                effect = buildCounter(dto, statusConditionMap);
+                break;
+
+            case "ohko":
+                effect = buildOHKO(dto, typeMap);
+                break;
+
+            case "fusion":
+                effect = buildFusion(dto, moveMap);
                 break;
 
             case "secret_power":
@@ -207,28 +203,32 @@ public class MoveEffectFactory {
                 effect = buildReducePP(dto, moveMap);
                 break;
 
-            case "z_reset":
-                effect = buildZReset(messageMap);
+            case "fail_alone":
+                effect = buildFailAlone(dto);
                 break;
 
             case "z_stat_change":
                 effect = buildZStatChange(dto, messageMap);
                 break;
 
+            case "z_reset":
+                effect = buildZReset(messageMap);
+                break;
+
             case "z_heal_user":
                 effect = buildZHealUser();
                 break;
 
-            case "z_curse":
-                effect = buildZCurse(typeMap);
+            case "z_heal_replacement":
+                effect = buildZHealReplacement(moveMap);
                 break;
 
             case "z_status_condition":
                 effect = buildZStatusCondition(dto, statusConditionMap);
                 break;
 
-            case "z_heal_replacement":
-                effect = buildZHealReplacement(moveMap);
+            case "z_curse":
+                effect = buildZCurse(typeMap);
                 break;
 
             case "other":
@@ -256,359 +256,6 @@ public class MoveEffectFactory {
 
             // default
             null
-        };
-    }
-
-    public static MoveEffectFunction[] buildHeal(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, AbilityTemplate> abilityMap,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final double healValue = FactoryTools.convertFraction(dto.healFraction);
-        final String specialHealChange = dto.specialHealChange != null ? dto.specialHealChange : "";
-        final FieldConditionTemplate[] goodFieldConditions = FactoryTools.convertObjectArray(dto.goodFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-        final FieldConditionTemplate[] badFieldConditions = FactoryTools.convertObjectArray(dto.badFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
-
-                double finalHealValue = healValue;
-
-                switch (specialHealChange) {
-                    case "heal pulse":
-                        if (user.getAbility().compare(abilityMap.get("mega_launcher")) &&
-                            user.getAbility().shouldActivate(null)) {
-                            finalHealValue *= 1.5;
-                        }
-                        break;
-
-                    case "field condition":
-                        for (FieldConditionTemplate fieldCondition : goodFieldConditions) {
-                            if (Battle.getWeather(thisMove).compare(fieldCondition)) {
-                                finalHealValue *= 4.0/3.0;
-                                break;
-                            }
-                        }
-                        for (FieldConditionTemplate fieldCondition : badFieldConditions) {
-                            if (Battle.getWeather(thisMove).compare(fieldCondition)) {
-                                finalHealValue *= 0.5;
-                                break;
-                            }
-                        }
-                        break;
-
-                    default:
-                        break;
-                }
-
-                int healedDamage = Integer.max((int) Math.floor(targetPokemon.getHP() * finalHealValue), 1);
-
-                Damage.heal(targetPokemon, thisMove, healedDamage, true, false);
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildRemoveStatus(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, StatusConditionTemplate> statusConditionMap
-    ) {
-        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                List<Pokemon> targets = new ArrayList<>();
-                if (effectTarget == EffectTarget.User) {
-                    targets.add(user);
-                } else if (effectTarget == EffectTarget.Target) {
-                    targets.add(target);
-                } else if (effectTarget == EffectTarget.All) {
-                    targets = Battle.orderActivePokemonList();
-                }
-
-                for (Pokemon targetPokemon : targets) {
-                    if (statusConditions.length > 0) {
-                        for (StatusConditionTemplate statusCondition : statusConditions) {
-                            if (targetPokemon.getNonVolatileStatus().compare(statusCondition)) {
-                                targetPokemon.endNonVolatileStatus(true);
-                                continue;
-                            }
-
-                            for (StatusCondition vol : targetPokemon.getVolatileStatusList()) {
-                                if (vol.compare(statusCondition)) {
-                                    targetPokemon.endVolatileStatus(vol, true);
-                                }
-                            }
-                            targetPokemon.orderVolatileStatusList();
-                        }
-                    } else {
-                        targetPokemon.endNonVolatileStatus(true);
-                    }
-                }
-
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildStatusCondition(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, StatusConditionTemplate> statusConditionMap
-    ) {
-        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
-
-                int statusConditionIndex = (int) (Math.random()*statusConditions.length);
-                StatusConditionTemplate statusCondition = statusConditions[statusConditionIndex];
-
-                boolean specialCondition = true;
-                boolean willInflict = true;
-                switch (statusCondition.getID()) {
-                    case "infatuation":
-                        willInflict = !user.getGender().equals("Unknown") &&
-                                      !targetPokemon.getGender().equals("Unknown") &&
-                                      !targetPokemon.getGender().equals(user.getGender());
-                        break;
-
-                    case "destiny_bond":
-                        willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("destiny_bond")) == null;
-                        break;
-
-                    case "suppressed_ability":
-                        willInflict = !targetPokemon.getAbility().isNotSuppressable();
-                        break;
-
-                    case "magnet_rise":
-                        willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("ingrain")) == null;
-                        break;
-
-                    case "drowsiness":
-                        willInflict = targetPokemon.getNonVolatileStatus().compare(statusConditionMap.get("none"));
-                        break;
-
-                    default:
-                        specialCondition = false;
-                        break;
-                }
-
-                if (specialCondition) {
-                    if (condition == MoveEffectActivation.TryUseTarget) {
-                        return new boolean[] {willInflict, true};
-                    } else if (!willInflict) {
-                        return false;
-                    }
-                }
-
-                Pokemon pokemon;
-                if (condition != MoveEffectActivation.TryUseTarget && condition != MoveEffectActivation.TestImmunities) {
-                    pokemon = targetPokemon;
-                } else {
-                    pokemon = new Pokemon(targetPokemon, true);
-                }
-
-                boolean[] success = statusCondition.apply(pokemon, thisMove, null, showMessages, false);
-
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {success[0], success[2]};
-                } else if (condition == MoveEffectActivation.TestImmunities) {
-                    return success[1];
-                } else {
-                    return success[0];
-                }
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {false, true};
-                }
-                return false;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildDrain(MoveEffectDTO dto) {
-        final double healValue = FactoryTools.convertFraction(dto.healFraction);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                int healedDamage = Integer.max((int) (damage.amount * healValue), 1);
-                Damage.heal(user, thisMove, healedDamage, true, false);
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildStatChange(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
-        final int[] stages = dto.stages;
-        final FieldConditionTemplate[] goodFieldConditions = FactoryTools.convertObjectArray(dto.goodFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
-
-                Pokemon pokemon;
-                if (condition != MoveEffectActivation.TryUseTarget) {
-                    pokemon = targetPokemon;
-                } else {
-                    pokemon = new Pokemon(targetPokemon, true);
-                }
-
-                boolean changed = false;
-                for (int i = 0; i < stats.length; i++) {
-                    StatName changedStat = stats[i];
-                    int changeStages = stages[i];
-
-                    for (FieldConditionTemplate fieldCondition : goodFieldConditions) {
-                        if (Battle.getWeather(thisMove).compare(fieldCondition)) {
-                            changeStages *= 2;
-                            break;
-                        }
-                    }
-
-                    if (pokemon.getStat(changedStat).change(
-                        changeStages,
-                        thisMove,
-                        user,
-                        true,
-                        false
-                    )) {
-                        changed = true;
-                    }
-                }
-
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {changed, false};
-                }
-                return changed;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {false, true};
-                }
-                return false;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildFailAlone(MoveEffectDTO dto) {
-        final boolean singlesOnly = dto.singlesOnly;
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (Battle.format == BattleFormat.Singles) {
-                    return new boolean[] {false, true};
-                }
-
-                if (!singlesOnly) {
-                    if (Battle.getActivePokemon(user.getTeam()).size() == 1) {
-                        return new boolean[] {false, true};
-                    }
-                }
-
-                return new boolean[] {true, true};
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseSelf) {
-                    return new boolean[] {false, true};
-                }
-                return null;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildCutHPStatChange(
-        MoveEffectDTO dto,
-        Map<String, AbilityTemplate> abilityMap,
-        Map<String, StatusConditionTemplate> statusConditionMap
-    ) {
-        final double damageValue = FactoryTools.convertFraction(dto.damageFraction);
-        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
-        final int[] stages = dto.stages;
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon pokemon;
-                if (condition != MoveEffectActivation.TryUseSelf) {
-                    pokemon = user;
-                } else {
-                    pokemon = new Pokemon(user, true);
-                }
-
-                int cutHP = Integer.max((int) (pokemon.getHP()*damageValue), 1);
-                if (pokemon.getCurrentHP() <= cutHP) {
-                    if (condition == MoveEffectActivation.TryUseSelf) {
-                        return new boolean[] {false, true};
-                    }
-                    return false;
-                }
-
-                pokemon.setCurrentHP(pokemon.getCurrentHP() - cutHP);
-
-                boolean changed = false;
-                for (int i = 0; i < stats.length; i++) {
-                    StatName changedStat = stats[i];
-                    int changeStages = stages[i];
-
-                    if (pokemon.getStat(changedStat).change(
-                        changeStages,
-                        thisMove,
-                        user,
-                        false,
-                        false
-                    )) {
-                        changed = true;
-                    }
-                }
-
-                if (changed && condition != MoveEffectActivation.TryUseSelf) {
-                    String key = !pokemon.getAbility().compare(abilityMap.get("contrary")) ||
-                                 pokemon.getVolatileStatus(statusConditionMap.get("suppressed_ability")) != null
-                        ? "boost" : "drop";
-
-                    MessageHandler.add(thisMove.getMessages().getName(), key, Map.of(
-                        "Pokemon", pokemon.getName(true, false)
-                    ));
-                }
-
-                if (condition == MoveEffectActivation.TryUseSelf) {
-                    return new boolean[] {changed, true};
-                }
-                return changed;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseSelf) {
-                    return new boolean[] {false, true};
-                }
-                return false;
-            }
         };
     }
 
@@ -740,385 +387,6 @@ public class MoveEffectFactory {
         };
     }
 
-    public static MoveEffectFunction[] buildFieldCondition(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final FieldConditionTemplate fieldCondition = FactoryTools.convertObject(dto.fieldCondition, fieldConditionMap);
-        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                int team;
-                switch (effectTarget) {
-                    case EffectTarget.User:
-                        team = user.getTeam();
-                        break;
-
-                    case EffectTarget.Target:
-                        team = 1 - user.getTeam();
-                        break;
-
-                    default:
-                        team = -1;
-                        break;
-                }
-
-                boolean rightField = false;
-                if (fieldConditions.length > 0) {
-                    for (FieldConditionTemplate affectedField : fieldConditions) {
-                        if (Battle.getWeather(thisMove).compare(affectedField)) {
-                            rightField = true;
-                            break;
-                        }
-                    }
-                } else {
-                    rightField = true;
-                }
-
-                if (!rightField) {
-                    if (condition == MoveEffectActivation.TryUseSelf) {
-                        return new boolean[] {false, true};
-                    }
-                    return null;
-                }
-
-                boolean[] success = fieldCondition.apply(thisMove, condition == MoveEffectActivation.TryUseSelf, team, null, true);
-
-                if (condition == MoveEffectActivation.TryUseSelf) {
-                    return success;
-                }
-                return null;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseSelf) {
-                    return new boolean[] {false, true};
-                }
-                return null;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildModifyAccuracy(
-        MoveEffectDTO dto,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final double accuracy = dto.accuracy;
-        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                boolean rightField = false;
-                if (fieldConditions.length > 0) {
-                    for (FieldConditionTemplate affectedField : fieldConditions) {
-                        if (Battle.getWeather(thisMove).compare(affectedField)) {
-                            rightField = true;
-                            break;
-                        }
-                    }
-                } else {
-                    rightField = true;
-                }
-
-                if (!rightField) {
-                    return (double) thisMove.getAccuracy();
-                }
-
-                return accuracy;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return (double) thisMove.getAccuracy();
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildCallStat(MoveEffectDTO dto) {
-        final StatName calledStat = FactoryTools.convertEnum(dto.stat, StatName.class);
-        final String owner = dto.target;
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon statOwner = owner.equals("user") ? user : target;
-                return statOwner.getStat(calledStat);
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return stat;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildCharge(
-        MoveEffectDTO dto,
-        Map<String, StatusConditionTemplate> statusConditionMap,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final boolean semiInvulnerable = dto.semiInvulnerable;
-        final FieldConditionTemplate[] quickChargeFieldConditions = FactoryTools.convertObjectArray(dto.quickChargeFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                StatusConditionTemplate charge = semiInvulnerable ?
-                    statusConditionMap.get("semi_invulnerable_charging_turn") :
-                    statusConditionMap.get("charging_turn");
-                StatusCondition chargeCondition = user.getVolatileStatus(charge);
-
-                if (condition == MoveEffectActivation.CallMoveTarget) {
-                    if (chargeCondition == null) {
-                        return MoveTarget.User;
-                    }
-                    return thisMove.getMoveTarget(true);
-                }
-
-                if (condition == MoveEffectActivation.AfterMove) {
-                    if (chargeCondition == null) {
-                        user.setReadiedMove(thisMove);
-                        charge.apply(user, thisMove, null, true, false);
-                        user.setReadiedMoveTarget(thisMove.getSelectedTargets());
-
-                        MessageHandler.add(thisMove.getMessages().getName(), "charge", Map.of(
-                            "Pokemon", user.getName(true, false)
-                        ));
-
-                        if (thisMove.primaryShouldActivate(MoveEffectActivation.AfterCharge)) {
-                            thisMove.activatePrimary(user, target, type, damage, hit, stat, showMessages, MoveEffectActivation.AfterCharge);
-                        }
-
-                        boolean rightField = false;
-                        if (quickChargeFieldConditions.length > 0) {
-                            for (FieldConditionTemplate affectedField : quickChargeFieldConditions) {
-                                if (Battle.getWeather(thisMove).compare(affectedField)) {
-                                    rightField = true;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (rightField) {
-                            MessageHandler.add(thisMove.getMessages().getName(), "quick charge", Map.of(
-                                "Pokemon", user.getName(true, false)
-                            ));
-
-                            Battle.addAction(new Action(thisMove, user, user.getReadiedMoveTarget()), user.getCurrentAction());
-                        }
-                    } else {
-                        user.setReadiedMove(null);
-                        user.endVolatileStatus(chargeCondition, true);
-                        user.setReadiedMoveTarget(null);
-                    }
-                }
-                if (condition == MoveEffectActivation.Fail) {
-                    user.setReadiedMove(null);
-                    user.endVolatileStatus(chargeCondition, true);
-                    user.setReadiedMoveTarget(null);
-                }
-
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildRecoil(MoveEffectDTO dto) {
-        final String recoilType = dto.recoilType;
-        final double damageValue = FactoryTools.convertFraction(dto.damageFraction);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                int recoilDamage = recoilType.equals("damage") ? damage.amount : user.getHP();
-
-                switch (recoilType) {
-                    case "damage":
-                        recoilDamage = (int) Math.floor(recoilDamage*damageValue);
-                        break;
-
-                    case "HP":
-                        recoilDamage = (int) Math.ceil(recoilDamage*damageValue);
-                        break;
-
-                    default:
-                        recoilDamage = (int) Math.round(recoilDamage*damageValue);
-                        break;
-                }
-                recoilDamage = Integer.max(recoilDamage, 1);
-
-                MessageStorage message = new MessageStorage(
-                    "modify_health", "recoil", Map.of(
-                        "Pokemon", user.getName(true, false)
-                    )
-                );
-
-                Damage.indirectDamage(user, user, recoilDamage, 0, DamageSource.Recoil, thisMove, message);
-
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildRemoveField(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-        final String[] fieldConditionsGeneral = dto.fieldConditionsGeneral;
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
-                int team = effectTarget == EffectTarget.All ? -1 : targetPokemon.getTeam();
-
-                if (team != -1) {
-                    Team battleTeam = Battle.teams.get(targetPokemon.getTeam());
-                    for (FieldConditionTemplate removedCondition : fieldConditions) {
-                        for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
-                            if (fieldCondition.compare(removedCondition)) {
-                                fieldCondition.end();
-                            }
-                        }
-                    }
-                } else {
-                    if (fieldConditionsGeneral.length > 0) {
-                        for (String generalConditions : fieldConditionsGeneral) {
-                            switch (generalConditions) {
-                                case "weather":
-                                    Battle.getTrueWeather().end();
-                                    break;
-
-                                case "terrain":
-                                    Battle.getTerrain().end();
-                                    break;
-
-                                default:
-                                    break;
-                            }
-                        }
-                    }
-
-                    for (FieldConditionTemplate removedCondition : fieldConditions) {
-                        if (Battle.getTrueWeather().compare(removedCondition)) {
-                            Battle.getTrueWeather().end();
-                        }
-
-                        if (Battle.getTerrain().compare(removedCondition)) {
-                            Battle.getTerrain().end();
-                        }
-
-                        for (FieldCondition fieldCondition : Battle.generalField) {
-                            if (fieldCondition.compare(removedCondition)) {
-                                fieldCondition.end();
-                            }
-                        }
-
-                        for (Team battleTeam : Battle.teams) {
-                            for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
-                                if (fieldCondition.compare(removedCondition)) {
-                                    fieldCondition.end();
-                                }
-                            }
-                        }
-                    }
-                }
-
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildResetStats(EffectTarget effectTarget) {
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                List<Pokemon> targets = new ArrayList<>();
-                if (effectTarget == EffectTarget.User) {
-                    targets.add(user);
-                } else if (effectTarget == EffectTarget.Target) {
-                    targets.add(target);
-                } else if (effectTarget == EffectTarget.All) {
-                    targets = Battle.orderActivePokemonList();
-                }
-
-                for (Pokemon pokemon : targets) {
-                    for (Stat pokemonStat : pokemon.getStats()) {
-                        pokemonStat.setStages(0);
-                    }
-                }
-
-                MessageHandler.add("stat_change", "reset", null);
-
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildCounter(
-        MoveEffectDTO dto,
-        Map<String, StatusConditionTemplate> statusConditionMap
-    ) {
-        final double modifier = dto.modifier;
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                StatusCondition counterCondition = user.getVolatileStatus(statusConditionMap.get("countering"));
-
-                if (condition == MoveEffectActivation.ChangeTarget) {
-                    if (counterCondition != null &&
-                        counterCondition.getAffectedMove() != null) {
-                        return counterCondition.getAffectedMove().getUser();
-                    }
-                    return user;
-                }
-
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    if (counterCondition == null) {
-                        return new boolean[] {false, true};
-                    }
-
-                    Action targetAction = Battle.findAction(target, false);
-                    if (!Battle.actionIsAfterOther(user.getCurrentAction(), targetAction)) {
-                        return new boolean[] {false, true};
-                    }
-
-                    return new boolean[] {counterCondition.getCounter() > 0, true};
-                }
-
-                if (condition == MoveEffectActivation.FixedDamage) {
-                    return (int) Math.floor(counterCondition.getCounter()*modifier);
-                }
-
-                return null;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.ChangeTarget) {
-                    return user;
-                } else if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {false, true};
-                } else if (condition == MoveEffectActivation.FixedDamage) {
-                    return 0;
-                }
-                return null;
-            }
-        };
-    }
-
     public static MoveEffectFunction[] buildHPPowerScaleCalc(MoveEffectDTO dto) {
         final double maxPower = dto.maxPower;
         final String owner = dto.target;
@@ -1134,166 +402,6 @@ public class MoveEffectFactory {
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 return 1.0;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildIgnoreStats(
-        MoveEffectDTO dto,
-        Map<String, StatTemplate> statMap
-    ) {
-        final StatTemplate[] stats = FactoryTools.convertObjectArray(dto.stats, statMap).toArray(new StatTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                boolean rightStat = false;
-                if (stats.length > 0) {
-                    for (StatTemplate ignoredStat : stats) {
-                        if (ignoredStat.compare(stat)) {
-                            rightStat = true;
-                            break;
-                        }
-                    }
-                } else {
-                    rightStat = true;
-                }
-
-                if (!rightStat) {
-                    return stat.getTrueStages();
-                }
-
-                return 0;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return stat.getTrueStages();
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildRequiresStatus(
-        MoveEffectDTO dto,
-        Map<String, StatusConditionTemplate> statusConditionMap
-    ) {
-        final StatusConditionTemplate statusCondition = FactoryTools.convertObject(dto.statusCondition, statusConditionMap);
-        final String victim = dto.target;
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon statusVictim = victim.equals("user") ? user : target;
-
-                if (statusVictim.getNonVolatileStatus().compare(statusCondition)) {
-                    return new boolean[] {true, true};
-                }
-                return new boolean[] {false, true};
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return new boolean[] {false, true};
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildModifyTarget(
-        MoveEffectDTO dto,
-        Map<String, AbilityTemplate> abilityMap,
-        Map<String, FieldConditionTemplate> fieldConditionMap
-    ) {
-        final MoveTarget moveTarget = FactoryTools.convertEnum(dto.moveTarget, MoveTarget.class);
-        final AbilityTemplate ability = FactoryTools.convertObject(dto.ability, abilityMap);
-        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                boolean rightAbility = ability != null ? user.getAbility().compare(ability) : true;
-
-                boolean rightField = false;
-                if (fieldConditions.length > 0) {
-                    for (FieldConditionTemplate affectedField : fieldConditions) {
-                        if (Battle.getWeather(thisMove).compare(affectedField)) {
-                            rightField = true;
-                            break;
-                        }
-
-                        if (Battle.getTerrain().compare(affectedField) && user.isGrounded(null)) {
-                            rightField = true;
-                            break;
-                        }
-
-                        for (FieldCondition fieldCondition : Battle.generalField) {
-                            if (fieldCondition.compare(affectedField)) {
-                                rightField = true;
-                                break;
-                            }
-                        }
-
-                        for (FieldCondition fieldCondition : Battle.teams.get(user.getTeam()).getFieldConditions()) {
-                            if (fieldCondition.compare(affectedField)) {
-                                rightField = true;
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    rightField = true;
-                }
-
-                if (!rightAbility || !rightField) {
-                    return thisMove.getMoveTarget(true);
-                }
-
-                return moveTarget;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return thisMove.getMoveTarget(true);
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildOHKO(
-        MoveEffectDTO dto,
-        Map<String, TypeTemplate> typeMap
-    ) {
-        final String specialOHKO = dto.specialOHKO != null ? dto.specialOHKO : "";
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {user.getLevel() >= target.getLevel(), true};
-                }
-
-                if (condition == MoveEffectActivation.OneHitKOAccuracy) {
-                    int baseHitChance = 30;
-                    if (specialOHKO.equals("sheer_cold") &&
-                        !user.hasType(typeMap.get("ice"))) {
-                        baseHitChance = 20;
-                    }
-                    double hitChance = (user.getLevel() - target.getLevel() + baseHitChance);
-                    return Math.random() < hitChance/100.0;
-                }
-
-                if (condition == MoveEffectActivation.FixedDamage) {
-                    MessageHandler.add("modify_health", "ohko", null);
-                    return target.getHP();
-                }
-
-                return null;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (condition == MoveEffectActivation.TryUseTarget) {
-                    return new boolean[] {false, true};
-                } else if (condition == MoveEffectActivation.OneHitKOAccuracy) {
-                    return false;
-                } else if (condition == MoveEffectActivation.FixedDamage) {
-                    return 0;
-                }
-                return null;
             }
         };
     }
@@ -1343,68 +451,78 @@ public class MoveEffectFactory {
         };
     }
 
-    public static MoveEffectFunction[] buildFusion(
-        MoveEffectDTO dto,
-        Map<String, MoveTemplate> moveMap
-    ) {
-        final MoveTemplate move = FactoryTools.convertObject(dto.move, moveMap);
+    public static MoveEffectFunction[] buildFixedDamage(MoveEffectDTO dto) {
+        final double damageValue = FactoryTools.convertFraction(dto.damageFraction);
+        final String fixedDamageType = dto.fixedDamageType;
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                if (Battle.lastUsedMove != null &&
-                    Battle.lastUsedMove.compare(move)) {
-                    return thisMove.getPower(true, true, target, hit) * 2.0;
+                switch (fixedDamageType) {
+                    case "user level":
+                        return user.getLevel();
+
+                    case "target HP":
+                        return Integer.max((int) (target.getCurrentHP()*damageValue), 1);
+
+                    default:
+                        return 0;
                 }
-                return thisMove.getPower(true, true, target, hit);
             },
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return thisMove.getPower(true, true, target, hit);
+                return 0;
             }
         };
     }
 
-    public static MoveEffectFunction[] buildSplitStats(MoveEffectDTO dto) {
-        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
+    public static MoveEffectFunction[] buildHeal(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, AbilityTemplate> abilityMap,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final double healValue = FactoryTools.convertFraction(dto.healFraction);
+        final String specialHealChange = dto.specialHealChange != null ? dto.specialHealChange : "";
+        final FieldConditionTemplate[] goodFieldConditions = FactoryTools.convertObjectArray(dto.goodFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
+        final FieldConditionTemplate[] badFieldConditions = FactoryTools.convertObjectArray(dto.badFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                for (StatName statName : stats) {
-                    int newStat = (user.getStat(statName).getValue() + target.getStat(statName).getValue())/2;
-                    user.getStat(statName).setValue(newStat);
-                    target.getStat(statName).setValue(newStat);
+                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
+
+                double finalHealValue = healValue;
+
+                switch (specialHealChange) {
+                    case "heal pulse":
+                        if (user.getAbility().compare(abilityMap.get("mega_launcher")) &&
+                            user.getAbility().shouldActivate(null)) {
+                            finalHealValue *= 1.5;
+                        }
+                        break;
+
+                    case "field condition":
+                        for (FieldConditionTemplate fieldCondition : goodFieldConditions) {
+                            if (Battle.getWeather(thisMove).compare(fieldCondition)) {
+                                finalHealValue *= 4.0/3.0;
+                                break;
+                            }
+                        }
+                        for (FieldConditionTemplate fieldCondition : badFieldConditions) {
+                            if (Battle.getWeather(thisMove).compare(fieldCondition)) {
+                                finalHealValue *= 0.5;
+                                break;
+                            }
+                        }
+                        break;
+
+                    default:
+                        break;
                 }
 
-                MessageHandler.add(thisMove.getMessages().getName(), "use", Map.of(
-                    "Pokemon", user.getName(true, false)
-                ));
+                int healedDamage = Integer.max((int) Math.floor(targetPokemon.getHP() * finalHealValue), 1);
 
-                return null;
-            },
-
-            // default
-            null
-        };
-    }
-
-    public static MoveEffectFunction[] buildSwapStatStages(MoveEffectDTO dto) {
-        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                for (StatName statName : stats) {
-                    int userStages = user.getStat(statName).getTrueStages();
-                    int targetStages = target.getStat(statName).getTrueStages();
-
-                    user.getStat(statName).setStages(targetStages);
-                    target.getStat(statName).setStages(userStages);
-                }
-
-                MessageHandler.add(thisMove.getMessages().getName(), "use", Map.of(
-                    "Pokemon", user.getName(true, false)
-                ));
-
+                Damage.heal(targetPokemon, thisMove, healedDamage, true, false);
                 return null;
             },
 
@@ -1498,45 +616,13 @@ public class MoveEffectFactory {
         };
     }
 
-    public static MoveEffectFunction[] buildRemoveItem(
-        MoveEffectDTO dto,
-        EffectTarget effectTarget,
-        Map<String, ItemTemplate> itemMap
-    ) {
-        final ItemType itemType = FactoryTools.convertEnum(dto.itemType, ItemType.class);
+    public static MoveEffectFunction[] buildDrain(MoveEffectDTO dto) {
+        final double healValue = FactoryTools.convertFraction(dto.healFraction);
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
-
-                if (targetPokemon.getItem().compare(itemMap.get("none"))) {
-                    return null;
-                }
-
-                if (targetPokemon != user &&
-                    targetPokemon.getAbility().shouldActivate(thisMove, AbilityActivation.TryRemoveItem) &&
-                    !((boolean) targetPokemon.getAbility().activate(targetPokemon, user, thisMove, null, null, 0, null, null, null, 0, true, AbilityActivation.TryRemoveItem))) {
-                    return null;
-                }
-
-                if (targetPokemon.getItem().getType() == ItemType.ZCrystal ||
-                    targetPokemon.getItem().heldByValidUser(true) && targetPokemon.getItem().isTetheredToValidUser()) {
-                    return null;
-                }
-
-                if (itemType != null && targetPokemon.getItem().getType() != itemType) {
-                    return null;
-                }
-
-                MessageHandler.add(thisMove.getMessages().getName(), "remove item", Map.of(
-                    "Pokemon", user.getName(true, false),
-                    "Target", targetPokemon.getName(true, false),
-                    "Item", targetPokemon.getItem().getName()
-                ));
-
-                targetPokemon.getItem().setConsumed(true);
-                targetPokemon.getItem().consume(false, true);
-
+                int healedDamage = Integer.max((int) (damage.amount * healValue), 1);
+                Damage.heal(user, thisMove, healedDamage, true, false);
                 return null;
             },
 
@@ -1614,28 +700,757 @@ public class MoveEffectFactory {
         };
     }
 
-    public static MoveEffectFunction[] buildFixedDamage(MoveEffectDTO dto) {
-        final double damageValue = FactoryTools.convertFraction(dto.damageFraction);
-        final String fixedDamageType = dto.fixedDamageType;
+    public static MoveEffectFunction[] buildModifyAccuracy(
+        MoveEffectDTO dto,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final double accuracy = dto.accuracy;
+        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                switch (fixedDamageType) {
-                    case "user level":
-                        return user.getLevel();
+                boolean rightField = false;
+                if (fieldConditions.length > 0) {
+                    for (FieldConditionTemplate affectedField : fieldConditions) {
+                        if (Battle.getWeather(thisMove).compare(affectedField)) {
+                            rightField = true;
+                            break;
+                        }
+                    }
+                } else {
+                    rightField = true;
+                }
 
-                    case "target HP":
-                        return Integer.max((int) (target.getCurrentHP()*damageValue), 1);
+                if (!rightField) {
+                    return (double) thisMove.getAccuracy();
+                }
+
+                return accuracy;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return (double) thisMove.getAccuracy();
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildModifyTarget(
+        MoveEffectDTO dto,
+        Map<String, AbilityTemplate> abilityMap,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final MoveTarget moveTarget = FactoryTools.convertEnum(dto.moveTarget, MoveTarget.class);
+        final AbilityTemplate ability = FactoryTools.convertObject(dto.ability, abilityMap);
+        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                boolean rightAbility = ability != null ? user.getAbility().compare(ability) : true;
+
+                boolean rightField = false;
+                if (fieldConditions.length > 0) {
+                    for (FieldConditionTemplate affectedField : fieldConditions) {
+                        if (Battle.getWeather(thisMove).compare(affectedField)) {
+                            rightField = true;
+                            break;
+                        }
+
+                        if (Battle.getTerrain().compare(affectedField) && user.isGrounded(null)) {
+                            rightField = true;
+                            break;
+                        }
+
+                        for (FieldCondition fieldCondition : Battle.generalField) {
+                            if (fieldCondition.compare(affectedField)) {
+                                rightField = true;
+                                break;
+                            }
+                        }
+
+                        for (FieldCondition fieldCondition : Battle.teams.get(user.getTeam()).getFieldConditions()) {
+                            if (fieldCondition.compare(affectedField)) {
+                                rightField = true;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    rightField = true;
+                }
+
+                if (!rightAbility || !rightField) {
+                    return thisMove.getMoveTarget(true);
+                }
+
+                return moveTarget;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return thisMove.getMoveTarget(true);
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildStatusCondition(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, StatusConditionTemplate> statusConditionMap
+    ) {
+        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
+
+                int statusConditionIndex = (int) (Math.random()*statusConditions.length);
+                StatusConditionTemplate statusCondition = statusConditions[statusConditionIndex];
+
+                boolean specialCondition = true;
+                boolean willInflict = true;
+                switch (statusCondition.getID()) {
+                    case "infatuation":
+                        willInflict = !user.getGender().equals("Unknown") &&
+                                      !targetPokemon.getGender().equals("Unknown") &&
+                                      !targetPokemon.getGender().equals(user.getGender());
+                        break;
+
+                    case "destiny_bond":
+                        willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("destiny_bond")) == null;
+                        break;
+
+                    case "suppressed_ability":
+                        willInflict = !targetPokemon.getAbility().isNotSuppressable();
+                        break;
+
+                    case "magnet_rise":
+                        willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("ingrain")) == null;
+                        break;
+
+                    case "drowsiness":
+                        willInflict = targetPokemon.getNonVolatileStatus().compare(statusConditionMap.get("none"));
+                        break;
 
                     default:
-                        return 0;
+                        specialCondition = false;
+                        break;
+                }
+
+                if (specialCondition) {
+                    if (condition == MoveEffectActivation.TryUseTarget) {
+                        return new boolean[] {willInflict, true};
+                    } else if (!willInflict) {
+                        return false;
+                    }
+                }
+
+                Pokemon pokemon;
+                if (condition != MoveEffectActivation.TryUseTarget && condition != MoveEffectActivation.TestImmunities) {
+                    pokemon = targetPokemon;
+                } else {
+                    pokemon = new Pokemon(targetPokemon, true);
+                }
+
+                boolean[] success = statusCondition.apply(pokemon, thisMove, null, showMessages, false);
+
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {success[0], success[2]};
+                } else if (condition == MoveEffectActivation.TestImmunities) {
+                    return success[1];
+                } else {
+                    return success[0];
                 }
             },
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return 0;
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {false, true};
+                }
+                return false;
             }
+        };
+    }
+
+    public static MoveEffectFunction[] buildRequiresStatus(
+        MoveEffectDTO dto,
+        Map<String, StatusConditionTemplate> statusConditionMap
+    ) {
+        final StatusConditionTemplate statusCondition = FactoryTools.convertObject(dto.statusCondition, statusConditionMap);
+        final String victim = dto.target;
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon statusVictim = victim.equals("user") ? user : target;
+
+                if (statusVictim.getNonVolatileStatus().compare(statusCondition)) {
+                    return new boolean[] {true, true};
+                }
+                return new boolean[] {false, true};
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return new boolean[] {false, true};
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildRemoveStatus(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, StatusConditionTemplate> statusConditionMap
+    ) {
+        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                List<Pokemon> targets = new ArrayList<>();
+                if (effectTarget == EffectTarget.User) {
+                    targets.add(user);
+                } else if (effectTarget == EffectTarget.Target) {
+                    targets.add(target);
+                } else if (effectTarget == EffectTarget.All) {
+                    targets = Battle.orderActivePokemonList();
+                }
+
+                for (Pokemon targetPokemon : targets) {
+                    if (statusConditions.length > 0) {
+                        for (StatusConditionTemplate statusCondition : statusConditions) {
+                            if (targetPokemon.getNonVolatileStatus().compare(statusCondition)) {
+                                targetPokemon.endNonVolatileStatus(true);
+                                continue;
+                            }
+
+                            for (StatusCondition vol : targetPokemon.getVolatileStatusList()) {
+                                if (vol.compare(statusCondition)) {
+                                    targetPokemon.endVolatileStatus(vol, true);
+                                }
+                            }
+                            targetPokemon.orderVolatileStatusList();
+                        }
+                    } else {
+                        targetPokemon.endNonVolatileStatus(true);
+                    }
+                }
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildCallStat(MoveEffectDTO dto) {
+        final StatName calledStat = FactoryTools.convertEnum(dto.stat, StatName.class);
+        final String owner = dto.target;
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon statOwner = owner.equals("user") ? user : target;
+                return statOwner.getStat(calledStat);
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return stat;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildStatChange(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
+        final int[] stages = dto.stages;
+        final FieldConditionTemplate[] goodFieldConditions = FactoryTools.convertObjectArray(dto.goodFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
+
+                Pokemon pokemon;
+                if (condition != MoveEffectActivation.TryUseTarget) {
+                    pokemon = targetPokemon;
+                } else {
+                    pokemon = new Pokemon(targetPokemon, true);
+                }
+
+                boolean changed = false;
+                for (int i = 0; i < stats.length; i++) {
+                    StatName changedStat = stats[i];
+                    int changeStages = stages[i];
+
+                    for (FieldConditionTemplate fieldCondition : goodFieldConditions) {
+                        if (Battle.getWeather(thisMove).compare(fieldCondition)) {
+                            changeStages *= 2;
+                            break;
+                        }
+                    }
+
+                    if (pokemon.getStat(changedStat).change(
+                        changeStages,
+                        thisMove,
+                        user,
+                        true,
+                        false
+                    )) {
+                        changed = true;
+                    }
+                }
+
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {changed, false};
+                }
+                return changed;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {false, true};
+                }
+                return false;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildCutHPStatChange(
+        MoveEffectDTO dto,
+        Map<String, AbilityTemplate> abilityMap,
+        Map<String, StatusConditionTemplate> statusConditionMap
+    ) {
+        final double damageValue = FactoryTools.convertFraction(dto.damageFraction);
+        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
+        final int[] stages = dto.stages;
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon pokemon;
+                if (condition != MoveEffectActivation.TryUseSelf) {
+                    pokemon = user;
+                } else {
+                    pokemon = new Pokemon(user, true);
+                }
+
+                int cutHP = Integer.max((int) (pokemon.getHP()*damageValue), 1);
+                if (pokemon.getCurrentHP() <= cutHP) {
+                    if (condition == MoveEffectActivation.TryUseSelf) {
+                        return new boolean[] {false, true};
+                    }
+                    return false;
+                }
+
+                pokemon.setCurrentHP(pokemon.getCurrentHP() - cutHP);
+
+                boolean changed = false;
+                for (int i = 0; i < stats.length; i++) {
+                    StatName changedStat = stats[i];
+                    int changeStages = stages[i];
+
+                    if (pokemon.getStat(changedStat).change(
+                        changeStages,
+                        thisMove,
+                        user,
+                        false,
+                        false
+                    )) {
+                        changed = true;
+                    }
+                }
+
+                if (changed && condition != MoveEffectActivation.TryUseSelf) {
+                    String key = !pokemon.getAbility().compare(abilityMap.get("contrary")) ||
+                                 pokemon.getVolatileStatus(statusConditionMap.get("suppressed_ability")) != null
+                        ? "boost" : "drop";
+
+                    MessageHandler.add(thisMove.getMessages().getName(), key, Map.of(
+                        "Pokemon", pokemon.getName(true, false)
+                    ));
+                }
+
+                if (condition == MoveEffectActivation.TryUseSelf) {
+                    return new boolean[] {changed, true};
+                }
+                return changed;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.TryUseSelf) {
+                    return new boolean[] {false, true};
+                }
+                return false;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildSplitStats(MoveEffectDTO dto) {
+        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                for (StatName statName : stats) {
+                    int newStat = (user.getStat(statName).getValue() + target.getStat(statName).getValue())/2;
+                    user.getStat(statName).setValue(newStat);
+                    target.getStat(statName).setValue(newStat);
+                }
+
+                MessageHandler.add(thisMove.getMessages().getName(), "use", Map.of(
+                    "Pokemon", user.getName(true, false)
+                ));
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildSwapStatStages(MoveEffectDTO dto) {
+        final StatName[] stats = FactoryTools.convertEnumArray(dto.stats, StatName.class).toArray(new StatName[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                for (StatName statName : stats) {
+                    int userStages = user.getStat(statName).getTrueStages();
+                    int targetStages = target.getStat(statName).getTrueStages();
+
+                    user.getStat(statName).setStages(targetStages);
+                    target.getStat(statName).setStages(userStages);
+                }
+
+                MessageHandler.add(thisMove.getMessages().getName(), "use", Map.of(
+                    "Pokemon", user.getName(true, false)
+                ));
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildResetStats(EffectTarget effectTarget) {
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                List<Pokemon> targets = new ArrayList<>();
+                if (effectTarget == EffectTarget.User) {
+                    targets.add(user);
+                } else if (effectTarget == EffectTarget.Target) {
+                    targets.add(target);
+                } else if (effectTarget == EffectTarget.All) {
+                    targets = Battle.orderActivePokemonList();
+                }
+
+                for (Pokemon pokemon : targets) {
+                    for (Stat pokemonStat : pokemon.getStats()) {
+                        pokemonStat.setStages(0);
+                    }
+                }
+
+                MessageHandler.add("stat_change", "reset", null);
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildIgnoreStats(
+        MoveEffectDTO dto,
+        Map<String, StatTemplate> statMap
+    ) {
+        final StatTemplate[] stats = FactoryTools.convertObjectArray(dto.stats, statMap).toArray(new StatTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                boolean rightStat = false;
+                if (stats.length > 0) {
+                    for (StatTemplate ignoredStat : stats) {
+                        if (ignoredStat.compare(stat)) {
+                            rightStat = true;
+                            break;
+                        }
+                    }
+                } else {
+                    rightStat = true;
+                }
+
+                if (!rightStat) {
+                    return stat.getTrueStages();
+                }
+
+                return 0;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return stat.getTrueStages();
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildFieldCondition(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final FieldConditionTemplate fieldCondition = FactoryTools.convertObject(dto.fieldCondition, fieldConditionMap);
+        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                int team;
+                switch (effectTarget) {
+                    case EffectTarget.User:
+                        team = user.getTeam();
+                        break;
+
+                    case EffectTarget.Target:
+                        team = 1 - user.getTeam();
+                        break;
+
+                    default:
+                        team = -1;
+                        break;
+                }
+
+                boolean rightField = false;
+                if (fieldConditions.length > 0) {
+                    for (FieldConditionTemplate affectedField : fieldConditions) {
+                        if (Battle.getWeather(thisMove).compare(affectedField)) {
+                            rightField = true;
+                            break;
+                        }
+                    }
+                } else {
+                    rightField = true;
+                }
+
+                if (!rightField) {
+                    if (condition == MoveEffectActivation.TryUseSelf) {
+                        return new boolean[] {false, true};
+                    }
+                    return null;
+                }
+
+                boolean[] success = fieldCondition.apply(thisMove, condition == MoveEffectActivation.TryUseSelf, team, null, true);
+
+                if (condition == MoveEffectActivation.TryUseSelf) {
+                    return success;
+                }
+                return null;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.TryUseSelf) {
+                    return new boolean[] {false, true};
+                }
+                return null;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildRemoveField(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final FieldConditionTemplate[] fieldConditions = FactoryTools.convertObjectArray(dto.fieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
+        final String[] fieldConditionsGeneral = dto.fieldConditionsGeneral;
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
+                int team = effectTarget == EffectTarget.All ? -1 : targetPokemon.getTeam();
+
+                if (team != -1) {
+                    Team battleTeam = Battle.teams.get(targetPokemon.getTeam());
+                    for (FieldConditionTemplate removedCondition : fieldConditions) {
+                        for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
+                            if (fieldCondition.compare(removedCondition)) {
+                                fieldCondition.end();
+                            }
+                        }
+                    }
+                } else {
+                    if (fieldConditionsGeneral.length > 0) {
+                        for (String generalConditions : fieldConditionsGeneral) {
+                            switch (generalConditions) {
+                                case "weather":
+                                    Battle.getTrueWeather().end();
+                                    break;
+
+                                case "terrain":
+                                    Battle.getTerrain().end();
+                                    break;
+
+                                default:
+                                    break;
+                            }
+                        }
+                    }
+
+                    for (FieldConditionTemplate removedCondition : fieldConditions) {
+                        if (Battle.getTrueWeather().compare(removedCondition)) {
+                            Battle.getTrueWeather().end();
+                        }
+
+                        if (Battle.getTerrain().compare(removedCondition)) {
+                            Battle.getTerrain().end();
+                        }
+
+                        for (FieldCondition fieldCondition : Battle.generalField) {
+                            if (fieldCondition.compare(removedCondition)) {
+                                fieldCondition.end();
+                            }
+                        }
+
+                        for (Team battleTeam : Battle.teams) {
+                            for (FieldCondition fieldCondition : battleTeam.getFieldConditions()) {
+                                if (fieldCondition.compare(removedCondition)) {
+                                    fieldCondition.end();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildRemoveItem(
+        MoveEffectDTO dto,
+        EffectTarget effectTarget,
+        Map<String, ItemTemplate> itemMap
+    ) {
+        final ItemType itemType = FactoryTools.convertEnum(dto.itemType, ItemType.class);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                Pokemon targetPokemon = effectTarget == EffectTarget.User ? user : target;
+
+                if (targetPokemon.getItem().compare(itemMap.get("none"))) {
+                    return null;
+                }
+
+                if (targetPokemon != user &&
+                    targetPokemon.getAbility().shouldActivate(thisMove, AbilityActivation.TryRemoveItem) &&
+                    !((boolean) targetPokemon.getAbility().activate(targetPokemon, user, thisMove, null, null, 0, null, null, null, 0, true, AbilityActivation.TryRemoveItem))) {
+                    return null;
+                }
+
+                if (targetPokemon.getItem().getType() == ItemType.ZCrystal ||
+                    targetPokemon.getItem().heldByValidUser(true) && targetPokemon.getItem().isTetheredToValidUser()) {
+                    return null;
+                }
+
+                if (itemType != null && targetPokemon.getItem().getType() != itemType) {
+                    return null;
+                }
+
+                MessageHandler.add(thisMove.getMessages().getName(), "remove item", Map.of(
+                    "Pokemon", user.getName(true, false),
+                    "Target", targetPokemon.getName(true, false),
+                    "Item", targetPokemon.getItem().getName()
+                ));
+
+                targetPokemon.getItem().setConsumed(true);
+                targetPokemon.getItem().consume(false, true);
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildCharge(
+        MoveEffectDTO dto,
+        Map<String, StatusConditionTemplate> statusConditionMap,
+        Map<String, FieldConditionTemplate> fieldConditionMap
+    ) {
+        final boolean semiInvulnerable = dto.semiInvulnerable;
+        final FieldConditionTemplate[] quickChargeFieldConditions = FactoryTools.convertObjectArray(dto.quickChargeFieldConditions, fieldConditionMap).toArray(new FieldConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                StatusConditionTemplate charge = semiInvulnerable ?
+                    statusConditionMap.get("semi_invulnerable_charging_turn") :
+                    statusConditionMap.get("charging_turn");
+                StatusCondition chargeCondition = user.getVolatileStatus(charge);
+
+                if (condition == MoveEffectActivation.CallMoveTarget) {
+                    if (chargeCondition == null) {
+                        return MoveTarget.User;
+                    }
+                    return thisMove.getMoveTarget(true);
+                }
+
+                if (condition == MoveEffectActivation.AfterMove) {
+                    if (chargeCondition == null) {
+                        user.setReadiedMove(thisMove);
+                        charge.apply(user, thisMove, null, true, false);
+                        user.setReadiedMoveTarget(thisMove.getSelectedTargets());
+
+                        MessageHandler.add(thisMove.getMessages().getName(), "charge", Map.of(
+                            "Pokemon", user.getName(true, false)
+                        ));
+
+                        if (thisMove.primaryShouldActivate(MoveEffectActivation.AfterCharge)) {
+                            thisMove.activatePrimary(user, target, type, damage, hit, stat, showMessages, MoveEffectActivation.AfterCharge);
+                        }
+
+                        boolean rightField = false;
+                        if (quickChargeFieldConditions.length > 0) {
+                            for (FieldConditionTemplate affectedField : quickChargeFieldConditions) {
+                                if (Battle.getWeather(thisMove).compare(affectedField)) {
+                                    rightField = true;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (rightField) {
+                            MessageHandler.add(thisMove.getMessages().getName(), "quick charge", Map.of(
+                                "Pokemon", user.getName(true, false)
+                            ));
+
+                            Battle.addAction(new Action(thisMove, user, user.getReadiedMoveTarget()), user.getCurrentAction());
+                        }
+                    } else {
+                        user.setReadiedMove(null);
+                        user.endVolatileStatus(chargeCondition, true);
+                        user.setReadiedMoveTarget(null);
+                    }
+                }
+                if (condition == MoveEffectActivation.Fail) {
+                    user.setReadiedMove(null);
+                    user.endVolatileStatus(chargeCondition, true);
+                    user.setReadiedMoveTarget(null);
+                }
+
+                return null;
+            },
+
+            // default
+            null
         };
     }
 
@@ -1666,6 +1481,163 @@ public class MoveEffectFactory {
 
             // default
             null
+        };
+    }
+
+    public static MoveEffectFunction[] buildRecoil(MoveEffectDTO dto) {
+        final String recoilType = dto.recoilType;
+        final double damageValue = FactoryTools.convertFraction(dto.damageFraction);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                int recoilDamage = recoilType.equals("damage") ? damage.amount : user.getHP();
+
+                switch (recoilType) {
+                    case "damage":
+                        recoilDamage = (int) Math.floor(recoilDamage*damageValue);
+                        break;
+
+                    case "HP":
+                        recoilDamage = (int) Math.ceil(recoilDamage*damageValue);
+                        break;
+
+                    default:
+                        recoilDamage = (int) Math.round(recoilDamage*damageValue);
+                        break;
+                }
+                recoilDamage = Integer.max(recoilDamage, 1);
+
+                MessageStorage message = new MessageStorage(
+                    "modify_health", "recoil", Map.of(
+                        "Pokemon", user.getName(true, false)
+                    )
+                );
+
+                Damage.indirectDamage(user, user, recoilDamage, 0, DamageSource.Recoil, thisMove, message);
+
+                return null;
+            },
+
+            // default
+            null
+        };
+    }
+
+    public static MoveEffectFunction[] buildCounter(
+        MoveEffectDTO dto,
+        Map<String, StatusConditionTemplate> statusConditionMap
+    ) {
+        final double modifier = dto.modifier;
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                StatusCondition counterCondition = user.getVolatileStatus(statusConditionMap.get("countering"));
+
+                if (condition == MoveEffectActivation.ChangeTarget) {
+                    if (counterCondition != null &&
+                        counterCondition.getAffectedMove() != null) {
+                        return counterCondition.getAffectedMove().getUser();
+                    }
+                    return user;
+                }
+
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    if (counterCondition == null) {
+                        return new boolean[] {false, true};
+                    }
+
+                    Action targetAction = Battle.findAction(target, false);
+                    if (!Battle.actionIsAfterOther(user.getCurrentAction(), targetAction)) {
+                        return new boolean[] {false, true};
+                    }
+
+                    return new boolean[] {counterCondition.getCounter() > 0, true};
+                }
+
+                if (condition == MoveEffectActivation.FixedDamage) {
+                    return (int) Math.floor(counterCondition.getCounter()*modifier);
+                }
+
+                return null;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.ChangeTarget) {
+                    return user;
+                } else if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {false, true};
+                } else if (condition == MoveEffectActivation.FixedDamage) {
+                    return 0;
+                }
+                return null;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildOHKO(
+        MoveEffectDTO dto,
+        Map<String, TypeTemplate> typeMap
+    ) {
+        final String specialOHKO = dto.specialOHKO != null ? dto.specialOHKO : "";
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {user.getLevel() >= target.getLevel(), true};
+                }
+
+                if (condition == MoveEffectActivation.OneHitKOAccuracy) {
+                    int baseHitChance = 30;
+                    if (specialOHKO.equals("sheer_cold") &&
+                        !user.hasType(typeMap.get("ice"))) {
+                        baseHitChance = 20;
+                    }
+                    double hitChance = (user.getLevel() - target.getLevel() + baseHitChance);
+                    return Math.random() < hitChance/100.0;
+                }
+
+                if (condition == MoveEffectActivation.FixedDamage) {
+                    MessageHandler.add("modify_health", "ohko", null);
+                    return target.getHP();
+                }
+
+                return null;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {false, true};
+                } else if (condition == MoveEffectActivation.OneHitKOAccuracy) {
+                    return false;
+                } else if (condition == MoveEffectActivation.FixedDamage) {
+                    return 0;
+                }
+                return null;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildFusion(
+        MoveEffectDTO dto,
+        Map<String, MoveTemplate> moveMap
+    ) {
+        final MoveTemplate move = FactoryTools.convertObject(dto.move, moveMap);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                if (Battle.lastUsedMove != null &&
+                    Battle.lastUsedMove.compare(move)) {
+                    return thisMove.getPower(true, true, target, hit) * 2.0;
+                }
+                return thisMove.getPower(true, true, target, hit);
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return thisMove.getPower(true, true, target, hit);
+            }
         };
     }
 
@@ -1827,27 +1799,30 @@ public class MoveEffectFactory {
         };
     }
 
-    public static MoveEffectFunction[] buildZReset(Map<String, Message> messageMap) {
+    public static MoveEffectFunction[] buildFailAlone(MoveEffectDTO dto) {
+        final boolean singlesOnly = dto.singlesOnly;
+
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                boolean reset = false;
-                for (Stat userStat : user.getStats()) {
-                    if (userStat.getStages(null, null) < 0) {
-                        userStat.setStages(0);
-                        reset = true;
+                if (Battle.format == BattleFormat.Singles) {
+                    return new boolean[] {false, true};
+                }
+
+                if (!singlesOnly) {
+                    if (Battle.getActivePokemon(user.getTeam()).size() == 1) {
+                        return new boolean[] {false, true};
                     }
                 }
-                if (reset) {
-                    MessageHandler.add("stat_change", "reset Z", Map.of(
-                        "Pokemon", user.getName(true, false)
-                    ));
-                }
-                return reset;
+
+                return new boolean[] {true, true};
             },
 
             // default
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return false;
+                if (condition == MoveEffectActivation.TryUseSelf) {
+                    return new boolean[] {false, true};
+                }
+                return null;
             }
         };
     }
@@ -1892,53 +1867,35 @@ public class MoveEffectFactory {
         };
     }
 
+    public static MoveEffectFunction[] buildZReset(Map<String, Message> messageMap) {
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                boolean reset = false;
+                for (Stat userStat : user.getStats()) {
+                    if (userStat.getStages(null, null) < 0) {
+                        userStat.setStages(0);
+                        reset = true;
+                    }
+                }
+                if (reset) {
+                    MessageHandler.add("stat_change", "reset Z", Map.of(
+                        "Pokemon", user.getName(true, false)
+                    ));
+                }
+                return reset;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return false;
+            }
+        };
+    }
+
     public static MoveEffectFunction[] buildZHealUser() {
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 return Damage.heal(user, thisMove, user.getHP(), true, true);
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return false;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildZCurse(Map<String, TypeTemplate> typeMap) {
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                boolean ghostUser = false;
-                for (Type userType : user.getTypes()) {
-                    if (userType.compare(typeMap.get("ghost"))) {
-                        ghostUser = true;
-                        break;
-                    }
-                }
-
-                if (ghostUser) {
-                    return Damage.heal(user, thisMove, user.getHP(), true, true);
-                } else {
-                    return user.getStat(StatName.Atk).change(1, thisMove, user, true, true);
-                }
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return false;
-            }
-        };
-    }
-
-    public static MoveEffectFunction[] buildZStatusCondition(
-        MoveEffectDTO dto,
-        Map<String, StatusConditionTemplate> statusConditionMap
-    ) {
-        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
-
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return statusConditions[0].apply(user, thisMove, null, true, true)[0];
             },
 
             // default
@@ -1983,6 +1940,49 @@ public class MoveEffectFactory {
 
             // default
             null
+        };
+    }
+
+    public static MoveEffectFunction[] buildZStatusCondition(
+        MoveEffectDTO dto,
+        Map<String, StatusConditionTemplate> statusConditionMap
+    ) {
+        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return statusConditions[0].apply(user, thisMove, null, true, true)[0];
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return false;
+            }
+        };
+    }
+
+    public static MoveEffectFunction[] buildZCurse(Map<String, TypeTemplate> typeMap) {
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                boolean ghostUser = false;
+                for (Type userType : user.getTypes()) {
+                    if (userType.compare(typeMap.get("ghost"))) {
+                        ghostUser = true;
+                        break;
+                    }
+                }
+
+                if (ghostUser) {
+                    return Damage.heal(user, thisMove, user.getHP(), true, true);
+                } else {
+                    return user.getStat(StatName.Atk).change(1, thisMove, user, true, true);
+                }
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return false;
+            }
         };
     }
 
