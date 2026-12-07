@@ -1865,9 +1865,7 @@ public class Battle {
 
         if (accuracy != -1) {
             double modAccuracy = user.getStat(StatName.Acc).getStages(target, move);
-            if (!move.hasInherentProperty(InherentProperty.IgnoresDefensiveAndEvasionStages)) {
-                modAccuracy -= target.getStat(StatName.Eva).getStages(user, move);
-            }
+            modAccuracy -= target.getStat(StatName.Eva).getStages(user, move);
 
             if (modAccuracy > 6) {
                 modAccuracy = 6;

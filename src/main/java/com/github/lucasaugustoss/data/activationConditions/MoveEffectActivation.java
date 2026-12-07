@@ -43,10 +43,12 @@ public enum MoveEffectActivation {
     CallMoveTarget,
     CallMoveTargetTrue,
     CallNotVeryEffective,
+    CallOpponentStatStages,
     CallPower,
     CallSuperEffective,
     CallType,
     CallTypeStart,
+    CallUserStatStages,
 
 
 /* PROPRIEDADES */

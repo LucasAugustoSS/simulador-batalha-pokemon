@@ -22,6 +22,7 @@ import com.github.lucasaugustoss.data.objects.templates.AbilityTemplate;
 import com.github.lucasaugustoss.data.objects.templates.FieldConditionTemplate;
 import com.github.lucasaugustoss.data.objects.templates.ItemTemplate;
 import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
+import com.github.lucasaugustoss.data.objects.templates.StatTemplate;
 import com.github.lucasaugustoss.data.objects.templates.StatusConditionTemplate;
 import com.github.lucasaugustoss.data.objects.templates.TypeTemplate;
 import com.github.lucasaugustoss.data.properties.items.ItemType;
@@ -45,6 +46,7 @@ public class MoveEffectFactory {
         Map<String, PokemonTemplate> pokemonMap,
         Map<String, TypeTemplate> typeMap,
         Map<String, AbilityTemplate> abilityMap,
+        Map<String, StatTemplate> statMap,
         Map<String, ItemTemplate> itemMap,
         Map<String, StatusConditionTemplate> statusConditionMap,
         Map<String, FieldConditionTemplate> fieldConditionMap,
@@ -137,6 +139,10 @@ public class MoveEffectFactory {
                 effect = buildHPPowerScaleCalc(dto);
                 break;
 
+            case "ignore_stats":
+                effect = buildIgnoreStats(dto, statMap);
+                break;
+
             case "requires_status":
                 effect = buildRequiresStatus(dto, statusConditionMap);
                 break;
@@ -223,11 +229,6 @@ public class MoveEffectFactory {
 
             case "z_heal_replacement":
                 effect = buildZHealReplacement(moveMap);
-                break;
-
-            // temporário
-            case "z_doubles_placeholder":
-                effect = buildZDoublesPlaceholder();
                 break;
 
             case "other":
@@ -1137,6 +1138,40 @@ public class MoveEffectFactory {
         };
     }
 
+    public static MoveEffectFunction[] buildIgnoreStats(
+        MoveEffectDTO dto,
+        Map<String, StatTemplate> statMap
+    ) {
+        final StatTemplate[] stats = FactoryTools.convertObjectArray(dto.stats, statMap).toArray(new StatTemplate[0]);
+
+        return new MoveEffectFunction[] {
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                boolean rightStat = false;
+                if (stats.length > 0) {
+                    for (StatTemplate ignoredStat : stats) {
+                        if (ignoredStat.compare(stat)) {
+                            rightStat = true;
+                            break;
+                        }
+                    }
+                } else {
+                    rightStat = true;
+                }
+
+                if (!rightStat) {
+                    return stat.getTrueStages();
+                }
+
+                return 0;
+            },
+
+            // default
+            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+                return stat.getTrueStages();
+            }
+        };
+    }
+
     public static MoveEffectFunction[] buildRequiresStatus(
         MoveEffectDTO dto,
         Map<String, StatusConditionTemplate> statusConditionMap
@@ -1660,6 +1695,7 @@ public class MoveEffectFactory {
                     null,
                     null,
                     null,
+                    null,
                     statusConditionMap,
                     fieldConditionMap,
                     null,
@@ -1947,19 +1983,6 @@ public class MoveEffectFactory {
 
             // default
             null
-        };
-    }
-
-    public static MoveEffectFunction[] buildZDoublesPlaceholder() {
-        return new MoveEffectFunction[] {
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return true;
-            },
-
-            // default
-            (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-                return true;
-            }
         };
     }
 

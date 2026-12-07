@@ -11,6 +11,7 @@ import com.github.lucasaugustoss.data.objects.templates.AbilityTemplate;
 import com.github.lucasaugustoss.data.objects.templates.FieldConditionTemplate;
 import com.github.lucasaugustoss.data.objects.templates.ItemTemplate;
 import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
+import com.github.lucasaugustoss.data.objects.templates.StatTemplate;
 import com.github.lucasaugustoss.data.objects.templates.StatusConditionTemplate;
 import com.github.lucasaugustoss.data.objects.templates.TypeTemplate;
 import com.github.lucasaugustoss.data.properties.moves.Category;
@@ -71,6 +72,7 @@ public class MoveFactory {
         Map<String, PokemonTemplate> pokemonMap,
         Map<String, TypeTemplate> typeMap,
         Map<String, AbilityTemplate> abilityMap,
+        Map<String, StatTemplate> statMap,
         Map<String, ItemTemplate> itemMap,
         Map<String, StatusConditionTemplate> statusConditionMap,
         Map<String, FieldConditionTemplate> fieldConditionMap,
@@ -88,6 +90,7 @@ public class MoveFactory {
                         pokemonMap,
                         typeMap,
                         abilityMap,
+                        statMap,
                         itemMap,
                         statusConditionMap,
                         fieldConditionMap,
@@ -106,6 +109,7 @@ public class MoveFactory {
                         pokemonMap,
                         typeMap,
                         abilityMap,
+                        statMap,
                         itemMap,
                         statusConditionMap,
                         fieldConditionMap,
@@ -123,6 +127,7 @@ public class MoveFactory {
                         pokemonMap,
                         typeMap,
                         abilityMap,
+                        statMap,
                         itemMap,
                         statusConditionMap,
                         fieldConditionMap,

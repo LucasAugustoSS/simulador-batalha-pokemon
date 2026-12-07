@@ -5,11 +5,11 @@ import java.util.Map;
 import com.github.lucasaugustoss.data.activationConditions.AbilityActivation;
 import com.github.lucasaugustoss.data.activationConditions.FieldActivation;
 import com.github.lucasaugustoss.data.activationConditions.ItemActivation;
+import com.github.lucasaugustoss.data.activationConditions.MoveEffectActivation;
 import com.github.lucasaugustoss.data.messages.MessageHandler;
 import com.github.lucasaugustoss.data.objects.Data;
 import com.github.lucasaugustoss.data.objects.templates.StatTemplate;
 import com.github.lucasaugustoss.data.properties.moves.Category;
-import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
 import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.data.properties.stats.StatType;
 import com.github.lucasaugustoss.simulator.Battle;
@@ -111,8 +111,7 @@ public class Stat {
                 }
             }
         } else if (treatedAs == StatType.Defensive) {
-            if (!move.hasInherentProperty(InherentProperty.IgnoresDefensiveAndEvasionStages) &&
-                (stages <= 0 || !criticalHit)) {
+            if (stages <= 0 || !criticalHit) {
                 double val = 1 + Math.abs(stages)*0.5;
                 effectiveValue = (int) (stages >= 0 ? effectiveValue*val : effectiveValue/val);
             }
@@ -180,11 +179,22 @@ public class Stat {
     }
 
     public int getStages(Pokemon opponent, Move move) {
+        if (move != null && move.getUser() == pokemon &&
+            move.primaryShouldActivate(MoveEffectActivation.CallUserStatStages)) {
+            return (int) move.activatePrimary(pokemon, opponent, null, null, 0, this, true, MoveEffectActivation.CallUserStatStages);
+        }
+
         if (opponent != null && pokemon != opponent) {
+            if (move != null && move.getUser() == opponent &&
+                move.primaryShouldActivate(MoveEffectActivation.CallOpponentStatStages)) {
+                return (int) move.activatePrimary(opponent, pokemon, null, null, 0, this, true, MoveEffectActivation.CallOpponentStatStages);
+            }
+
             if (opponent.getAbility().shouldActivate(move, AbilityActivation.CallOpponentStatStages)) {
                 return (int) opponent.getAbility().activate(opponent, pokemon, move, null, null, 0, null, null, this, 0, true, AbilityActivation.CallOpponentStatStages);
             }
         }
+
         return stages;
     }
 

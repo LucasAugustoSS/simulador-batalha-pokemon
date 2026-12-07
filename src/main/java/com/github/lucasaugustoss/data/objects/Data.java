@@ -84,8 +84,8 @@ public class Data {
 
         moveFactory.convertObjects(
             MoveList, PokemonList, TypeList,
-            AbilityList, ItemList, StatusConditionList,
-            FieldConditionList, MessageList
+            AbilityList, StatList, ItemList,
+            StatusConditionList, FieldConditionList, MessageList
         );
         this.RegularMoveList = regularMoveList(new ArrayList<>(this.MoveList.values()));
 

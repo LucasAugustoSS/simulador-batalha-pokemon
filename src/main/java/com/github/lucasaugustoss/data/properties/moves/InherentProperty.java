@@ -9,7 +9,6 @@ public enum InherentProperty {
     GravityUnusable,
     HitsAirborne,
     IgnoresAbility,
-    IgnoresDefensiveAndEvasionStages,
     IgnoresProtection,
     IgnoresSubstitute,
     MetronomeUncallable,

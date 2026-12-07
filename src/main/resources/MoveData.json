@@ -2399,7 +2399,14 @@
         "critRatio": 1,
         "contact": true,
         "moveTarget": "Normal",
-        "inherentProperties": ["IgnoresDefensiveAndEvasionStages"]
+        "primaryEffect": [
+            {
+                "type": "ignore_stats",
+                "effectTarget": "Target",
+                "stats": ["Def", "SpD", "Eva"],
+                "activation": ["CallOpponentStatStages"]
+            }
+        ]
     },
 
     "dazzling_gleam": {
@@ -10253,8 +10260,15 @@
         "critRatio": 1,
         "contact": true,
         "moveTarget": "Normal",
-        "moveTypes": ["Slicing"],
-        "inherentProperties": ["IgnoresDefensiveAndEvasionStages"]
+        "primaryEffect": [
+            {
+                "type": "ignore_stats",
+                "effectTarget": "Target",
+                "stats": ["Def", "SpD", "Eva"],
+                "activation": ["CallOpponentStatStages"]
+            }
+        ],
+        "moveTypes": ["Slicing"]
     },
 
     "safeguard": {
