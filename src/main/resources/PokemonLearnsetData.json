@@ -953,6 +953,43 @@
         "sucker_punch"
     ],
 
+    "hoothoot": [
+        "air_slash",
+        "confusion",
+        "defog",
+        "dream_eater",
+        "echoed_voice",
+        "extrasensory",
+        "growl",
+        "hypnosis",
+        "moonblast",
+        "peck",
+        "reflect",
+        "roost",
+        "tackle",
+        "take_down",
+        "uproar"
+    ],
+
+    "noctowl": [
+        "air_slash",
+        "confusion",
+        "defog",
+        "dream_eater",
+        "echoed_voice",
+        "extrasensory",
+        "growl",
+        "hypnosis",
+        "moonblast",
+        "peck",
+        "reflect",
+        "roost",
+        "sky_attack",
+        "tackle",
+        "take_down",
+        "uproar"
+    ],
+
     "pichu": [
         "charm",
         "nasty_plot",
