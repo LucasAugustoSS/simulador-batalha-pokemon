@@ -919,6 +919,40 @@
         "water_gun"
     ],
 
+    "sentret": [
+        "amnesia",
+        "baton_pass",
+        "defense_curl",
+        "double_edge",
+        "follow_me",
+        "fury_swipes",
+        "helping_hand",
+        "hyper_voice",
+        "quick_attack",
+        "rest",
+        "scratch",
+        "slam",
+        "sucker_punch"
+    ],
+
+    "furret": [
+        "agility",
+        "amnesia",
+        "baton_pass",
+        "coil",
+        "defense_curl",
+        "double_edge",
+        "follow_me",
+        "fury_swipes",
+        "helping_hand",
+        "hyper_voice",
+        "quick_attack",
+        "rest",
+        "scratch",
+        "slam",
+        "sucker_punch"
+    ],
+
     "pichu": [
         "charm",
         "nasty_plot",
