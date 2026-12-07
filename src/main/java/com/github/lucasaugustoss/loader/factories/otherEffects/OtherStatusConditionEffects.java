@@ -441,9 +441,17 @@ public class OtherStatusConditionEffects {
 
     public static final StatusConditionEffectFunction center_of_attention =
         (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
+            boolean immune = false;
+
             if (Damage.ineffectiveStatus(thisCondition.getCausingMove(), opponent)) {
-                return move.getTargets().getTargets().get(0).convertTarget();
+                immune = true;
             }
+            if (opponent.getAbility().shouldActivate(move, AbilityActivation.TryHitUser) &&
+                ((boolean[]) opponent.getAbility().activate(opponent, pokemon, move, null, null, 0, null, null, null, 0, false, AbilityActivation.TryHitUser))[0]) {
+                immune = true;
+            }
+
+            if (immune) return move.getTargets().getTargets().get(0).convertTarget();
 
             if (move.primaryShouldActivate(MoveEffectActivation.Redirected)) {
                 move.activatePrimary(opponent, pokemon, null, null, hit, null, true, MoveEffectActivation.Redirected);
