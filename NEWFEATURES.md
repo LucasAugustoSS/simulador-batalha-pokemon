@@ -121,6 +121,7 @@
   - Movimento exclusivo de Botempest.
   - Tipo Água. Status. 15 PP. Não erra.
   - Após ser usado, quando algum Pokémon, aliado ou oponente, tenta usar um movimento tipo Água, o Pokémon rouba o movimento e o usa em vez do usuário original.
+  - Ao ser empoderado por Waterium Z, aumenta o Ataque Especial do usuário em +2 estágios.
 
 * Mystical Corruption
   - Movimento exclusivo de Uxie, Mesprit e Azelf de Bralia.
