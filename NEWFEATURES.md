@@ -117,11 +117,6 @@
   - Causa Geladura no oponente.
   - Ao ser empoderado por Icium Z, aumenta a Defesa do usuário em +1 estágio.
 
-* Noxious Flame
-  - Movimento exclusivo de Boitabright.
-  - Tipo Veneno. Especial. 10 PP. 40 Poder. 100% Precisão.
-  - Acerta duas vezes. O primeiro golpe é tipo Veneno e o segundo tipo Fogo.
-
 * Hydrokinesis
   - Movimento exclusivo de Botempest.
   - Tipo Água. Status. 15 PP. Não erra.
@@ -131,6 +126,11 @@
   - Movimento exclusivo de Uxie, Mesprit e Azelf de Bralia.
   - Tipo Sombrio. Especial. 10 PP. 70 Poder. 90% Precisão.
   - Diminui a Defesa Especial do oponente em -1 estágio.
+
+* Noxious Flame
+  - Movimento exclusivo de Boitabright.
+  - Tipo Veneno. Especial. 10 PP. 40 Poder. 100% Precisão.
+  - Acerta duas vezes. O primeiro golpe é tipo Veneno e o segundo tipo Fogo.
 
 * Veiled Assault
   - Movimento exclusivo de Chrypuscule.
