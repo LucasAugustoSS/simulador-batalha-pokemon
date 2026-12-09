@@ -25,6 +25,7 @@ public class ItemTemplate extends Template {
     private MoveTemplate zMoveOrigin;
     private ItemEffectDTO[] effectDTOs;
     private ItemEffect[] effects;
+    private boolean cantFling;
     private int flingPower;
     private ItemEffectDTO flingEffectDTO;
     private ItemEffect flingEffect;
@@ -37,7 +38,7 @@ public class ItemTemplate extends Template {
         String[] userIDs, boolean tetheredToValidUser, String transformsIntoID, String changesTypeToID,
         String zMoveID, String zMoveOriginID,
         ItemEffectDTO[] effectDTOs,
-        int flingPower, ItemEffectDTO flingEffectDTO,
+        boolean cantFling, int flingPower, ItemEffectDTO flingEffectDTO,
         String messagesID
     ) {
         super(index, id);
@@ -52,6 +53,7 @@ public class ItemTemplate extends Template {
         this.zMoveID = zMoveID;
         this.zMoveOriginID = zMoveOriginID;
         this.effectDTOs = effectDTOs;
+        this.cantFling = cantFling;
         this.flingPower = flingPower;
         this.flingEffectDTO = flingEffectDTO;
         this.messagesID = messagesID;
@@ -132,6 +134,10 @@ public class ItemTemplate extends Template {
 
     public ItemEffect[] getEffects() {
         return effects;
+    }
+
+    public boolean getCantFling() {
+        return cantFling;
     }
 
     public int getFlingPower() {

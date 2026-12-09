@@ -42,6 +42,7 @@ public class ItemFactory {
                 dto.zMove,
                 dto.zMoveOrigin,
                 dto.effect,
+                dto.cantFling,
                 dto.flingPower,
                 dto.flingEffect,
                 dto.messages

@@ -59,6 +59,7 @@ public class Item {
         this.zMove = template.getZMove();
         this.zMoveOrigin = template.getZMoveOrigin();
         this.effects = template.getEffects();
+        this.cantFling = template.getCantFling();
         this.flingPower = template.getFlingPower();
         this.flingEffect = template.getFlingEffect();
         this.messages = template.getMessages();
@@ -79,6 +80,7 @@ public class Item {
         this.zMove = original.zMove;
         this.zMoveOrigin = original.zMoveOrigin;
         this.effects = original.effects;
+        this.cantFling = original.cantFling;
         this.flingPower = original.flingPower;
         this.flingEffect = original.flingEffect;
         this.messages = original.messages;

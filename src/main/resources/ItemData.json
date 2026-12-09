@@ -62,7 +62,8 @@
         "type": "ZCrystal",
         "users": ["raichu_alola"],
         "zMove": "stoked_sparksurfer",
-        "zMoveOrigin": "thunderbolt"
+        "zMoveOrigin": "thunderbolt",
+        "cantFling": true
     },
 
     "apicot_berry": {
@@ -233,7 +234,8 @@
         "name": "Buginium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "savage_spin_out"
+        "zMove": "savage_spin_out",
+        "cantFling": true
     },
 
     "burn_drive": {
@@ -438,7 +440,8 @@
         "name": "Darkinium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "black_hole_eclipse"
+        "zMove": "black_hole_eclipse",
+        "cantFling": true
     },
 
     "decidium_z": {
@@ -449,7 +452,8 @@
         "type": "ZCrystal",
         "users": ["decidueye"],
         "zMove": "sinister_arrow_raid",
-        "zMoveOrigin": "spirit_shackle"
+        "zMoveOrigin": "spirit_shackle",
+        "cantFling": true
     },
 
     "delphoxite": {
@@ -557,7 +561,8 @@
         "name": "Dragonium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "devastating_drake"
+        "zMove": "devastating_drake",
+        "cantFling": true
     },
 
     "dread_plate": {
@@ -610,7 +615,8 @@
         "type": "ZCrystal",
         "users": ["eevee"],
         "zMove": "extreme_evoboost",
-        "zMoveOrigin": "last_resort"
+        "zMoveOrigin": "last_resort",
+        "cantFling": true
     },
 
     "electric_memory": {
@@ -632,7 +638,8 @@
         "name": "Electrium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "gigavolt_havoc"
+        "zMove": "gigavolt_havoc",
+        "cantFling": true
     },
 
     "emboarite": {
@@ -696,7 +703,8 @@
         "name": "Fairium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "twinkle_tackle"
+        "zMove": "twinkle_tackle",
+        "cantFling": true
     },
 
     "fairy_feather": {
@@ -759,7 +767,8 @@
         "name": "Fightinium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "all_out_pummeling"
+        "zMove": "all_out_pummeling",
+        "cantFling": true
     },
 
     "fire_memory": {
@@ -781,7 +790,8 @@
         "name": "Firium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "inferno_overdrive"
+        "zMove": "inferno_overdrive",
+        "cantFling": true
     },
 
     "fist_plate": {
@@ -865,7 +875,8 @@
         "name": "Flyinium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "supersonic_skystrike"
+        "zMove": "supersonic_skystrike",
+        "cantFling": true
     },
 
     "focus_sash": {
@@ -962,7 +973,8 @@
         "name": "Ghostium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "never_ending_nightmare"
+        "zMove": "never_ending_nightmare",
+        "cantFling": true
     },
 
     "grass_memory": {
@@ -984,7 +996,8 @@
         "name": "Grassium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "bloom_doom"
+        "zMove": "bloom_doom",
+        "cantFling": true
     },
 
     "greninjite": {
@@ -1055,7 +1068,8 @@
         "name": "Groundium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "tectonic_rage"
+        "zMove": "tectonic_rage",
+        "cantFling": true
     },
 
     "hard_stone": {
@@ -1159,7 +1173,8 @@
         "name": "Icium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "subzero_slammer"
+        "zMove": "subzero_slammer",
+        "cantFling": true
     },
 
     "incinium_z": {
@@ -1170,7 +1185,8 @@
         "type": "ZCrystal",
         "users": ["incineroar"],
         "zMove": "malicious_moonsault",
-        "zMoveOrigin": "darkest_lariat"
+        "zMoveOrigin": "darkest_lariat",
+        "cantFling": true
     },
 
     "insect_plate": {
@@ -1235,7 +1251,8 @@
         "type": "ZCrystal",
         "users": ["kommo_o"],
         "zMove": "clangorous_soulblaze",
-        "zMoveOrigin": "clanging_scales"
+        "zMoveOrigin": "clanging_scales",
+        "cantFling": true
     },
 
     "latiasite": {
@@ -1383,7 +1400,8 @@
         "type": "ZCrystal",
         "users": ["lunala", "necrozma_dawn_wings"],
         "zMove": "menacing_moonraze_maelstrom",
-        "zMoveOrigin": "moongeist_beam"
+        "zMoveOrigin": "moongeist_beam",
+        "cantFling": true
     },
 
     "lustrous_globe": {
@@ -1447,7 +1465,8 @@
         "type": "ZCrystal",
         "users": ["marshadow"],
         "zMove": "soul_stealing_7_star_strike",
-        "zMoveOrigin": "spectral_thief"
+        "zMoveOrigin": "spectral_thief",
+        "cantFling": true
     },
 
     "meadow_plate": {
@@ -1519,7 +1538,8 @@
         "type": "ZCrystal",
         "users": ["mew"],
         "zMove": "genesis_supernova",
-        "zMoveOrigin": "psychic"
+        "zMoveOrigin": "psychic",
+        "cantFling": true
     },
 
     "mewtwonite_x": {
@@ -1621,7 +1641,8 @@
         "name": "Normalium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "breakneck_blitz"
+        "zMove": "breakneck_blitz",
+        "cantFling": true
     },
 
     "oran_berry": {
@@ -1707,7 +1728,8 @@
         "type": "ZCrystal",
         "users": ["pikachu"],
         "zMove": "catastropika",
-        "zMoveOrigin": "volt_tackle"
+        "zMoveOrigin": "volt_tackle",
+        "cantFling": true
     },
 
     "pikashunium_z": {
@@ -1718,7 +1740,8 @@
         "type": "ZCrystal",
         "users": ["pikachu_cap"],
         "zMove": "10000000_volt_thunderbolt",
-        "zMoveOrigin": "thunderbolt"
+        "zMoveOrigin": "thunderbolt",
+        "cantFling": true
     },
 
     "pixie_plate": {
@@ -1777,7 +1800,8 @@
         "name": "Poisonium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "acid_downpour"
+        "zMove": "acid_downpour",
+        "cantFling": true
     },
 
     "primarium_z": {
@@ -1788,7 +1812,8 @@
         "type": "ZCrystal",
         "users": ["primarina"],
         "zMove": "oceanic_operetta",
-        "zMoveOrigin": "sparkling_aria"
+        "zMoveOrigin": "sparkling_aria",
+        "cantFling": true
     },
 
     "psychic_memory": {
@@ -1810,7 +1835,8 @@
         "name": "Psychium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "shattered_psyche"
+        "zMove": "shattered_psyche",
+        "cantFling": true
     },
 
     "raichunite_x": {
@@ -1873,7 +1899,8 @@
         "name": "Rockium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "continental_crush"
+        "zMove": "continental_crush",
+        "cantFling": true
     },
 
     "rocky_helmet": {
@@ -2106,7 +2133,8 @@
         "type": "ZCrystal",
         "users": ["solgaleo", "necrozma_dusk_mane"],
         "zMove": "searing_sunraze_smash",
-        "zMoveOrigin": "sunsteel_strike"
+        "zMoveOrigin": "sunsteel_strike",
+        "cantFling": true
     },
 
     "soul_dew": {
@@ -2204,7 +2232,8 @@
         "name": "Steelium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "corkscrew_crash"
+        "zMove": "corkscrew_crash",
+        "cantFling": true
     },
 
     "stellar_orb": {
@@ -2258,7 +2287,8 @@
         "type": "ZCrystal",
         "users": ["tapu_koko", "tapu_lele", "tapu_bulu", "tapu_fini"],
         "zMove": "guardian_of_alola",
-        "zMoveOrigin": "natures_madness"
+        "zMoveOrigin": "natures_madness",
+        "cantFling": true
     },
 
     "toxic_orb": {
@@ -2338,7 +2368,8 @@
         "type": "ZCrystal",
         "users": ["necrozma_dusk_mane", "necrozma_dawn_wings", "necrozma_ultra"],
         "zMove": "light_that_burns_the_sky",
-        "zMoveOrigin": "photon_geyser"
+        "zMoveOrigin": "photon_geyser",
+        "cantFling": true
     },
 
     "venusaurite": {
@@ -2372,7 +2403,8 @@
         "name": "Waterium Z",
         "categories": ["ZCrystal"],
         "type": "ZCrystal",
-        "zMove": "hydro_vortex"
+        "zMove": "hydro_vortex",
+        "cantFling": true
     },
 
     "wellspring_mask": {

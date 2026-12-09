@@ -14,6 +14,7 @@ public class ItemDTO {
     public String zMove;
     public String zMoveOrigin;
     public ItemEffectDTO[] effect;
+    public boolean cantFling;
     public int flingPower;
     public ItemEffectDTO flingEffect;
     public String messages;
