@@ -990,6 +990,44 @@
         "uproar"
     ],
 
+    "ledyba": [
+        "agility",
+        "air_slash",
+        "baton_pass",
+        "bug_buzz",
+        "comet_punch",
+        "double_edge",
+        "light_screen",
+        "mach_punch",
+        "reflect",
+        "safeguard",
+        "silver_wind",
+        "supersonic",
+        "swift",
+        "tackle"
+    ],
+
+    "ledian": [
+        "agility",
+        "air_slash",
+        "baton_pass",
+        "bug_buzz",
+        "comet_punch",
+        "double_edge",
+        "fire_punch",
+        "ice_punch",
+        "light_screen",
+        "mach_punch",
+        "reflect",
+        "safeguard",
+        "silver_wind",
+        "star_barrage",
+        "supersonic",
+        "swift",
+        "tackle",
+        "thunder_punch"
+    ],
+
     "pichu": [
         "charm",
         "nasty_plot",
@@ -6137,5 +6175,27 @@
         "tackle",
         "u_turn",
         "x_scissor"
+    ],
+
+    "ledilante": [
+        "agility",
+        "air_slash",
+        "baton_pass",
+        "bug_buzz",
+        "comet_punch",
+        "double_edge",
+        "fire_punch",
+        "focus_punch",
+        "ice_punch",
+        "light_screen",
+        "mach_punch",
+        "reflect",
+        "safeguard",
+        "silver_wind",
+        "star_barrage",
+        "supersonic",
+        "swift",
+        "tackle",
+        "thunder_punch"
     ]
 }

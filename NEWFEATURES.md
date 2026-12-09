@@ -109,6 +109,12 @@
   - Habilidades: Justified, Sharpness.
   - 65 HP. 130 Ata. 95 Def. 60 AtS. 65 DeS. 110 Vel.
 
+* Ledilante
+  - Tipo Inseto/Lutador.
+  - Habilidades: Swarm, Justified, Iron Fist.
+  - 85 HP. 100 Ata. 55 Def. 55 AtS. 110 DeS. 95 Vel.
+  - Evolução de Ledian.
+
 
 ### Movimentos
 
@@ -132,6 +138,11 @@
   - Movimento exclusivo de Boitabright.
   - Tipo Veneno. Especial. 10 PP. 40 Poder. 100% Precisão.
   - Acerta duas vezes. O primeiro golpe é tipo Veneno e o segundo tipo Fogo.
+
+* Star Barrage
+  - Movimento exclusivo de Ledian e Ledilante.
+  - Tipo Inseto. Físico. 5 PP. 20 Poder. 100% Precisão.
+  - Acerta cinco vezes.
 
 * Veiled Assault
   - Movimento exclusivo de Chrypuscule.
