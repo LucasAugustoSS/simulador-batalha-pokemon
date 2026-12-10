@@ -5178,7 +5178,9 @@
                 "fieldConditions": ["gravity"],
                 "modifier": 1.5,
                 "activation": ["CallPower"]
-            },
+            }
+        ],
+        "secondaryEffect": [
             {
                 "type": "stat_change",
                 "effectTarget": "Target",
