@@ -21,6 +21,7 @@ public enum MoveEffectActivation {
     TryActivate,
     TryUseSelf,
     TryUseTarget,
+    TryUseTargetFirst,
     TurnStart,
 
 

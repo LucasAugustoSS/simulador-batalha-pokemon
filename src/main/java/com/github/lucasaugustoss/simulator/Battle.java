@@ -1240,6 +1240,7 @@ public class Battle {
                             }
 
                             // TODO armazenamento de mensagens
+                            // TODO mensagem de falha depois de tudo
                             ActionTarget target = successfulTarget(move, user, actionTarget, moveSuccessfulUser, true);
                             if (target == null && redirect) {
                                 target = successfulTarget(move, user, new ActionTarget(actionTarget.team, 1-actionTarget.slot), moveSuccessfulUser, false);
@@ -1745,13 +1746,32 @@ public class Battle {
             return new boolean[] {false, true};
         }
 
-        // falha por condição própria dependente do alvo
+        // falha por condição própria dependente do alvo normal
         // ex: After You, Charm
+
+        // com prioridade
         List<boolean[]> effectSuccesses = new ArrayList<>();
 
         for (MoveEffect moveEffect : move.getPrimaryEffect()) {
-            if (moveEffect.shouldActivate(MoveEffectActivation.TryUseTarget)) {
-                effectSuccesses.add((boolean[]) move.activatePrimarySingle(moveEffect, user, target, null, null, check, null, showMessages, MoveEffectActivation.TryUseTarget));
+            if (moveEffect.shouldActivate(MoveEffectActivation.TryUseTargetFirst)) {
+                effectSuccesses.add((boolean[]) move.activatePrimarySingle(moveEffect, user, target, null, null, check, null, showMessages, MoveEffectActivation.TryUseTargetFirst));
+            }
+        }
+
+        boolean firstSuccess = false;
+        if (!effectSuccesses.isEmpty()) {
+            if (effectSuccesses.stream().allMatch(s -> s[0] == true)) firstSuccess = true;
+        } else {
+            firstSuccess = true;
+        }
+
+        // normal
+        if (firstSuccess) {
+            effectSuccesses.clear();
+            for (MoveEffect moveEffect : move.getPrimaryEffect()) {
+                if (moveEffect.shouldActivate(MoveEffectActivation.TryUseTarget)) {
+                    effectSuccesses.add((boolean[]) move.activatePrimarySingle(moveEffect, user, target, null, null, check, null, showMessages, MoveEffectActivation.TryUseTarget));
+                }
             }
         }
 
