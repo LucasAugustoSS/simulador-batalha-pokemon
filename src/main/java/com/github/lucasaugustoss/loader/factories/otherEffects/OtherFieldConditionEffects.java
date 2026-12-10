@@ -159,21 +159,10 @@ public class OtherFieldConditionEffects {
 
     public static final FieldConditionEffectFunction block_stat_drops =
         (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
-            if (move.getUser().getAbility().compare(Data.get().getAbility("infiltrator"))) {
+            if (move != null && move.getUser().getAbility().compare(Data.get().getAbility("infiltrator"))) {
                 return false;
             }
-
-            if (statChangeStages < 0) {
-                if (showMessages &&
-                    thisCondition.getMessages() != null &&
-                    thisCondition.getMessages().hasMessage("block stat drop")) {
-                    MessageHandler.add(thisCondition.getMessages().getName(), "block stat drop", Map.of(
-                        "Pokemon", pokemon.getName(true, false)
-                    ));
-                }
-                return true;
-            }
-            return false;
+            return statChangeStages < 0;
         };
 
     public static final FieldConditionEffectFunction cancel =
