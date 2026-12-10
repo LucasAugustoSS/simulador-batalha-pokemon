@@ -603,7 +603,7 @@ public class Battle {
                                             }
 
                                             moveToUse.setCurrentMoveTarget(moveToUse.getMoveTarget(true));
-                                            ActionTargetList targets = targetSelection(moveToUse, userPokemon, null, true, true, false);
+                                            ActionTargetList targets = targetSelection(moveToUse, userPokemon, true, true, false);
 
                                             if (targets != null && !targets.getTargets().isEmpty()) {
                                                 if (willMegaEvolve) {
@@ -695,7 +695,7 @@ public class Battle {
                         } else {
                             Move struggle = new Move(Data.get().getMove("struggle"), userPokemon);
                             struggle.setCurrentMoveTarget(struggle.getMoveTarget(true));
-                            ActionTargetList targets = targetSelection(struggle, userPokemon, null, true, false, true);
+                            ActionTargetList targets = targetSelection(struggle, userPokemon, true, false, true);
                             userPokemon.setBattleAction(1);
                             System.out.println("\n------------------------------------------");
                             return new Action(struggle, userPokemon, targets);
@@ -784,6 +784,23 @@ public class Battle {
     }
 
     public static ActionTargetList targetSelection(
+        Move move, Pokemon user,
+        boolean trueTarget, boolean storeSelection, boolean random
+    ) {
+        ActionTargetList singleTargetList = null;
+        return targetSelection(move, user, singleTargetList, trueTarget, storeSelection, random);
+    }
+
+    public static ActionTargetList targetSelection(
+        Move move, Pokemon user, ActionTarget singleTarget,
+        boolean trueTarget, boolean storeSelection, boolean random
+    ) {
+        ActionTargetList singleTargetList = singleTarget != null && singleTarget.convertTarget() != user ?
+            new ActionTargetList(singleTarget) : null;
+        return targetSelection(move, user, singleTargetList, trueTarget, storeSelection, random);
+    }
+
+    public static ActionTargetList targetSelection(
         Move move, Pokemon user, ActionTargetList singleTarget,
         boolean trueTarget, boolean storeSelection, boolean random
     ) {
@@ -792,7 +809,7 @@ public class Battle {
             case Normal:
                 if (format == BattleFormat.Singles) {
                     targets.addTarget(new ActionTarget(1 - user.getTeam(), 0));
-                } else if (singleTarget != null) {
+                } else if (singleTarget != null && !singleTarget.getTargets().isEmpty()) {
                     targets = singleTarget;
                 } else if (random) {
                     targets.addTarget(new ActionTarget(
@@ -895,69 +912,6 @@ public class Battle {
 
         move.setTargets(targets);
 
-        // mudança de alvo
-        if (move.getCurrentMoveTarget() != move.getMoveTarget(false)) {
-            move.setCurrentMoveTarget(move.getMoveTarget(false));
-            targets = targetSelection(move, user, move.getSelectedTargets(), false, false, false);
-        }
-
-        if ((move.getMoveTarget(false) == MoveTarget.Normal || move.getMoveTarget(false) == MoveTarget.RandomOpponent)) {
-            ActionTarget targetAction = targets.getTargets().get(0);
-
-            if (!move.hasInherentProperty(InherentProperty.NotRedirectable)) {
-                // redireção por habilidade
-                for (Pokemon opponent : orderPokemon(getAllActivePokemon(user))) {
-                    if (opponent.getAbility().shouldActivate(AbilityActivation.RedirectMove)) {
-                        Pokemon newTarget = (Pokemon) opponent.getAbility().activate(opponent, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.RedirectMove);
-                        if (targetAction.convertTarget() != newTarget) {
-                            ActionTarget newActionTarget = new ActionTarget(newTarget);
-                            targets.getTargets().set(0, newActionTarget);
-                            targetAction = newActionTarget;
-                            break;
-                        }
-                    }
-                }
-
-                // redireção por status
-                for (Pokemon opponent : orderPokemon(getOpposingPokemon(user.getTeam()))) {
-                    boolean changed = false;
-                    for (StatusCondition condition : opponent.getVolatileStatusList()) {
-                        if (Arrays.asList(condition.getActivation()).contains(StatusActivation.RedirectMove)) {
-                            Pokemon newTarget = (Pokemon) condition.activate(opponent, user, move, null, 0, true, StatusActivation.RedirectMove);
-                            if (targetAction.convertTarget() != newTarget) {
-                                ActionTarget newActionTarget = new ActionTarget(newTarget);
-                                targets.getTargets().set(0, newActionTarget);
-                                targetAction = newActionTarget;
-                                changed = true;
-                                break;
-                            }
-                        }
-                    }
-                    if (changed) break;
-                }
-            }
-
-            // redireção se o alvo não existir mais no campo
-            if (targetAction.team != user.getTeam()) {
-                if (targetAction.convertTarget() == null || faintCheck(targetAction.convertTarget(), null, false)) {
-                    int targetTeam = targetAction.team;
-                    int newTargetSlot = 1 - targetAction.slot;
-                    if (newTargetSlot >= 0 && newTargetSlot < getActivePokemon(targetTeam).size() &&
-                        getActivePokemon(targetTeam).get(newTargetSlot) != null &&
-                        faintCheck(getActivePokemon(targetTeam).get(newTargetSlot), move, called)) {
-                        targets.getTargets().get(0).slot = newTargetSlot;
-                    }
-                }
-            }
-        }
-
-        targets.getTargets().removeIf(t ->
-            t.team != -1 && t.slot != -1 && (
-                t.convertTarget() == null ||
-                faintCheck(t.convertTarget(), null, false)
-            )
-        );
-
         if (move.compare(Data.get().getMove("_switch_"))) {
             if (user.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) == null) {
                 switchOut(user, -1, move);
@@ -1043,20 +997,86 @@ public class Battle {
                 move.activatePrimary(user, null, null, null, 0, null, true, MoveEffectActivation.TurnStart);
             }
         } else {
+            if (!move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
+                for (StatusCondition condition : user.getVolatileStatusList()) {
+                    if (Arrays.asList(condition.getActivation()).contains(StatusActivation.ChangeMove)) {
+                        Move newMove = (Move) condition.activate(user, null, move, null, 0, true, StatusActivation.ChangeMove);
+                        targets = targetSelection(newMove, user, move.getSelectedTargets(), false, false, true);
+                        newMove.setTargets(targets);
+                        move = newMove;
+                    }
+                }
+            }
+
+            // mudança de alvo
+            if (move.getCurrentMoveTarget() != move.getMoveTarget(false)) {
+                move.setCurrentMoveTarget(move.getMoveTarget(false));
+                targets = targetSelection(move, user, move.getSelectedTargets(), false, false, false);
+            }
+
+            if ((move.getMoveTarget(false) == MoveTarget.Normal || move.getMoveTarget(false) == MoveTarget.RandomOpponent)) {
+                ActionTarget targetAction = targets.getTargets().get(0);
+
+                if (!move.hasInherentProperty(InherentProperty.NotRedirectable)) {
+                    // redireção por habilidade
+                    for (Pokemon opponent : orderPokemon(getAllActivePokemon(user))) {
+                        if (opponent.getAbility().shouldActivate(AbilityActivation.RedirectMove)) {
+                            Pokemon newTarget = (Pokemon) opponent.getAbility().activate(opponent, user, move, null, null, 0, null, null, null, 0, true, AbilityActivation.RedirectMove);
+                            if (targetAction.convertTarget() != newTarget) {
+                                ActionTarget newActionTarget = new ActionTarget(newTarget);
+                                targets.getTargets().set(0, newActionTarget);
+                                targetAction = newActionTarget;
+                                break;
+                            }
+                        }
+                    }
+
+                    // redireção por status
+                    for (Pokemon opponent : orderPokemon(getOpposingPokemon(user.getTeam()))) {
+                        boolean changed = false;
+                        for (StatusCondition condition : opponent.getVolatileStatusList()) {
+                            if (Arrays.asList(condition.getActivation()).contains(StatusActivation.RedirectMove)) {
+                                Pokemon newTarget = (Pokemon) condition.activate(opponent, user, move, null, 0, true, StatusActivation.RedirectMove);
+                                if (targetAction.convertTarget() != newTarget) {
+                                    ActionTarget newActionTarget = new ActionTarget(newTarget);
+                                    targets.getTargets().set(0, newActionTarget);
+                                    targetAction = newActionTarget;
+                                    changed = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (changed) break;
+                    }
+                }
+
+                // redireção se o alvo não existir mais no campo
+                if (targetAction.team != user.getTeam()) {
+                    if (targetAction.convertTarget() == null || faintCheck(targetAction.convertTarget(), null, false)) {
+                        int targetTeam = targetAction.team;
+                        int newTargetSlot = 1 - targetAction.slot;
+                        if (newTargetSlot >= 0 && newTargetSlot < getActivePokemon(targetTeam).size() &&
+                            getActivePokemon(targetTeam).get(newTargetSlot) != null &&
+                            faintCheck(getActivePokemon(targetTeam).get(newTargetSlot), move, called)) {
+                            targets.getTargets().get(0).slot = newTargetSlot;
+                        }
+                    }
+                }
+            }
+
+            targets.getTargets().removeIf(t ->
+                t.team != -1 && t.slot != -1 && (
+                    t.convertTarget() == null ||
+                    faintCheck(t.convertTarget(), null, false)
+                )
+            );
+
             if (move.primaryShouldActivate(MoveEffectActivation.CallTypeStart)) {
                 move.activatePrimary(user, null, move.getTrueType(), null, 0, null, false, MoveEffectActivation.CallTypeStart);
             }
 
             if (user.getAbility().shouldActivate(move, AbilityActivation.StartMessage)) {
                 user.getAbility().activate(user, null, move, null, null, 0, null, null, null, 0, true, AbilityActivation.StartMessage);
-            }
-
-            if (!move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
-                for (StatusCondition condition : user.getVolatileStatusList()) {
-                    if (Arrays.asList(condition.getActivation()).contains(StatusActivation.ChangeMove)) {
-                        move = (Move) condition.activate(user, null, move, null, 0, true, StatusActivation.ChangeMove);
-                    }
-                }
             }
 
             boolean canMove = true;
