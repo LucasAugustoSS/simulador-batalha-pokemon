@@ -18,7 +18,7 @@ import com.github.lucasaugustoss.data.objects.templates.StatusConditionTemplate;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
 
-public class StatusCondition {
+public class StatusCondition implements MessagedObject {
     private StatusConditionTemplate template;
 
     private String name;

@@ -19,7 +19,7 @@ import com.github.lucasaugustoss.data.properties.items.*;
 import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.Damage;
 
-public class Item {
+public class Item implements MessagedObject {
     private ItemTemplate template;
 
     private String name;

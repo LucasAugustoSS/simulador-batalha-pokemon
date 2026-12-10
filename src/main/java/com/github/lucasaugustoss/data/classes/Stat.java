@@ -212,9 +212,11 @@ public class Stat {
         }
     }
 
-    public boolean change(int newStages, Object cause, Pokemon causer, boolean showMessages, boolean zPowered) {
+    public Object[] change( // 0: sucesso, 1: causa de bloqueio
+        int newStages, Object cause, Pokemon causer, boolean showMessages, boolean zPowered
+    ) {
         if (Battle.faintCheck(pokemon, null, false)) {
-            return false;
+            return new Object[] {false, null};
         }
 
         Move causingMove = null;
@@ -229,13 +231,13 @@ public class Stat {
         if (causer != pokemon) {
             if (pokemon.getAbility().shouldActivate(causingMove, AbilityActivation.TryStatChangeOnUser) &&
                 (boolean) pokemon.getAbility().activate(pokemon, null, null, null, null, 0, null, null, this, newStages, true, AbilityActivation.TryStatChangeOnUser)) {
-                return false;
+                return new Object[] {false, pokemon.getAbility()};
             }
 
             for (FieldCondition condition : Battle.teams.get(pokemon.getTeam()).getFieldConditions()) {
                 if (condition.shouldActivate(FieldActivation.TryStatChange) &&
                     (boolean) condition.activate(pokemon, null, null, null, 0, null, this, newStages, false, true, FieldActivation.TryStatChange)) {
-                    return false;
+                    return new Object[] {false, condition};
                 }
             }
         }
@@ -256,7 +258,7 @@ public class Stat {
                         "Stat", name
                     ));
                 }
-                return false;
+                return new Object[] {false, null};
             } else {
                 changeStages(newStages);
                 if (showMessages && !pokemon.isDummy()) {
@@ -293,7 +295,7 @@ public class Stat {
             }
         }
 
-        return true;
+        return new Object[] {true, null};
     }
 
 

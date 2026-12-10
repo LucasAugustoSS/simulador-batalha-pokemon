@@ -501,9 +501,9 @@ public class OtherMoveEffects {
                         Battle.faintCheck(user, null, true);
                     }
                 } else {
-                    boolean speDrop = pokemon.getStat(StatName.Spe).change(-1, thisMove, user, true, false);
-                    boolean atkBoost = user.getStat(StatName.Atk).change(1, thisMove, user, true, false);
-                    boolean defBoost = pokemon.getStat(StatName.Def).change(1, thisMove, pokemon, true, false);
+                    boolean speDrop = (boolean) (pokemon.getStat(StatName.Spe).change(-1, thisMove, user, true, false)[0]);
+                    boolean atkBoost = (boolean) (user.getStat(StatName.Atk).change(1, thisMove, user, true, false)[0]);
+                    boolean defBoost = (boolean) (pokemon.getStat(StatName.Def).change(1, thisMove, pokemon, true, false)[0]);
 
                     success[0] = speDrop || atkBoost || defBoost;
                 }

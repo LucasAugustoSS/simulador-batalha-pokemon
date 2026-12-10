@@ -21,7 +21,7 @@ import com.github.lucasaugustoss.simulator.Damage;
 import com.github.lucasaugustoss.simulator.actions.ActionTarget;
 import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
-public class Move {
+public class Move implements MessagedObject {
     private MoveTemplate template;
 
     private String name;

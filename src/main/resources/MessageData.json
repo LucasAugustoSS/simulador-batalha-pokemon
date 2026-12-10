@@ -815,7 +815,7 @@
         "name": "clear_body",
         "type": "ability",
         "messages": {
-            "block stat drop": "(Pokemon) is protected by Clear Body!"
+            "block stat drop all": "(Pokemon) is protected by Clear Body!"
         }
     },
 
@@ -882,7 +882,7 @@
         "name": "full_metal_body",
         "type": "ability",
         "messages": {
-            "block stat drop": "(Pokemon) is protected by Full Metal Body!"
+            "block stat drop all": "(Pokemon) is protected by Full Metal Body!"
         }
     },
 
@@ -1320,7 +1320,7 @@
         "name": "white_smoke",
         "type": "ability",
         "messages": {
-            "block stat drop": "(Pokemon) is protected by White Smoke!"
+            "block stat drop all": "(Pokemon) is protected by White Smoke!"
         }
     },
 
@@ -1586,7 +1586,7 @@
         "type": "field",
         "messages": {
             "start": "(Team) team became shrouded in mist!",
-            "block stat drop": "(Pokemon) is protected by the mist!",
+            "block stat drop all": "(Pokemon) is protected by the mist!",
             "end": "The mist surrounding (Team) team dissipated."
         }
     },

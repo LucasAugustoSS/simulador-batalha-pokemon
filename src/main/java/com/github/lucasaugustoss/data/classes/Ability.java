@@ -14,7 +14,7 @@ import com.github.lucasaugustoss.data.objects.templates.PokemonTemplate;
 import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
 import com.github.lucasaugustoss.simulator.Damage;
 
-public class Ability {
+public class Ability implements MessagedObject {
     private AbilityTemplate template;
 
     private String name;

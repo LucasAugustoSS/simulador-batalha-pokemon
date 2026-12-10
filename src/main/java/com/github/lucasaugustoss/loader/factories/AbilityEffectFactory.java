@@ -8,10 +8,12 @@ import java.util.Map;
 import com.github.lucasaugustoss.data.activationConditions.AbilityActivation;
 import com.github.lucasaugustoss.data.classes.Ability;
 import com.github.lucasaugustoss.data.classes.FieldCondition;
+import com.github.lucasaugustoss.data.classes.MessagedObject;
 import com.github.lucasaugustoss.data.classes.Pokemon;
 import com.github.lucasaugustoss.data.classes.StatusCondition;
 import com.github.lucasaugustoss.data.classes.Type;
 import com.github.lucasaugustoss.data.classes.effectFunctions.AbilityEffectFunction;
+import com.github.lucasaugustoss.data.messages.Message;
 import com.github.lucasaugustoss.data.messages.MessageHandler;
 import com.github.lucasaugustoss.data.messages.MessageStorage;
 import com.github.lucasaugustoss.data.objects.effects.AbilityEffect;
@@ -781,6 +783,8 @@ public class AbilityEffectFactory {
                 }
 
                 if (rightField && rightSpecial && intimidateNotBlocked) {
+                    boolean changed = false;
+                    Object blockCause = null;
                     for (int i = 0; i < stats.length; i++) {
                         StatName changedStat = stats[i];
                         int changeStages = stages[i];
@@ -788,13 +792,27 @@ public class AbilityEffectFactory {
                         Ability printedAbility = otherAbility != null ?
                             new Ability(otherAbility, true, thisAbility.getPokemon()) : thisAbility;
 
-                        targetPokemon.getStat(changedStat).change(
-                            changeStages,
-                            printedAbility,
-                            self,
-                            true,
-                            false
-                        );
+
+                        Object[] result = targetPokemon.getStat(changedStat).change(changeStages, printedAbility, self, true, false);
+
+                        if (result[0] instanceof Boolean r && r) {
+                            changed = true;
+                        } else {
+                            blockCause = result[1];
+                        }
+
+                        if (!changed && showMessages) {
+                            Message messages = null;
+                            if (blockCause instanceof MessagedObject c) {
+                                messages = c.getMessages();
+                            }
+
+                            if (messages != null && messages.hasMessage("block stat drop all")) {
+                                MessageHandler.add(messages.getName(), "block stat drop all", Map.of(
+                                    "Pokemon", targetPokemon.getName(true, false)
+                                ));
+                            }
+                        }
                     }
                 }
 
@@ -836,9 +854,6 @@ public class AbilityEffectFactory {
                 return false;
             }
 
-            MessageHandler.add(thisAbility.getMessages().getName(), "block stat drop", Map.of(
-                "Pokemon", self.getName(true, false)
-            ));
             return true;
         };
     }

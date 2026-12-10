@@ -17,7 +17,7 @@ import com.github.lucasaugustoss.data.objects.templates.FieldConditionTemplate;
 import com.github.lucasaugustoss.data.properties.fieldConditions.*;
 import com.github.lucasaugustoss.simulator.Battle;
 
-public class FieldCondition {
+public class FieldCondition implements MessagedObject {
     private FieldConditionTemplate template;
     private String name;
     private FieldConditionType type;

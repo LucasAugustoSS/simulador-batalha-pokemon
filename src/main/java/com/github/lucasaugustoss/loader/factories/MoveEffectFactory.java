@@ -7,6 +7,7 @@ import java.util.Map;
 import com.github.lucasaugustoss.data.activationConditions.AbilityActivation;
 import com.github.lucasaugustoss.data.activationConditions.MoveEffectActivation;
 import com.github.lucasaugustoss.data.classes.FieldCondition;
+import com.github.lucasaugustoss.data.classes.MessagedObject;
 import com.github.lucasaugustoss.data.classes.Move;
 import com.github.lucasaugustoss.data.classes.Pokemon;
 import com.github.lucasaugustoss.data.classes.Stat;
@@ -981,6 +982,7 @@ public class MoveEffectFactory {
                 }
 
                 boolean changed = false;
+                Object blockCause = null;
                 for (int i = 0; i < stats.length; i++) {
                     StatName changedStat = stats[i];
                     int changeStages = stages[i];
@@ -992,14 +994,25 @@ public class MoveEffectFactory {
                         }
                     }
 
-                    if (pokemon.getStat(changedStat).change(
-                        changeStages,
-                        thisMove,
-                        user,
-                        true,
-                        false
-                    )) {
+                    Object[] result = pokemon.getStat(changedStat).change(changeStages, thisMove, user, true, false);
+
+                    if (result[0] instanceof Boolean r && r) {
                         changed = true;
+                    } else {
+                        blockCause = result[1];
+                    }
+                }
+
+                if (!changed && showMessages) {
+                    Message messages = null;
+                    if (blockCause instanceof MessagedObject c) {
+                        messages = c.getMessages();
+                    }
+
+                    if (messages != null && messages.hasMessage("block stat drop all")) {
+                        MessageHandler.add(messages.getName(), "block stat drop all", Map.of(
+                            "Pokemon", pokemon.getName(true, false)
+                        ));
                     }
                 }
 
@@ -1048,18 +1061,30 @@ public class MoveEffectFactory {
                 pokemon.setCurrentHP(pokemon.getCurrentHP() - cutHP);
 
                 boolean changed = false;
+                Object blockCause = null;
                 for (int i = 0; i < stats.length; i++) {
                     StatName changedStat = stats[i];
                     int changeStages = stages[i];
 
-                    if (pokemon.getStat(changedStat).change(
-                        changeStages,
-                        thisMove,
-                        user,
-                        false,
-                        false
-                    )) {
+                    Object[] result = pokemon.getStat(changedStat).change(changeStages, thisMove, user, false, false);
+
+                    if (result[0] instanceof Boolean r && r) {
                         changed = true;
+                    } else {
+                        blockCause = result[1];
+                    }
+                }
+
+                if (!changed && showMessages) {
+                    Message messages = null;
+                    if (blockCause instanceof MessagedObject c) {
+                        messages = c.getMessages();
+                    }
+
+                    if (messages != null && messages.hasMessage("block stat drop all")) {
+                        MessageHandler.add(messages.getName(), "block stat drop all", Map.of(
+                            "Pokemon", pokemon.getName(true, false)
+                        ));
                     }
                 }
 
@@ -1841,13 +1866,9 @@ public class MoveEffectFactory {
                     StatName changedStat = stats[i];
                     int changeStages = stages[i];
 
-                    if (user.getStat(changedStat).change(
-                            changeStages,
-                            thisMove,
-                            user,
-                            stats.length == 1,
-                            true
-                        )) {
+                    Object[] result = user.getStat(changedStat).change(changeStages, thisMove, user, stats.length == 1, true);
+
+                    if (result[0] instanceof Boolean r && r) {
                         changed = true;
                     }
                 }

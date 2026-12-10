@@ -23,7 +23,7 @@ import com.github.lucasaugustoss.simulator.Battle;
 import com.github.lucasaugustoss.simulator.actions.Action;
 import com.github.lucasaugustoss.simulator.actions.ActionTargetList;
 
-public class Pokemon {
+public class Pokemon implements MessagedObject {
     private PokemonTemplate template;
 
     private String name;
