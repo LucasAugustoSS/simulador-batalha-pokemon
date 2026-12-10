@@ -368,7 +368,7 @@ public class OtherMoveEffects {
                 }
                 copiedMove.addProperty(TemporaryProperty.Called);
 
-                ActionTargetList allTargets = Battle.targetSelection(copiedMove, user, null, true, true, true);
+                ActionTargetList allTargets = Battle.targetSelection(copiedMove, user, true, true, true);
 
                 Battle.addAction(new Action(copiedMove, user, allTargets), user.getCurrentAction());
             }
@@ -1384,7 +1384,7 @@ public class OtherMoveEffects {
             }
             calledMove.addProperty(TemporaryProperty.Called);
 
-            ActionTargetList allTargets = Battle.targetSelection(calledMove, user, null, true, true, true);
+            ActionTargetList allTargets = Battle.targetSelection(calledMove, user, true, true, true);
 
             Battle.addAction(new Action(calledMove, user, allTargets), user.getCurrentAction());
 
