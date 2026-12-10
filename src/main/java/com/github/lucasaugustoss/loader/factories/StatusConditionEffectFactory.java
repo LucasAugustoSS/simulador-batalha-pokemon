@@ -284,16 +284,18 @@ public class StatusConditionEffectFactory {
 
                 thisCondition.setCounter(thisCondition.getCounter() - dec);
 
-                MessageType messageType = MessageHandler.currentType;
-                if (activation == StatusActivation.TryAct || activation == StatusActivation.TryMove ||
-                    activation == StatusActivation.OpponentTryAct) {
-                    messageType = MessageType.M_FAIL;
-                }
+                if (thisCondition.getMessages() != null && thisCondition.getMessages().hasMessage("count down")) {
+                    MessageType messageType = MessageHandler.currentType;
+                    if (activation == StatusActivation.TryAct || activation == StatusActivation.TryMove ||
+                        activation == StatusActivation.OpponentTryAct) {
+                        messageType = MessageType.M_FAIL;
+                    }
 
-                MessageHandler.add(messageType, thisCondition.getMessages().getName(), "count down", Map.of(
-                    "Pokemon", pokemon.getName(true, false),
-                    "Number", String.valueOf(thisCondition.getCounter())
-                ));
+                    MessageHandler.add(messageType, thisCondition.getMessages().getName(), "count down", Map.of(
+                        "Pokemon", pokemon.getName(true, false),
+                        "Number", String.valueOf(thisCondition.getCounter())
+                    ));
+                }
 
                 if (Arrays.asList(thisCondition.getActivation()).contains(StatusActivation.AfterCountDown)) {
                     Object result = thisCondition.activate(pokemon, opponent, move, damage, hit, showMessages, StatusActivation.AfterCountDown);
