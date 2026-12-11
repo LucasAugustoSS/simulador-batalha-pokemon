@@ -1375,6 +1375,16 @@ public class Pokemon implements MessagedObject {
         return null;
     }
 
+    public boolean hasVolatileStatus(StatusCondition original) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compare(original)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public boolean hasVolatileStatus(StatusConditionTemplate original) {
         for (StatusCondition status : volatileStatus) {
             if (status.compare(original)) {

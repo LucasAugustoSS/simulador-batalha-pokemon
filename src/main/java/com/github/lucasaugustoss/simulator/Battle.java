@@ -246,7 +246,7 @@ public class Battle {
 
                     if (!faintCheck(action.user, null, false) || (
                             action.move.compare(Data.get().getMove("_switch_")) &&
-                            action.user.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) != null
+                            action.user.hasVolatileStatus(Data.get().getStatusCondition("readying_switch"))
                         )) {
                         MessageHandler.newGroup();
                         MessageHandler.currentType = MessageType.M_START;
@@ -914,7 +914,7 @@ public class Battle {
         move.setTargets(targets);
 
         if (move.compare(Data.get().getMove("_switch_"))) {
-            if (user.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) == null) {
+            if (!user.hasVolatileStatus(Data.get().getStatusCondition("readying_switch"))) {
                 switchOut(user, -1, move);
             } else {
                 int index;
@@ -1194,7 +1194,7 @@ public class Battle {
                         }
                     }
 
-                    if (user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) == null &&
+                    if (!user.hasVolatileStatus(Data.get().getStatusCondition("recharging_turn")) &&
                         !move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
                         MessageHandler.add("move", "use", Map.of(
                             "Pokemon", user.getName(true, false),
@@ -1300,11 +1300,11 @@ public class Battle {
                     }
 
                     Move affectedMove = move.getMoveOrigin() == null ? move : move.getMoveOrigin();
-                    if (user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) == null &&
-                        user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) == null &&
-                        user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) == null &&
-                        user.getVolatileStatus(Data.get().getStatusCondition("rampage")) == null &&
-                        user.getVolatileStatus(Data.get().getStatusCondition("locked")) == null &&
+                    if (!user.hasVolatileStatus(Data.get().getStatusCondition("charging_turn")) &&
+                        !user.hasVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) &&
+                        !user.hasVolatileStatus(Data.get().getStatusCondition("recharging_turn")) &&
+                        !user.hasVolatileStatus(Data.get().getStatusCondition("rampage")) &&
+                        !user.hasVolatileStatus(Data.get().getStatusCondition("locked")) &&
                         !called &&
                         !move.getTemporaryProperties().contains(TemporaryProperty.FutureHit)) {
                         if (!affectedMove.compare(Data.get().getMove("struggle"))) {
@@ -1743,9 +1743,9 @@ public class Battle {
         // imunidade não aplica quando:
         // - o usuário está carregando ou recarregando (ex: tipo Fantasma usando Razor Wind)
         // - o movimento é atrasado e ainda não é hora de acertar
-        boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
-                            user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
-        boolean recharging = user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) != null;
+        boolean charging = user.hasVolatileStatus(Data.get().getStatusCondition("charging_turn")) ||
+                            user.hasVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"));
+        boolean recharging = user.hasVolatileStatus(Data.get().getStatusCondition("recharging_turn"));
 
         boolean properHit = !move.isMoveType(MoveType.Delayed) ||
                             move.getTemporaryProperties().contains(TemporaryProperty.FutureHit);
@@ -1822,9 +1822,9 @@ public class Battle {
 
     public static boolean accuracyCheck(Move move, Pokemon user, Pokemon target) {
         // movimento em carga ou recarga sempre deve executar
-        boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
-                           user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
-        boolean recharging = user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) != null;
+        boolean charging = user.hasVolatileStatus(Data.get().getStatusCondition("charging_turn")) ||
+                           user.hasVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"));
+        boolean recharging = user.hasVolatileStatus(Data.get().getStatusCondition("recharging_turn"));
         if (move.hasInherentProperty(InherentProperty.Charges) && !charging ||
             move.hasInherentProperty(InherentProperty.Recharges) && recharging) {
             return true;
@@ -2442,7 +2442,7 @@ public class Battle {
         int player = switchedPokemon.getTeam() + 1;
         List<Pokemon> opponents = getOpposingPokemon(switchedPokemon.getTeam());
 
-        if (switchedPokemon.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) == null) {
+        if (!switchedPokemon.hasVolatileStatus(Data.get().getStatusCondition("readying_switch"))) {
             boolean teamFainted = true;
             for (Pokemon pokemon : teams.get(switchedPokemon.getTeam()).getTeam()) {
                 if (pokemon != null &&

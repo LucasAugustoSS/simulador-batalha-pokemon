@@ -191,7 +191,7 @@ public class OtherFieldConditionEffects {
     public static final FieldConditionEffectFunction uproar_countdown =
         (thisCondition, pokemon, opponent, move, type, hit, statusCondition, stat, statChangeStages, criticalHit, showMessages, activation) -> {
             if (pokemon == thisCondition.getCauser()) {
-                if (pokemon.getVolatileStatus(Data.get().getStatusCondition("locked")) != null) {
+                if (pokemon.hasVolatileStatus(Data.get().getStatusCondition("locked"))) {
                     MessageHandler.add(thisCondition.getMessages().getName(), "continue", Map.of(
                         "Pokemon", pokemon.getName(true, false)
                     ));

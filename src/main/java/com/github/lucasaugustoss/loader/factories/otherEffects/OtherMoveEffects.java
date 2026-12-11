@@ -921,7 +921,7 @@ public class OtherMoveEffects {
 
     public static final MoveEffectFunction[] false_swipe = new MoveEffectFunction[] {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-            if (target.getVolatileStatus(Data.get().getStatusCondition("substitute")) != null) {
+            if (target.hasVolatileStatus(Data.get().getStatusCondition("substitute"))) {
                 return damage.amount;
             }
             return Integer.min(damage.amount, target.getCurrentHP() - 1);
@@ -1313,7 +1313,7 @@ public class OtherMoveEffects {
             }
 
             boolean success = false;
-            if (target.getVolatileStatus(Data.get().getStatusCondition("taking_aim"), user) == null) {
+            if (!target.hasVolatileStatus(Data.get().getStatusCondition("taking_aim"), user)) {
                 if (Data.get().getStatusCondition("taking_aim").apply(userPokemon, thisMove, null, false, false)[0] &&
                     Data.get().getStatusCondition("taking_aim").apply(targetPokemon, thisMove, null, true, false)[0]) {
                     success = true;
@@ -1437,7 +1437,7 @@ public class OtherMoveEffects {
 
     public static final MoveEffectFunction[] nefarious_web = new MoveEffectFunction[] {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
-            if (target.getVolatileStatus(Data.get().getStatusCondition("nefarious_web_immune")) != null) {
+            if (target.hasVolatileStatus(Data.get().getStatusCondition("nefarious_web_immune"))) {
                 if (condition == MoveEffectActivation.TryUseTarget) {
                     return new boolean[] {false, true};
                 }
@@ -1567,19 +1567,19 @@ public class OtherMoveEffects {
                 userStat.setStages(targetStages);
             }
 
-            if (target.getVolatileStatus(Data.get().getStatusCondition("pumped")) != null &&
-                user.getVolatileStatus(Data.get().getStatusCondition("pumped")) == null) {
+            if (target.hasVolatileStatus(Data.get().getStatusCondition("pumped")) &&
+                !user.hasVolatileStatus(Data.get().getStatusCondition("pumped"))) {
                 Data.get().getStatusCondition("pumped").apply(user, thisMove, null, false, false);
-            } else if (target.getVolatileStatus(Data.get().getStatusCondition("pumped")) == null &&
-                       user.getVolatileStatus(Data.get().getStatusCondition("pumped")) != null) {
+            } else if (!target.hasVolatileStatus(Data.get().getStatusCondition("pumped")) &&
+                       user.hasVolatileStatus(Data.get().getStatusCondition("pumped"))) {
                 user.endVolatileStatus(Data.get().getStatusCondition("pumped"), false);
             }
 
-            if (target.getVolatileStatus(Data.get().getStatusCondition("laser_focus")) != null &&
-                user.getVolatileStatus(Data.get().getStatusCondition("laser_focus")) == null) {
+            if (target.hasVolatileStatus(Data.get().getStatusCondition("laser_focus")) &&
+                !user.hasVolatileStatus(Data.get().getStatusCondition("laser_focus"))) {
                 Data.get().getStatusCondition("laser_focus").apply(user, thisMove, null, false, false);
-            } else if (target.getVolatileStatus(Data.get().getStatusCondition("laser_focus")) == null &&
-                       user.getVolatileStatus(Data.get().getStatusCondition("laser_focus")) != null) {
+            } else if (!target.hasVolatileStatus(Data.get().getStatusCondition("laser_focus")) &&
+                       user.hasVolatileStatus(Data.get().getStatusCondition("laser_focus"))) {
                 user.endVolatileStatus(Data.get().getStatusCondition("laser_focus"), false);
             }
 
@@ -1605,14 +1605,14 @@ public class OtherMoveEffects {
             }
 
             if (condition == MoveEffectActivation.CallPower) {
-                if (target.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) != null) {
+                if (target.hasVolatileStatus(Data.get().getStatusCondition("readying_switch"))) {
                     return thisMove.getPower(true, true, target, hit) * 2;
                 }
                 return thisMove.getPower(true, true, target, hit);
             }
 
             if (condition == MoveEffectActivation.AccuracyCalc) {
-                if (target.getVolatileStatus(Data.get().getStatusCondition("readying_switch")) != null) {
+                if (target.hasVolatileStatus(Data.get().getStatusCondition("readying_switch"))) {
                     return -1.0;
                 }
                 return (double) thisMove.getAccuracy();
@@ -1867,7 +1867,7 @@ public class OtherMoveEffects {
                     }
                 }
 
-                if (user.getVolatileStatus(Data.get().getStatusCondition("defense_curl")) != null) {
+                if (user.hasVolatileStatus(Data.get().getStatusCondition("defense_curl"))) {
                     power *= 2;
                 }
 
@@ -1945,7 +1945,7 @@ public class OtherMoveEffects {
                     return new boolean[] {false, true};
                 }
 
-                if (user.getVolatileStatus(Data.get().getStatusCondition("substitute")) != null) {
+                if (user.hasVolatileStatus(Data.get().getStatusCondition("substitute"))) {
                     return new boolean[] {false, true};
                 }
 
@@ -2168,7 +2168,7 @@ public class OtherMoveEffects {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
             if (condition == MoveEffectActivation.TryUseTarget) {
                 boolean contrary = target.getAbility().compare(Data.get().getAbility("contrary")) &&
-                                   target.getVolatileStatus(Data.get().getStatusCondition("suppressed_ability")) == null;
+                                   !target.hasVolatileStatus(Data.get().getStatusCondition("suppressed_ability"));
 
                 if (!contrary && target.getStat(StatName.Atk).getTrueStages() <= -6 ||
                     contrary && target.getStat(StatName.Atk).getTrueStages() >= 6) {

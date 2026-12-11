@@ -915,8 +915,10 @@ public class AbilityEffectFactory {
                 }
 
                 boolean canInflict = !inflictedStatus.isVolatileCondition() && targetPokemon.getNonVolatileStatus().compare(statusConditionMap.get("none")) ||
-                                     inflictedStatus.isVolatileCondition() && (targetPokemon.getVolatileStatus(inflictedStatus) == null ||
-                                     inflictedStatus.isStackable());
+                                     inflictedStatus.isVolatileCondition() && (
+                                        !targetPokemon.hasVolatileStatus(inflictedStatus) ||
+                                        inflictedStatus.isStackable()
+                                     );
 
                 boolean infatuationCheck = !inflictedStatus.compare(statusConditionMap.get("infatuation")) ||
                                            !self.getGender().equals("Unknown") &&
@@ -988,7 +990,7 @@ public class AbilityEffectFactory {
                         if (!curedStatus.isVolatileCondition()) {
                             rightCondition = self.getNonVolatileStatus().compare(curedStatus);
                         } else {
-                            rightCondition = self.getVolatileStatus(curedStatus) != null;
+                            rightCondition = self.hasVolatileStatus(curedStatus);
                         }
                     }
 

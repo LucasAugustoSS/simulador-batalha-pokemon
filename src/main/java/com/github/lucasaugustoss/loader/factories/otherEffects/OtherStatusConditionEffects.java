@@ -380,7 +380,7 @@ public class OtherStatusConditionEffects {
         (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
             if (thisCondition.getCauser() == opponent &&
                 move.getUser() == opponent &&
-                opponent.getVolatileStatus(thisCondition) != null) {
+                opponent.hasVolatileStatus(thisCondition)) {
                 move.addProperty(TemporaryProperty.CantMiss);
             }
             return null;

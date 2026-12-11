@@ -327,10 +327,10 @@ public class StatusConditionEffectFactory {
 
                 case "torment":
                     willBlock = pokemon.getLastUsedMove() == move &&
-                                pokemon.getVolatileStatus(statusConditionMap.get("rampage")) == null &&
-                                pokemon.getVolatileStatus(statusConditionMap.get("charging_turn")) == null &&
-                                pokemon.getVolatileStatus(statusConditionMap.get("semi_invulnerable_charging_turn")) == null &&
-                                pokemon.getVolatileStatus(statusConditionMap.get("recharging_turn")) == null;
+                                !pokemon.hasVolatileStatus(statusConditionMap.get("rampage")) &&
+                                !pokemon.hasVolatileStatus(statusConditionMap.get("charging_turn")) &&
+                                !pokemon.hasVolatileStatus(statusConditionMap.get("semi_invulnerable_charging_turn")) &&
+                                !pokemon.hasVolatileStatus(statusConditionMap.get("recharging_turn"));
                     break;
 
                 case "imprison":
@@ -391,7 +391,7 @@ public class StatusConditionEffectFactory {
             thisCondition.setCounter(thisCondition.getCounter() - 1);
             if (thisCondition.getCounter() <= 0) {
                 pokemon.setReadiedMove(null);
-                if (fatigue && pokemon.getVolatileStatus(statusConditionMap.get("confusion")) == null) {
+                if (fatigue && !pokemon.hasVolatileStatus(statusConditionMap.get("confusion"))) {
                     statusConditionMap.get("confusion").apply(
                         pokemon, move, Map.of(
                             "Causer", pokemon
@@ -468,7 +468,7 @@ public class StatusConditionEffectFactory {
         final StatusConditionTemplate status = FactoryTools.convertObject(dto.status, statusConditionMap);
 
         return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
-            if (pokemon.getVolatileStatus(status) != null) {
+            if (pokemon.hasVolatileStatus(status)) {
                 pokemon.endVolatileStatus(status, true);
             }
             return null;

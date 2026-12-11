@@ -818,7 +818,7 @@ public class MoveEffectFactory {
                         break;
 
                     case "destiny_bond":
-                        willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("destiny_bond")) == null;
+                        willInflict = !targetPokemon.hasVolatileStatus(statusConditionMap.get("destiny_bond"));
                         break;
 
                     case "suppressed_ability":
@@ -826,7 +826,7 @@ public class MoveEffectFactory {
                         break;
 
                     case "magnet_rise":
-                        willInflict = targetPokemon.getVolatileStatus(statusConditionMap.get("ingrain")) == null;
+                        willInflict = !targetPokemon.hasVolatileStatus(statusConditionMap.get("ingrain"));
                         break;
 
                     case "drowsiness":
@@ -1097,7 +1097,7 @@ public class MoveEffectFactory {
 
                 if (changed && condition != MoveEffectActivation.TryUseSelf) {
                     String key = !pokemon.getAbility().compare(abilityMap.get("contrary")) ||
-                                 pokemon.getVolatileStatus(statusConditionMap.get("suppressed_ability")) != null
+                                 pokemon.hasVolatileStatus(statusConditionMap.get("suppressed_ability"))
                         ? "boost" : "drop";
 
                     MessageHandler.add(thisMove.getMessages().getName(), key, Map.of(

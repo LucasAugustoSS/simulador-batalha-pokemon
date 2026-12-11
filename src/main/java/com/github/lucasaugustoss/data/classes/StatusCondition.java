@@ -359,7 +359,7 @@ public class StatusCondition implements MessagedObject {
                     hasCondition = true;
                 }
             } else {
-                if (target.getVolatileStatus(this) == null || stackable) {
+                if (!target.hasVolatileStatus(this) || stackable) {
                     copiedCondition = cause(causingMove, params);
                     target.addVolatileStatus(copiedCondition);
                 } else {

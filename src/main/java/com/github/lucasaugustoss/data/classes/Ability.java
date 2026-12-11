@@ -183,7 +183,7 @@ public class Ability implements MessagedObject {
             return false;
         }
 
-        if (pokemon.getVolatileStatus(Data.get().getStatusCondition("suppressed_ability")) != null &&
+        if (pokemon.hasVolatileStatus(Data.get().getStatusCondition("suppressed_ability")) &&
             condition != AbilityActivation.Removed) {
             return false;
         }
@@ -219,7 +219,7 @@ public class Ability implements MessagedObject {
             }
         }
 
-        if (pokemon.getVolatileStatus(Data.get().getStatusCondition("suppressed_ability")) != null &&
+        if (pokemon.hasVolatileStatus(Data.get().getStatusCondition("suppressed_ability")) &&
             condition != AbilityActivation.Removed) {
             return false;
         }

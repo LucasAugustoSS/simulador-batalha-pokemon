@@ -192,7 +192,7 @@ public class OtherAbilityEffects {
                 if (move.isMoveType(MoveType.Dance) &&
                     !move.getTemporaryProperties().contains(TemporaryProperty.Copied) &&
                     !move.getTemporaryProperties().contains(TemporaryProperty.Snatched) &&
-                    self.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) == null) {
+                    !self.hasVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"))) {
                     Move copiedMove = new Move(move, self);
                     copiedMove.addProperty(TemporaryProperty.Copied);
 

@@ -290,11 +290,11 @@ public class Damage {
 
         if ((
                 !move.hasInherentProperty(InherentProperty.Charges) || (
-                    user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
-                    user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null
+                    user.hasVolatileStatus(Data.get().getStatusCondition("charging_turn")) ||
+                    user.hasVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"))
                 )
             ) && (
-                !move.hasInherentProperty(InherentProperty.Recharges) || user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) == null
+                !move.hasInherentProperty(InherentProperty.Recharges) || !user.hasVolatileStatus(Data.get().getStatusCondition("recharging_turn"))
             )) {
             int maxHits = move.getHits()[move.getHits().length - 1];
 
@@ -483,7 +483,7 @@ public class Damage {
                 }
 
                 for (Pokemon target : hitTargets) {
-                    substituteProtected.put(target, user.getVolatileStatus(Data.get().getStatusCondition("substitute")) != null);
+                    substituteProtected.put(target, user.hasVolatileStatus(Data.get().getStatusCondition("substitute")));
                 }
 
                 i++;
@@ -510,7 +510,7 @@ public class Damage {
                     }
                 }
             }
-        } else if (move.hasInherentProperty(InherentProperty.Recharges) && user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) != null) {
+        } else if (move.hasInherentProperty(InherentProperty.Recharges) && user.hasVolatileStatus(Data.get().getStatusCondition("recharging_turn"))) {
             MessageHandler.add("move", "recharge", Map.of(
                 "Pokemon", user.getName(true, false)
             ));
@@ -527,8 +527,8 @@ public class Damage {
         }
 
         if (!Battle.battleIsOver()) {
-            boolean charging = user.getVolatileStatus(Data.get().getStatusCondition("charging_turn")) != null ||
-                               user.getVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn")) != null;
+            boolean charging = user.hasVolatileStatus(Data.get().getStatusCondition("charging_turn")) ||
+                               user.hasVolatileStatus(Data.get().getStatusCondition("semi_invulnerable_charging_turn"));
             if (move.primaryShouldActivate(MoveEffectActivation.AfterMove)) {
                 move.activatePrimaryVariedActionTargets(user, targets, null, damage, 0, null, true, MoveEffectActivation.AfterMove);
             }

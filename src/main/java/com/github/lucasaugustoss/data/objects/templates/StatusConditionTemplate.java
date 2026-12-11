@@ -298,7 +298,7 @@ public class StatusConditionTemplate extends Template {
                     hasCondition = true;
                 }
             } else {
-                if (target.getVolatileStatus(this) == null || stackable) {
+                if (!target.hasVolatileStatus(this) || stackable) {
                     createdCondition = cause(causingMove, params);
                     target.addVolatileStatus(createdCondition);
                 } else {
