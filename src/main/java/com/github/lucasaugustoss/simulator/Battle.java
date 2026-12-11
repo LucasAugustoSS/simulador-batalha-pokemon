@@ -1333,7 +1333,7 @@ public class Battle {
                                 affectedMove.setConsecutiveUses(0);
                                 user.getLastUsedMove().setConsecutiveUses(0);
                             }
-                            user.setLastUsedMove(!affectedMove.compare(Data.get().getMove("struggle")) ? affectedMove : null);
+                            user.setLastUsedMove(!move.compare(Data.get().getMove("struggle")) ? move : null);
                         }
                         affectedMove.addUse();
                     }
