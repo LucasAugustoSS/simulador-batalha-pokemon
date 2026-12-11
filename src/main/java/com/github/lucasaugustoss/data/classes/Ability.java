@@ -209,7 +209,7 @@ public class Ability implements MessagedObject {
             return false;
         }
 
-        if (move.targetsOpponent() && move.getUser() != pokemon && ignorable) {
+        if (move.targetsOpponent(true) && move.getUser() != pokemon && ignorable) {
             if (move.hasInherentProperty(InherentProperty.IgnoresAbility)) {
                 return false;
             }

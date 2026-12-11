@@ -269,7 +269,7 @@ public class FieldConditionEffectFactory {
             boolean rightPriority = false;
             if (blockPriority) {
                 if (move.getUser() != pokemon &&
-                    move.targetsOpponent() &&
+                    move.targetsOpponent(false) &&
                     opponent.getTeam() != pokemon.getTeam() &&
                     move.getPriority() > 0) {
                     rightPriority = true;
@@ -358,7 +358,7 @@ public class FieldConditionEffectFactory {
             if (affected) {
                 switch (protectionType) {
                     case "quick_guard":
-                        affected = move.targetsOpponent() && move.getPriority() > 0;
+                        affected = move.targetsOpponent(false) && move.getPriority() > 0;
                         break;
 
                     case "wide_guard":

@@ -632,12 +632,12 @@ public class Move implements MessagedObject {
         return false;
     }
 
-    public boolean targetsOpponent() {
+    public boolean targetsOpponent(boolean fieldIncluded) {
         if (getMoveTarget(false) == MoveTarget.Normal ||
             getMoveTarget(false) == MoveTarget.AllOpponents ||
             getMoveTarget(false) == MoveTarget.AllAdjacent ||
             getMoveTarget(false) == MoveTarget.RandomOpponent ||
-            getMoveTarget(false) == MoveTarget.OpponentField) {
+            fieldIncluded && getMoveTarget(false) == MoveTarget.OpponentField) {
             return true;
         }
         return false;

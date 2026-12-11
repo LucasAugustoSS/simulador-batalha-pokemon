@@ -352,7 +352,7 @@ public class OtherAbilityEffects {
     public static final AbilityEffectFunction flash_fire =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             if (condition == AbilityActivation.TryHitUser) {
-                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) && move.targetsOpponent()) {
+                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) && move.targetsOpponent(false)) {
                     if (!thisAbility.persistentIsActive()) {
                         MessageHandler.add(thisAbility.getMessages().getName(), "activate", Map.of(
                             "Pokemon", self.getName(true, false)
@@ -369,7 +369,7 @@ public class OtherAbilityEffects {
             }
 
             if (condition == AbilityActivation.TryHitUserTest) {
-                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) && move.targetsOpponent()) {
+                if (move.getType(false, false, hit).compare(Data.get().getType("fire")) && move.targetsOpponent(false)) {
                     return false;
                 }
                 return true;
@@ -532,7 +532,7 @@ public class OtherAbilityEffects {
 
     public static final AbilityEffectFunction magic_bounce =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
-            if (move.getCategory() == Category.Status && move.targetsOpponent() &&
+            if (move.getCategory() == Category.Status && move.targetsOpponent(true) &&
                 !move.hasInherentProperty(InherentProperty.NotReflectable) &&
                 !move.getTemporaryProperties().contains(TemporaryProperty.Reflected)) {
                 MessageHandler.add(thisAbility.getMessages().getName(), "block move", Map.of(
@@ -573,7 +573,7 @@ public class OtherAbilityEffects {
                 return null;
             }
 
-            if (!move.targetsOpponent() ||
+            if (!move.targetsOpponent(false) ||
                 // Fling, Natural Gift, Future Sight e Doom Desire não ativam
                 move.compare(Data.get().getMove("fling")) ||
                 move.compare(Data.get().getMove("future_sight")) ||
@@ -954,16 +954,16 @@ public class OtherAbilityEffects {
                 boolean opponentProtected = false;
                 boolean affected = false;
 
-                if (opponent.getVolatileStatus(Data.get().getStatusCondition("protection")) != null) {
+                if (opponent.hasVolatileOrSimilar(Data.get().getStatusCondition("protect"))) {
                     opponentProtected = true;
-                    affected = move.targetsOpponent();
+                    affected = move.targetsOpponent(false);
                 }
 
                 if (!opponentProtected || !affected) {
                     for (FieldCondition field : Battle.teams.get(opponent.getTeam()).getFieldConditions()) {
                         if (field.compare(Data.get().getFieldCondition("quick_guard"))) {
                             opponentProtected = true;
-                            affected = move.targetsOpponent() && move.getPriority() > 0;
+                            affected = move.targetsOpponent(false) && move.getPriority() > 0;
                         } else if (field.compare(Data.get().getFieldCondition("wide_guard"))) {
                             opponentProtected = true;
                             affected = move.getCurrentMoveTarget() == MoveTarget.AllOpponents || move.getCurrentMoveTarget() == MoveTarget.AllAdjacent;

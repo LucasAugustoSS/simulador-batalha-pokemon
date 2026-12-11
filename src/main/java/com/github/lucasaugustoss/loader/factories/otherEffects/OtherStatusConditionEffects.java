@@ -388,7 +388,7 @@ public class OtherStatusConditionEffects {
 
     public static final StatusConditionEffectFunction magic_coat =
         (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
-            if (move.getCategory() == Category.Status && move.targetsOpponent() &&
+            if (move.getCategory() == Category.Status && move.targetsOpponent(true) &&
                 !move.hasInherentProperty(InherentProperty.NotReflectable) &&
                 !move.getTemporaryProperties().contains(TemporaryProperty.Reflected)) {
                 MessageHandler.add(thisCondition.getMessages().getName(), "activate", Map.of(

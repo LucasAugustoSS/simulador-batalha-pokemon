@@ -613,7 +613,7 @@ public class AbilityEffectFactory {
                     break;
             }
 
-            boolean rightTarget = move.targetsOpponent();
+            boolean rightTarget = move.targetsOpponent(false);
 
             if (!rightType || !rightMoveType || !rightProperties || !rightSpecial || !rightTarget) {
                 return new boolean[] {true, true};
