@@ -2144,5 +2144,16 @@
             "start": "(Pokemon) became the center of attention!",
             "start Z": "(Pokemon) became the center of attention using its Z-Power!"
         }
+    },
+
+    "nefarious_web": {
+        "name": "nefarious_web",
+        "type": "status",
+        "messages": {
+            "start": "(Pokemon) became trapped in a tight web!",
+            "struggle": "(Pokemon) is trapped in a tight web!",
+            "block switch": "\n!- (Pokemon) is trapped in the tight web -!\n",
+            "end": "(Pokemon) was freed from the web!"
+        }
     }
 }

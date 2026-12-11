@@ -1028,6 +1028,52 @@
         "thunder_punch"
     ],
 
+    "spinarak": [
+        "absorb",
+        "agility",
+        "cross_poison",
+        "fury_swipes",
+        "infestation",
+        "leech_life",
+        "night_shade",
+        "poison_jab",
+        "poison_sting",
+        "psychic",
+        "scary_face",
+        "shadow_sneak",
+        "spider_web",
+        "sticky_web",
+        "string_shot",
+        "sucker_punch",
+        "toxic_thread"
+    ],
+
+    "ariados": [
+        "absorb",
+        "agility",
+        "bug_bite",
+        "cross_poison",
+        "fell_stinger",
+        "focus_energy",
+        "fury_swipes",
+        "infestation",
+        "leech_life",
+        "nefarious_web",
+        "night_shade",
+        "poison_jab",
+        "poison_sting",
+        "psychic",
+        "scary_face",
+        "shadow_sneak",
+        "spider_web",
+        "sticky_web",
+        "string_shot",
+        "sucker_punch",
+        "swords_dance",
+        "toxic_thread",
+        "venom_drench"
+    ],
+
     "pichu": [
         "charm",
         "nasty_plot",
@@ -6197,5 +6243,32 @@
         "swift",
         "tackle",
         "thunder_punch"
+    ],
+
+    "goliarak": [
+        "absorb",
+        "agility",
+        "bug_bite",
+        "cross_poison",
+        "fell_stinger",
+        "focus_energy",
+        "fury_swipes",
+        "infestation",
+        "leech_life",
+        "nefarious_web",
+        "night_shade",
+        "night_slash",
+        "poison_jab",
+        "poison_sting",
+        "psychic",
+        "scary_face",
+        "shadow_sneak",
+        "spider_web",
+        "sticky_web",
+        "string_shot",
+        "sucker_punch",
+        "swords_dance",
+        "toxic_thread",
+        "venom_drench"
     ]
 }

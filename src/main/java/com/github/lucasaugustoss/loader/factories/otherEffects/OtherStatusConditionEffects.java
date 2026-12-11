@@ -459,4 +459,21 @@ public class OtherStatusConditionEffects {
 
             return pokemon;
         };
+
+    public static final StatusConditionEffectFunction nefarious_web =
+        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
+            if (activation == StatusActivation.ChangeMove) {
+                if (!move.compare(Data.get().getMove("rapid_spin"))) {
+                    return new Move(Data.get().getMove("struggle"), pokemon);
+                }
+                return move;
+            }
+
+            if (activation == StatusActivation.UseMove) {
+                pokemon.endVolatileStatus(thisCondition, showMessages);
+                Data.get().getStatusCondition("nefarious_web_immune").apply(pokemon, thisCondition.getCausingMove(), null, true, false);
+            }
+
+            return null;
+        };
 }

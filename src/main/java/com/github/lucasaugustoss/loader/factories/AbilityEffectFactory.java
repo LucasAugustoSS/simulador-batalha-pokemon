@@ -1583,6 +1583,9 @@ public class AbilityEffectFactory {
             case "mega_sol":
                 return OtherAbilityEffects.mega_sol;
 
+            case "merciless":
+                return OtherAbilityEffects.merciless;
+
             case "no_guard":
                 return OtherAbilityEffects.no_guard;
 

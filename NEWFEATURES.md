@@ -115,6 +115,12 @@
   - 85 HP. 100 Ata. 55 Def. 55 AtS. 110 DeS. 95 Vel.
   - Evolução de Ledian.
 
+* Goliarak
+  - Tipo Inseto/Sombrio.
+  - Habilidades: Swarm, Intimidate, Merciless.
+  - 110 HP. 100 Ata. 90 Def. 70 AtS. 80 DeS. 50 Vel.
+  - Evolução de Ariados.
+
 
 ### Movimentos
 
@@ -133,6 +139,12 @@
   - Movimento exclusivo de Uxie, Mesprit e Azelf de Bralia.
   - Tipo Sombrio. Especial. 10 PP. 70 Poder. 90% Precisão.
   - Diminui a Defesa Especial do oponente em -1 estágio.
+
+* Nefarious Web
+  - Movimento exclusivo de Ariados e Goliarak.
+  - Tipo Sombrio. Status. 5 PP. 85% Precisão.
+  - Prende o alvo numa teia. Enquanto o alvo está na teia, não pode sair do campo e é forçado a usar Struggle. Movimentos como Rapid Spin podem ser usados normalmente. O alvo se liberta ao usar um movimento (incluindo Struggle) e não pode ser preso novamente até usar outro movimento.
+  - Ao ser empoderado por Darkinium Z, reinicia os atributos diminuidos do usuário.
 
 * Noxious Flame
   - Movimento exclusivo de Boitabright.

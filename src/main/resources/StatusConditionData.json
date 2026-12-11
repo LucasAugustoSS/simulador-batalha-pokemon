@@ -1093,5 +1093,45 @@
             }
         ],
         "messages": "center_of_attention"
+    },
+
+    "nefarious_web": {
+        "index": 57,
+        "id": "nefarious_web",
+        "name": "Nefarious Web",
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "other",
+                "otherID": "nefarious_web",
+                "activation": [
+                    "ChangeMove",
+                    "UseMove"
+                ]
+            },
+            {
+                "type": "other",
+                "otherID": "block_switch",
+                "activation": ["TrySwitch"]
+            }
+        ],
+        "messages": "nefarious_web"
+    },
+
+    "nefarious_web_immune": {
+        "index": 58,
+        "id": "nefarious_web_immune",
+        "name": "Nefarious Web Immune",
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "other",
+                "otherID": "end",
+                "activation": [
+                    "UseMove",
+                    "FailMove"
+                ]
+            }
+        ]
     }
 }

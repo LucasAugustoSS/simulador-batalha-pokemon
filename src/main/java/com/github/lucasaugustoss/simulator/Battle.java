@@ -11,6 +11,7 @@ import com.github.lucasaugustoss.data.classes.FieldCondition;
 import com.github.lucasaugustoss.data.classes.Move;
 import com.github.lucasaugustoss.data.classes.Pokemon;
 import com.github.lucasaugustoss.data.classes.StatusCondition;
+import com.github.lucasaugustoss.data.messages.Message;
 import com.github.lucasaugustoss.data.messages.MessageHandler;
 import com.github.lucasaugustoss.data.objects.Data;
 import com.github.lucasaugustoss.data.objects.effects.MoveEffect;
@@ -1175,9 +1176,22 @@ public class Battle {
                     }
 
                     if (move.compare(Data.get().getMove("struggle"))) {
-                        MessageHandler.add("struggle", "use", Map.of(
-                            "Pokemon", user.getName(true, false)
-                        ));
+                        Message struggleMessage = null;
+                        for (StatusCondition condition : user.getVolatileStatusList()) {
+                            if (condition.getMessages().hasMessage("struggle")) {
+                                struggleMessage = condition.getMessages();
+                            }
+                        }
+
+                        if (struggleMessage == null) {
+                            MessageHandler.add("struggle", "use", Map.of(
+                                "Pokemon", user.getName(true, false)
+                            ));
+                        } else {
+                            MessageHandler.add(struggleMessage.getName(), "struggle", Map.of(
+                                "Pokemon", user.getName(true, false)
+                            ));
+                        }
                     }
 
                     if (user.getVolatileStatus(Data.get().getStatusCondition("recharging_turn")) == null &&

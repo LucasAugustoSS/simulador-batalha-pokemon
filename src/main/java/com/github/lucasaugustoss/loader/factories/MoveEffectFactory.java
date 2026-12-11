@@ -878,17 +878,24 @@ public class MoveEffectFactory {
         MoveEffectDTO dto,
         Map<String, StatusConditionTemplate> statusConditionMap
     ) {
-        final StatusConditionTemplate statusCondition = FactoryTools.convertObject(dto.statusCondition, statusConditionMap);
+        final StatusConditionTemplate[] statusConditions = FactoryTools.convertObjectArray(dto.statusConditions, statusConditionMap).toArray(new StatusConditionTemplate[0]);
         final String victim = dto.target;
 
         return new MoveEffectFunction[] {
             (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
                 Pokemon statusVictim = victim.equals("user") ? user : target;
 
-                if (statusVictim.getNonVolatileStatus().compare(statusCondition)) {
-                    return new boolean[] {true, true};
+                boolean rightStatus = false;
+                if (statusConditions.length > 0) {
+                    for (StatusConditionTemplate affectedStatus : statusConditions) {
+                        if (statusVictim.getNonVolatileStatus().compare(affectedStatus)) {
+                            rightStatus = true;
+                            break;
+                        }
+                    }
                 }
-                return new boolean[] {false, true};
+
+                return new boolean[] {rightStatus, true};
             },
 
             // default
@@ -2149,6 +2156,9 @@ public class MoveEffectFactory {
 
             case "nature_power":
                 return OtherMoveEffects.nature_power;
+
+            case "nefarious_web":
+                return OtherMoveEffects.nefarious_web;
 
             case "noxious_flame":
                 return OtherMoveEffects.noxious_flame;

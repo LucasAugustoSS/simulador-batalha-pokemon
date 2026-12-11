@@ -608,6 +608,9 @@ public class StatusConditionEffectFactory {
             case "center_of_attention":
                 return OtherStatusConditionEffects.center_of_attention;
 
+            case "nefarious_web":
+                return OtherStatusConditionEffects.nefarious_web;
+
             default:
                 return null;
         }

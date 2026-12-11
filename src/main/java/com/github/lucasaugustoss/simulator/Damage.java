@@ -57,11 +57,11 @@ public class Damage {
 
         int critStage = move.getCritRatio() - 1;
         if (user.getAbility().shouldActivate(AbilityActivation.CritRatioCalc)) {
-            critStage += (int) user.getAbility().activate(user, null, null, null, null, hit, null, null, null, 0, true, AbilityActivation.CritRatioCalc);
+            critStage += (int) user.getAbility().activate(user, target, move, null, null, hit, null, null, null, 0, true, AbilityActivation.CritRatioCalc);
         }
         for (StatusCondition condition : user.getVolatileStatusList()) {
             if (Arrays.asList(condition.getActivation()).contains(StatusActivation.CritRatioCalc)) {
-                critStage += (int) condition.activate(user, null, null, null, hit, true, StatusActivation.CritRatioCalc);
+                critStage += (int) condition.activate(user, target, move, null, hit, true, StatusActivation.CritRatioCalc);
             }
         }
 
@@ -470,11 +470,16 @@ public class Damage {
                     move.activateSecondaryVariedTargets(user, hitTargets, null, damage, i, null, true, MoveEffectActivation.AfterHit);
                 }
 
+                List<StatusCondition> conditionsToActivate = new ArrayList<>();
                 for (int j = 0; j < user.getVolatileStatusList().size(); j++) {
                     StatusCondition condition = user.getVolatileStatusList().get(j);
                     if (Arrays.asList(condition.getActivation()).contains(StatusActivation.UseMove)) {
-                        condition.activate(user, null, move, damage, i, true, StatusActivation.UseMove);
+                        conditionsToActivate.add(condition);
                     }
+                }
+                for (int j = 0; j < conditionsToActivate.size(); j++) {
+                    StatusCondition condition = conditionsToActivate.get(j);
+                    condition.activate(user, null, move, damage, i, true, StatusActivation.UseMove);
                 }
 
                 for (Pokemon target : hitTargets) {

@@ -597,6 +597,15 @@ public class OtherAbilityEffects {
             return Data.get().getFieldCondition("sun").cause(null, null, -1, null);
         };
 
+    public static final AbilityEffectFunction merciless =
+        (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
+            if (opponent.getNonVolatileStatus().compare(Data.get().getStatusCondition("poison")) ||
+                opponent.getNonVolatileStatus().compare(Data.get().getStatusCondition("bad_poison"))) {
+                return 9;
+            }
+            return 0;
+        };
+
     public static final AbilityEffectFunction no_guard =
         (thisAbility, self, opponent, move, type, damage, hit, statusCondition, fieldCondition, stat, statChangeStages, showMessages, condition) -> {
             move.addProperty(TemporaryProperty.CantMiss);

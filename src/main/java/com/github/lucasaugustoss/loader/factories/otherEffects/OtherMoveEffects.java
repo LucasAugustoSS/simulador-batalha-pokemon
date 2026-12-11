@@ -1435,6 +1435,40 @@ public class OtherMoveEffects {
         null
     };
 
+    public static final MoveEffectFunction[] nefarious_web = new MoveEffectFunction[] {
+        (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+            if (target.getVolatileStatus(Data.get().getStatusCondition("nefarious_web_immune")) != null) {
+                if (condition == MoveEffectActivation.TryUseTarget) {
+                    return new boolean[] {false, true};
+                }
+                return false;
+            }
+
+            Pokemon pokemon;
+            if (condition != MoveEffectActivation.TryUseTarget) {
+                pokemon = target;
+            } else {
+                pokemon = new Pokemon(target, true);
+            }
+
+            boolean[] success = Data.get().getStatusCondition("nefarious_web").apply(pokemon, thisMove, null, showMessages, false);
+
+            if (condition == MoveEffectActivation.TryUseTarget) {
+                return new boolean[] {success[0], success[2]};
+            } else {
+                return success[0];
+            }
+        },
+
+        // default
+        (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
+            if (condition == MoveEffectActivation.TryUseTarget) {
+                return new boolean[] {false, true};
+            }
+            return null;
+        }
+    };
+
     public static final MoveEffectFunction[] noxious_flame = new MoveEffectFunction[] {
         (thisMove, thisEffect, user, target, type, damage, hit, stat, showMessages, condition) -> {
             if (condition == MoveEffectActivation.ImmunityChecks) {
