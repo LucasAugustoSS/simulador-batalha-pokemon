@@ -8335,6 +8335,46 @@
         ]
     },
 
+    "obstruct": {
+        "index": 279,
+        "id": "obstruct",
+        "name": "Obstruct",
+        "type": "dark",
+        "category": "Status",
+        "PP": 10,
+        "priority": 4,
+        "moveTarget": "User",
+        "primaryEffect": [
+            {
+                "type": "other",
+                "effectTarget": "User",
+                "otherID": "try_protect",
+                "activation": ["TryUseSelf"]
+            },
+            {
+                "type": "status_condition",
+                "effectTarget": "User",
+                "statusConditions": ["obstruct"],
+                "activation": ["AfterMove"]
+            },
+            {
+                "type": "other",
+                "effectTarget": "User",
+                "otherID": "add_protection",
+                "activation": ["AfterMove"]
+            }
+        ],
+        "zEffect": {
+            "type": "z_reset",
+            "activation": ["ZNormal"]
+        },
+        "inherentProperties": [
+            "MetronomeUncallable",
+            "CopycatFails",
+            "NotSnatchable"
+        ]
+    },
+
     "ominous_wind": {
         "index": 349,
         "id": "ominous_wind",
@@ -12282,6 +12322,30 @@
         "moveTypes": ["Powder"]
     },
 
+    "submission": {
+        "index": 531,
+        "id": "submission",
+        "name": "Submission",
+        "type": "fighting",
+        "category": "Physical",
+        "PP": 20,
+        "power": 80,
+        "accuracy": 80,
+        "critRatio": 1,
+        "contact": true,
+        "moveTarget": "Normal",
+        "primaryEffect": [
+            {
+                "type": "recoil",
+                "effectTarget": "User",
+                "recoilType": "damage",
+                "damageFraction": "1/4",
+                "activation": ["Recoil"]
+            }
+        ],
+        "inherentProperties": ["Recoil"]
+    },
+
     "substitute": {
         "index": 509,
         "id": "substitute",
@@ -13022,6 +13086,28 @@
                 "exclusiveForm": true,
                 "moveTarget": "AllOpponents",
                 "activation": ["CallMoveTarget"]
+            }
+        ]
+    },
+
+    "thief": {
+        "index": 96,
+        "id": "thief",
+        "name": "Thief",
+        "type": "dark",
+        "category": "Physical",
+        "PP": 25,
+        "power": 60,
+        "accuracy": 100,
+        "critRatio": 1,
+        "contact": true,
+        "moveTarget": "Normal",
+        "primaryEffect": [
+            {
+                "type": "other",
+                "effectTarget": "Target",
+                "otherID": "steal_item",
+                "activation": ["AfterHit"]
             }
         ]
     },

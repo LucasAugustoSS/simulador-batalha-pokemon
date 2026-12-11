@@ -349,6 +349,7 @@
         "name": "Protect",
         "similarConditions": [
             "kings_shield",
+            "obstruct",
             "spiky_shield",
             "max_guard"
         ],
@@ -376,6 +377,7 @@
         "name": "King's Shield",
         "similarConditions": [
             "protect",
+            "obstruct",
             "spiky_shield",
             "max_guard"
         ],
@@ -404,6 +406,41 @@
         "messages": "protection"
     },
 
+    "obstruct": {
+        "index": 20,
+        "id": "obstruct",
+        "name": "Obstruct",
+        "similarConditions": [
+            "protect",
+            "kings_shield",
+            "spiky_shield",
+            "max_guard"
+        ],
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "protection",
+                "attacksOnly": true,
+                "activation": [
+                    "OpponentTryUseMoveTargeted",
+                    "OpponentDamageCalc"
+                ]
+            },
+            {
+                "type": "stat_change",
+                "stats": ["Def"],
+                "stages": [-2],
+                "activation": ["ProtectContact"]
+            },
+            {
+                "type": "other",
+                "otherID": "end",
+                "activation": ["EndOfTurn"]
+            }
+        ],
+        "messages": "protection"
+    },
+
     "spiky_shield": {
         "index": 20,
         "id": "spiky_shield",
@@ -411,6 +448,7 @@
         "similarConditions": [
             "protect",
             "kings_shield",
+            "obstruct",
             "max_guard"
         ],
         "volatileCondition": true,
@@ -443,6 +481,7 @@
         "similarConditions": [
             "protect",
             "kings_shield",
+            "obstruct",
             "spiky_shield"
         ],
         "volatileCondition": true,
