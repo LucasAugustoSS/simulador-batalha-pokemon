@@ -372,7 +372,7 @@
     },
 
     "kings_shield": {
-        "index": 20,
+        "index": 21,
         "id": "kings_shield",
         "name": "King's Shield",
         "similarConditions": [
@@ -407,7 +407,7 @@
     },
 
     "obstruct": {
-        "index": 20,
+        "index": 22,
         "id": "obstruct",
         "name": "Obstruct",
         "similarConditions": [
@@ -442,7 +442,7 @@
     },
 
     "spiky_shield": {
-        "index": 20,
+        "index": 23,
         "id": "spiky_shield",
         "name": "Spiky Shield",
         "similarConditions": [
@@ -475,7 +475,7 @@
     },
 
     "max_guard": {
-        "index": 20,
+        "index": 24,
         "id": "max_guard",
         "name": "Max Guard",
         "similarConditions": [
@@ -504,7 +504,7 @@
     },
 
     "torment": {
-        "index": 21,
+        "index": 25,
         "id": "torment",
         "name": "Torment",
         "volatileCondition": true,
@@ -519,7 +519,7 @@
     },
 
     "hydrokinesis": {
-        "index": 22,
+        "index": 26,
         "id": "hydrokinesis",
         "name": "Hydrokinesis",
         "volatileCondition": true,
@@ -539,7 +539,7 @@
     },
 
     "substitute": {
-        "index": 23,
+        "index": 27,
         "id": "substitute",
         "name": "Substitute",
         "volatileCondition": true,
@@ -558,7 +558,7 @@
     },
 
     "drowsiness": {
-        "index": 24,
+        "index": 28,
         "id": "drowsiness",
         "name": "Drowsiness",
         "volatileCondition": true,
@@ -576,7 +576,7 @@
     },
 
     "countering": {
-        "index": 25,
+        "index": 29,
         "id": "countering",
         "name": "Countering",
         "volatileCondition": true,
@@ -595,7 +595,7 @@
     },
 
     "endure": {
-        "index": 26,
+        "index": 30,
         "id": "endure",
         "name": "Endure",
         "volatileCondition": true,
@@ -618,7 +618,7 @@
     },
 
     "imprison": {
-        "index": 27,
+        "index": 31,
         "id": "imprison",
         "name": "Imprison",
         "volatileCondition": true,
@@ -638,7 +638,7 @@
     },
 
     "curse": {
-        "index": 28,
+        "index": 32,
         "id": "curse",
         "name": "Curse",
         "volatileCondition": true,
@@ -653,7 +653,7 @@
     },
 
     "roost": {
-        "index": 29,
+        "index": 33,
         "id": "roost",
         "name": "Roost",
         "volatileCondition": true,
@@ -667,7 +667,7 @@
     },
 
     "encore": {
-        "index": 30,
+        "index": 34,
         "id": "encore",
         "name": "Encore",
         "volatileCondition": true,
@@ -697,7 +697,7 @@
     },
 
     "charge": {
-        "index": 31,
+        "index": 35,
         "id": "charge",
         "name": "Charge",
         "volatileCondition": true,
@@ -711,7 +711,7 @@
     },
 
     "focus": {
-        "index": 32,
+        "index": 36,
         "id": "focus",
         "name": "Focus",
         "volatileCondition": true,
@@ -736,7 +736,7 @@
     },
 
     "pumped": {
-        "index": 33,
+        "index": 37,
         "id": "pumped",
         "name": "Pumped",
         "volatileCondition": true,
@@ -751,7 +751,7 @@
     },
 
     "locked": {
-        "index": 34,
+        "index": 38,
         "id": "locked",
         "name": "Locked",
         "volatileCondition": true,
@@ -769,14 +769,14 @@
     },
 
     "defense_curl": {
-        "index": 35,
+        "index": 39,
         "id": "defense_curl",
         "name": "Defense Curl",
         "volatileCondition": true
     },
 
     "suppressed_ability": {
-        "index": 36,
+        "index": 40,
         "id": "suppressed_ability",
         "name": "Suppressed Ability",
         "volatileCondition": true,
@@ -794,7 +794,7 @@
     },
 
     "grounded": {
-        "index": 37,
+        "index": 41,
         "id": "grounded",
         "name": "Grounded",
         "volatileCondition": true,
@@ -809,7 +809,7 @@
     },
 
     "throat_chop": {
-        "index": 38,
+        "index": 42,
         "id": "throat_chop",
         "name": "Throat Chop",
         "volatileCondition": true,
@@ -836,7 +836,7 @@
     },
 
     "trapped": {
-        "index": 39,
+        "index": 43,
         "id": "trapped",
         "name": "Trapped",
         "volatileCondition": true,
@@ -856,7 +856,7 @@
     },
 
     "move_disabled": {
-        "index": 40,
+        "index": 44,
         "id": "move_disabled",
         "name": "Move Disabled",
         "volatileCondition": true,
@@ -883,7 +883,7 @@
     },
 
     "perish_song": {
-        "index": 41,
+        "index": 45,
         "id": "perish_song",
         "name": "Perish Song",
         "volatileCondition": true,
@@ -906,7 +906,7 @@
     },
 
     "taking_aim": {
-        "index": 42,
+        "index": 46,
         "id": "taking_aim",
         "name": "Taking Aim",
         "volatileCondition": true,
@@ -929,7 +929,7 @@
     },
 
     "aqua_ring": {
-        "index": 43,
+        "index": 47,
         "id": "aqua_ring",
         "name": "Aqua Ring",
         "volatileCondition": true,
@@ -944,7 +944,7 @@
     },
 
     "destiny_bond": {
-        "index": 44,
+        "index": 48,
         "id": "destiny_bond",
         "name": "Destiny Bond",
         "volatileCondition": true,
@@ -968,7 +968,7 @@
     },
 
     "magic_coat": {
-        "index": 45,
+        "index": 49,
         "id": "magic_coat",
         "name": "Magic Coat",
         "volatileCondition": true,
@@ -988,7 +988,7 @@
     },
 
     "snatch": {
-        "index": 46,
+        "index": 50,
         "id": "snatch",
         "name": "Snatch",
         "volatileCondition": true,
@@ -1008,7 +1008,7 @@
     },
 
     "magnet_rise": {
-        "index": 47,
+        "index": 51,
         "id": "magnet_rise",
         "name": "Magnet Rise",
         "volatileCondition": true,
@@ -1030,7 +1030,7 @@
     },
 
     "ingrain": {
-        "index": 48,
+        "index": 52,
         "id": "ingrain",
         "name": "Ingrain",
         "volatileCondition": true,
@@ -1055,7 +1055,7 @@
     },
 
     "laser_focus": {
-        "index": 49,
+        "index": 53,
         "id": "laser_focus",
         "name": "Laser Focus",
         "volatileCondition": true,
@@ -1077,7 +1077,7 @@
     },
 
     "infatuation": {
-        "index": 50,
+        "index": 54,
         "id": "infatuation",
         "name": "Infatuation",
         "volatileCondition": true,
@@ -1097,7 +1097,7 @@
     },
 
     "glaive_rush": {
-        "index": 51,
+        "index": 55,
         "id": "glaive_rush",
         "name": "Glaive Rush",
         "volatileCondition": true,
@@ -1124,7 +1124,7 @@
     },
 
     "grudge": {
-        "index": 52,
+        "index": 56,
         "id": "grudge",
         "name": "Grudge",
         "volatileCondition": true,
@@ -1147,7 +1147,7 @@
     },
 
     "power_trick": {
-        "index": 53,
+        "index": 57,
         "id": "power_trick",
         "name": "Power Trick",
         "volatileCondition": true,
@@ -1170,7 +1170,7 @@
     },
 
     "syrup_bomb": {
-        "index": 54,
+        "index": 58,
         "id": "syrup_bomb",
         "name": "Syrup Bomb",
         "volatileCondition": true,
@@ -1193,7 +1193,7 @@
     },
 
     "helping_hand": {
-        "index": 55,
+        "index": 59,
         "id": "helping_hand",
         "name": "Helping Hand",
         "volatileCondition": true,
@@ -1213,7 +1213,7 @@
     },
 
     "center_of_attention": {
-        "index": 56,
+        "index": 60,
         "id": "center_of_attention",
         "name": "Center of Attention",
         "volatileCondition": true,
@@ -1233,7 +1233,7 @@
     },
 
     "nefarious_web": {
-        "index": 57,
+        "index": 61,
         "id": "nefarious_web",
         "name": "Nefarious Web",
         "volatileCondition": true,
@@ -1256,7 +1256,7 @@
     },
 
     "nefarious_web_immune": {
-        "index": 58,
+        "index": 62,
         "id": "nefarious_web_immune",
         "name": "Nefarious Web Immune",
         "volatileCondition": true,
