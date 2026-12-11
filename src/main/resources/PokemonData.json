@@ -7164,10 +7164,38 @@
         "stats": [80, 70, 85, 115, 75, 95]
     },
 
-    "beevee": {
+    "ledilante": {
         "index": 430,
-        "id": "beevee",
+        "id": "ledilante",
         "pokedexNumber": -10,
+        "name": "Ledilante",
+        "generation": -1,
+        "type": ["bug", "fighting"],
+        "genderRatio": [50, 50],
+        "weight": 85.3,
+        "ability": ["swarm", "justified", "iron_fist"],
+        "learnset": "ledilante",
+        "stats": [85, 100, 55, 55, 110, 95]
+    },
+
+    "goliarak": {
+        "index": 431,
+        "id": "goliarak",
+        "pokedexNumber": -11,
+        "name": "Goliarak",
+        "generation": -1,
+        "type": ["bug", "dark"],
+        "genderRatio": [50, 50],
+        "weight": 110.9,
+        "ability": ["swarm", "intimidate", "merciless"],
+        "learnset": "goliarak",
+        "stats": [110, 90, 95, 70, 85, 50]
+    },
+
+    "beevee": {
+        "index": 432,
+        "id": "beevee",
+        "pokedexNumber": -12,
         "name": "Beevee",
         "generation": -1,
         "type": ["bug"],
@@ -7183,9 +7211,9 @@
     },
 
     "draconytron": {
-        "index": 431,
+        "index": 433,
         "id": "draconytron",
-        "pokedexNumber": -11,
+        "pokedexNumber": -13,
         "name": "Draconytron",
         "generation": -1,
         "type": ["bug", "dragon"],
@@ -7197,9 +7225,9 @@
     },
 
     "jabytron": {
-        "index": 432,
+        "index": 434,
         "id": "jabytron",
-        "pokedexNumber": -12,
+        "pokedexNumber": -14,
         "name": "Jabytron",
         "generation": -1,
         "type": ["bug", "fighting"],
@@ -7211,9 +7239,9 @@
     },
 
     "flapytron": {
-        "index": 433,
+        "index": 435,
         "id": "flapytron",
-        "pokedexNumber": -13,
+        "pokedexNumber": -15,
         "name": "Flapytron",
         "generation": -1,
         "type": ["bug", "flying"],
@@ -7225,9 +7253,9 @@
     },
 
     "wispytron": {
-        "index": 434,
+        "index": 436,
         "id": "wispytron",
-        "pokedexNumber": -14,
+        "pokedexNumber": -16,
         "name": "Wispytron",
         "generation": -1,
         "type": ["bug", "ghost"],
@@ -7239,9 +7267,9 @@
     },
 
     "fungytron": {
-        "index": 435,
+        "index": 437,
         "id": "fungytron",
-        "pokedexNumber": -15,
+        "pokedexNumber": -17,
         "name": "Fungytron",
         "generation": -1,
         "type": ["bug", "poison"],
@@ -7253,9 +7281,9 @@
     },
 
     "limytron": {
-        "index": 436,
+        "index": 438,
         "id": "limytron",
-        "pokedexNumber": -16,
+        "pokedexNumber": -18,
         "name": "Limytron",
         "generation": -1,
         "type": ["bug", "rock"],
@@ -7267,9 +7295,9 @@
     },
 
     "glassytron": {
-        "index": 437,
+        "index": 439,
         "id": "glassytron",
-        "pokedexNumber": -17,
+        "pokedexNumber": -19,
         "name": "Glassytron",
         "generation": -1,
         "type": ["bug", "ground"],
@@ -7281,9 +7309,9 @@
     },
 
     "silvytron": {
-        "index": 438,
+        "index": 440,
         "id": "silvytron",
-        "pokedexNumber": -18,
+        "pokedexNumber": -20,
         "name": "Silvytron",
         "generation": -1,
         "type": ["bug", "steel"],
@@ -7292,33 +7320,5 @@
         "ability": ["justified", "sharpness"],
         "learnset": "silvytron",
         "stats": [65, 130, 95, 60, 65, 110]
-    },
-
-    "ledilante": {
-        "index": 439,
-        "id": "ledilante",
-        "pokedexNumber": -19,
-        "name": "Ledilante",
-        "generation": -1,
-        "type": ["bug", "fighting"],
-        "genderRatio": [50, 50],
-        "weight": 85.3,
-        "ability": ["swarm", "justified", "iron_fist"],
-        "learnset": "ledilante",
-        "stats": [85, 100, 55, 55, 110, 95]
-    },
-
-    "goliarak": {
-        "index": 440,
-        "id": "goliarak",
-        "pokedexNumber": -20,
-        "name": "Goliarak",
-        "generation": -1,
-        "type": ["bug", "dark"],
-        "genderRatio": [50, 50],
-        "weight": 110.9,
-        "ability": ["swarm", "intimidate", "merciless"],
-        "learnset": "goliarak",
-        "stats": [110, 90, 95, 70, 85, 50]
     }
 }

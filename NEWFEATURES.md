@@ -64,6 +64,18 @@
   - Habilidades: Torrent, Storm Drain.
   - 80 HP. 70 Ata. 85 Def. 115 AtS. 75 DeS. 95 Vel.
 
+* Ledilante
+  - Tipo Inseto/Lutador.
+  - Habilidades: Swarm, Justified, Iron Fist.
+  - 85 HP. 100 Ata. 55 Def. 55 AtS. 110 DeS. 95 Vel.
+  - Evolução de Ledian.
+
+* Goliarak
+  - Tipo Inseto/Sombrio.
+  - Habilidades: Swarm, Intimidate, Merciless.
+  - 110 HP. 90 Ata. 95 Def. 70 AtS. 85 DeS. 50 Vel.
+  - Evolução de Ariados.
+
 * Beevee
   - Tipo Inseto.
   - Habilidades: Run Away, Shield Dust, Swarm.
@@ -108,18 +120,6 @@
   - Tipo Inseto/Aço.
   - Habilidades: Justified, Sharpness.
   - 65 HP. 130 Ata. 95 Def. 60 AtS. 65 DeS. 110 Vel.
-
-* Ledilante
-  - Tipo Inseto/Lutador.
-  - Habilidades: Swarm, Justified, Iron Fist.
-  - 85 HP. 100 Ata. 55 Def. 55 AtS. 110 DeS. 95 Vel.
-  - Evolução de Ledian.
-
-* Goliarak
-  - Tipo Inseto/Sombrio.
-  - Habilidades: Swarm, Intimidate, Merciless.
-  - 110 HP. 90 Ata. 95 Def. 70 AtS. 85 DeS. 50 Vel.
-  - Evolução de Ariados.
 
 
 ### Movimentos
