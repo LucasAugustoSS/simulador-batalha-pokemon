@@ -497,10 +497,12 @@ public class Battle {
 
                             for (Move move : userPokemon.getMoves()) {
                                 if (move != null) {
+                                    Move trueMove = move.getMoveOrigin() == null ? move : move.getMoveOrigin();
+
                                     count++;
                                     System.out.println(count + ". " + move.getTrueName());
                                     System.out.println("Type: " + move.getTrueType().getName() + "\t" +
-                                                       "PP: " + move.getCurrentPP() + "/" + move.getPP());
+                                                       "PP: " + trueMove.getCurrentPP() + "/" + trueMove.getPP());
                                 }
                             }
 
