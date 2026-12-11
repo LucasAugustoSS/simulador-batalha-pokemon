@@ -1355,6 +1355,66 @@ public class Pokemon implements MessagedObject {
         return null;
     }
 
+    public StatusCondition getVolatileOrSimilar(StatusCondition original) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compareOrSimilar(original)) {
+                return status;
+            }
+        }
+
+        return null;
+    }
+
+    public StatusCondition getVolatileOrSimilar(StatusConditionTemplate original) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compareOrSimilar(original)) {
+                return status;
+            }
+        }
+
+        return null;
+    }
+
+    public boolean hasVolatileStatus(StatusConditionTemplate original) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compare(original)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean hasVolatileStatus(StatusConditionTemplate original, Pokemon causer) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compare(original) && status.getCauser() == causer) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean hasVolatileOrSimilar(StatusCondition original) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compareOrSimilar(original)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean hasVolatileOrSimilar(StatusConditionTemplate original) {
+        for (StatusCondition status : volatileStatus) {
+            if (status.compareOrSimilar(original)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void addVolatileStatus(StatusCondition volatileStatus) {
         this.volatileStatus.add(volatileStatus);
     }

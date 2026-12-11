@@ -23,7 +23,7 @@ public class StatusCondition implements MessagedObject {
 
     private String name;
     private boolean volatileCondition;
-    private StatusConditionTemplate similarCondition;
+    private StatusConditionTemplate[] similarConditions;
     private Move causingMove;
     private int counter;
     private Pokemon causer;
@@ -42,7 +42,7 @@ public class StatusCondition implements MessagedObject {
         this.template = template;
         this.name = template.getName();
         this.volatileCondition = template.isVolatileCondition();
-        this.similarCondition = template.getSimilarCondition();
+        this.similarConditions = template.getSimilarConditions();
         this.causingMove = causingMove;
         this.counter = counter;
         this.causer = causer;
@@ -60,6 +60,7 @@ public class StatusCondition implements MessagedObject {
         this.template = original.template;
         this.name = original.name;
         this.volatileCondition = original.volatileCondition;
+        this.similarConditions = original.similarConditions;
         this.causingMove = causingMove;
         this.counter = counter;
         this.causer = causer;
@@ -84,8 +85,8 @@ public class StatusCondition implements MessagedObject {
         return volatileCondition;
     }
 
-    public StatusConditionTemplate getSimilarCondition() {
-        return similarCondition;
+    public StatusConditionTemplate[] getSimilarConditions() {
+        return similarConditions;
     }
 
     public Move getCausingMove() {
@@ -171,6 +172,22 @@ public class StatusCondition implements MessagedObject {
 
     public boolean compare(StatusConditionTemplate template) {
         return this.name.equals(template.getName());
+    }
+
+    public boolean similar(StatusCondition other) {
+        return Arrays.asList(similarConditions).stream().anyMatch(s -> s.getName().equals(other.name));
+    }
+
+    public boolean similar(StatusConditionTemplate template) {
+        return Arrays.asList(similarConditions).stream().anyMatch(s -> s.getName().equals(template.getName()));
+    }
+
+    public boolean compareOrSimilar(StatusCondition other) {
+        return compare(other) || similar(other);
+    }
+
+    public boolean compareOrSimilar(StatusConditionTemplate template) {
+        return compare(template) || similar(template);
     }
 
     public Map<String, Object> convertParams(Map<String, Object> params) {
@@ -400,15 +417,12 @@ public class StatusCondition implements MessagedObject {
             } else {
                 StatusCondition repeatedCondition = null;
                 if (!volatileCondition) {
-                    if (target.getNonVolatileStatus().compare(this) ||
-                        (similarCondition != null && target.getNonVolatileStatus().compare(similarCondition))) {
+                    if (target.getNonVolatileStatus().compareOrSimilar(this)) {
                         repeatedCondition = target.getNonVolatileStatus();
                     }
                 } else {
-                    if (target.getVolatileStatus(this) != null) {
-                        repeatedCondition = target.getVolatileStatus(this);
-                    } else if (similarCondition != null && target.getVolatileStatus(similarCondition) != null) {
-                        repeatedCondition = target.getVolatileStatus(similarCondition);
+                    if (target.hasVolatileOrSimilar(this)) {
+                        repeatedCondition = target.getVolatileOrSimilar(this);
                     }
                 }
 

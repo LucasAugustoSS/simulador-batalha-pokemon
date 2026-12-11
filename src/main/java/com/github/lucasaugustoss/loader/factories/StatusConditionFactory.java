@@ -30,7 +30,7 @@ public class StatusConditionFactory {
                 dto.id,
                 dto.name,
                 dto.volatileCondition,
-                dto.similarCondition,
+                dto.similarConditions,
                 dto.effect,
                 dto.stackable,
                 dto.messages,
@@ -44,7 +44,7 @@ public class StatusConditionFactory {
     private void assignRelationships(JSONLoader data) {
         for (StatusConditionDTO dto : data.getStatusConditionData().values()) {
             StatusConditionTemplate condition = statusConditionList.get(dto.id);
-            condition.setSimilarCondition(FactoryTools.convertObject(dto.similarCondition, statusConditionList));
+            condition.setSimilarConditions(FactoryTools.convertObjectArray(dto.similarConditions, statusConditionList).toArray(new StatusConditionTemplate[0]));
         }
     }
 

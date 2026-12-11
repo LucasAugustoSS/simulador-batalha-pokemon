@@ -24,8 +24,8 @@ import com.github.lucasaugustoss.simulator.Battle;
 public class StatusConditionTemplate extends Template {
     private String name;
     private boolean volatileCondition;
-    private String similarConditionID;
-    private StatusConditionTemplate similarCondition;
+    private String[] similarConditionIDs;
+    private StatusConditionTemplate[] similarConditions;
     private StatusConditionEffectDTO[] effectDTOs;
     private StatusConditionEffect[] effects;
     private boolean stackable;
@@ -35,7 +35,7 @@ public class StatusConditionTemplate extends Template {
 
     public StatusConditionTemplate(
         int index, String id,
-        String name, boolean volatileCondition, String similarConditionID,
+        String name, boolean volatileCondition, String[] similarConditionIDs,
         StatusConditionEffectDTO[] effectDTOs,
         boolean stackable,
         String messagesID,
@@ -44,7 +44,7 @@ public class StatusConditionTemplate extends Template {
         super(index, id);
         this.name = name;
         this.volatileCondition = volatileCondition;
-        this.similarConditionID = similarConditionID;
+        this.similarConditionIDs = similarConditionIDs;
         this.effectDTOs = effectDTOs;
         this.stackable = stackable;
         this.messagesID = messagesID;
@@ -59,12 +59,12 @@ public class StatusConditionTemplate extends Template {
         return volatileCondition;
     }
 
-    public String getSimilarConditionID() {
-        return similarConditionID;
+    public String[] getSimilarConditionIDs() {
+        return similarConditionIDs;
     }
 
-    public StatusConditionTemplate getSimilarCondition() {
-        return similarCondition;
+    public StatusConditionTemplate[] getSimilarConditions() {
+        return similarConditions;
     }
 
     public StatusConditionEffectDTO[] getEffectDTOs() {
@@ -93,8 +93,8 @@ public class StatusConditionTemplate extends Template {
 
 
 
-    public void setSimilarCondition(StatusConditionTemplate similarCondition) {
-        this.similarCondition = similarCondition;
+    public void setSimilarConditions(StatusConditionTemplate[] similarConditions) {
+        this.similarConditions = similarConditions;
     }
 
     public void setEffects(StatusConditionEffect[] effects) {
@@ -111,6 +111,22 @@ public class StatusConditionTemplate extends Template {
 
     public boolean compare(StatusCondition condition) {
         return this.name.equals(condition.getName());
+    }
+
+    public boolean similar(StatusConditionTemplate other) {
+        return Arrays.asList(similarConditions).stream().anyMatch(s -> s.name.equals(other.name));
+    }
+
+    public boolean similar(StatusCondition condition) {
+        return Arrays.asList(similarConditions).stream().anyMatch(s -> s.name.equals(condition.getName()));
+    }
+
+    public boolean compareOrSimilar(StatusConditionTemplate other) {
+        return compare(other) || similar(other);
+    }
+
+    public boolean compareOrSimilar(StatusCondition condition) {
+        return compare(condition) || similar(condition);
     }
 
     public Map<String, Object> convertParams(Map<String, Object> params) {
@@ -340,15 +356,12 @@ public class StatusConditionTemplate extends Template {
             } else {
                 StatusCondition repeatedCondition = null;
                 if (!volatileCondition) {
-                    if (target.getNonVolatileStatus().compare(this) ||
-                        (similarCondition != null && target.getNonVolatileStatus().compare(similarCondition))) {
+                    if (target.getNonVolatileStatus().compareOrSimilar(this)) {
                         repeatedCondition = target.getNonVolatileStatus();
                     }
                 } else {
-                    if (target.getVolatileStatus(this) != null) {
-                        repeatedCondition = target.getVolatileStatus(this);
-                    } else if (similarCondition != null && target.getVolatileStatus(similarCondition) != null) {
-                        repeatedCondition = target.getVolatileStatus(similarCondition);
+                    if (target.hasVolatileOrSimilar(this)) {
+                        repeatedCondition = target.getVolatileOrSimilar(this);
                     }
                 }
 

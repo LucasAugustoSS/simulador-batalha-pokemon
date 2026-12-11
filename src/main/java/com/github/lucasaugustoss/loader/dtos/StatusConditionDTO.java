@@ -7,7 +7,7 @@ public class StatusConditionDTO {
     public String id;
     public String name;
     public boolean volatileCondition;
-    public String similarCondition;
+    public String[] similarConditions;
     public StatusConditionEffectDTO[] effect;
     public boolean stackable;
     public String messages;
