@@ -17,7 +17,6 @@ import com.github.lucasaugustoss.data.properties.moves.Category;
 import com.github.lucasaugustoss.data.properties.moves.EffectTarget;
 import com.github.lucasaugustoss.data.properties.moves.InherentProperty;
 import com.github.lucasaugustoss.data.properties.moves.TemporaryProperty;
-import com.github.lucasaugustoss.data.properties.other.DamageSource;
 import com.github.lucasaugustoss.data.properties.other.MessageType;
 import com.github.lucasaugustoss.data.properties.stats.StatName;
 import com.github.lucasaugustoss.simulator.Battle;
@@ -172,67 +171,6 @@ public class OtherStatusConditionEffects {
                 pokemon.endVolatileStatus(thisCondition, true);
             } else {
                 thisCondition.activate(pokemon, opponent, move, damage, hit, showMessages, StatusActivation.UseMove);
-            }
-            return null;
-        };
-
-    public static final StatusConditionEffectFunction protection =
-        (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
-            boolean affected = move != null && move.targetsOpponent();
-
-            if (affected) {
-                if (thisCondition.getCausingMove().compare(Data.get().getMove("kings_shield"))) {
-                    affected = move.getCategory() != Category.Status;
-                }
-            }
-
-            if (activation == StatusActivation.OpponentTryUseMoveTargeted) {
-                if (!thisCondition.getCausingMove().compare(Data.get().getMove("max_guard")) &&
-                    opponent.getAbility().shouldActivate(AbilityActivation.OpponentTryProtect) &&
-                    !((boolean) opponent.getAbility().activate(opponent, pokemon, move, null, null, hit, null, null, null, 0, true, AbilityActivation.OpponentTryProtect))) {
-                    return new boolean[] {true, true};
-                }
-
-                if (affected &&
-                    !move.isZMove() &&
-                    (!move.hasInherentProperty(InherentProperty.IgnoresProtection) || thisCondition.getCausingMove().compare(Data.get().getMove("max_guard")))) {
-                    if (showMessages) {
-                        MessageHandler.add(thisCondition.getMessages().getName(), "block move", Map.of(
-                            "Pokemon", pokemon.getName(true, false)
-                        ));
-                    }
-
-                    if (thisCondition.getCausingMove().compare(Data.get().getMove("spiky_shield")) &&
-                        move.makesContact(false)) {
-                        Damage.indirectDamage(opponent, pokemon, opponent.getHP()/8, 0, DamageSource.StatusCondition, thisCondition, null);
-                    }
-                    if (thisCondition.getCausingMove().compare(Data.get().getMove("kings_shield")) &&
-                        move.makesContact(false)) {
-                        opponent.getStat(StatName.Atk).change(-1, thisCondition, pokemon, true, false);
-                    }
-
-                    return new boolean[] {false, true};
-                }
-                if (move.hasInherentProperty(InherentProperty.BreaksProtection) && !thisCondition.getCausingMove().compare(Data.get().getMove("max_guard"))) {
-                    pokemon.endVolatileStatus(thisCondition, true);
-                    if (showMessages) {
-                        MessageHandler.add(move.getMessages().getName(), "break protect", Map.of(
-                            "Target", pokemon.getName(true, false)
-                        ));
-                    }
-                }
-                return new boolean[] {true, true};
-            }
-            if (activation == StatusActivation.OpponentDamageCalc) {
-                if (affected && move.isZMove()) {
-                    if (showMessages) {
-                        MessageHandler.add(thisCondition.getMessages().getName(), "fail part", Map.of(
-                            "Pokemon", pokemon.getName(true, false)
-                        ));
-                    }
-                    return 0.25;
-                }
-                return 1.0;
             }
             return null;
         };

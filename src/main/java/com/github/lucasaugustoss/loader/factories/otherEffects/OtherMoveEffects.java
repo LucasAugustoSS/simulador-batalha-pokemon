@@ -2487,8 +2487,11 @@ public class OtherMoveEffects {
             int moveDamage = (int) (target.getCurrentHP()*0.75);
 
             // dano fixo não passa por cálculo, então OpponentDamageCalc tem que ser ativado aqui
-            if (target.getVolatileStatus(Data.get().getStatusCondition("protection")) != null) {
-                moveDamage *= (double) target.getVolatileStatus(Data.get().getStatusCondition("protection")).activate(target, user, thisMove, new Damage(moveDamage, thisMove, DamageSource.Move), 0, true, StatusActivation.OpponentDamageCalc);
+            if (target.hasVolatileOrSimilar(Data.get().getStatusCondition("protect"))) {
+                StatusCondition protection = target.getVolatileOrSimilar(Data.get().getStatusCondition("protect"));
+                if (Arrays.asList(protection.getActivation()).contains(StatusActivation.OpponentDamageCalc)) {
+                    moveDamage *= (double) protection.activate(target, user, thisMove, new Damage(moveDamage, thisMove, DamageSource.Move), 0, true, StatusActivation.OpponentDamageCalc);
+                }
             }
 
             return Integer.max(moveDamage, 1);

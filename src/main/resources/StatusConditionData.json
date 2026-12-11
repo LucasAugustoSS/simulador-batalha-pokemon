@@ -343,15 +343,113 @@
         }
     },
 
-    "protection": {
+    "protect": {
         "index": 20,
-        "id": "protection",
-        "name": "Protection",
+        "id": "protect",
+        "name": "Protect",
+        "similarConditions": [
+            "kings_shield",
+            "spiky_shield",
+            "max_guard"
+        ],
         "volatileCondition": true,
         "effect": [
             {
+                "type": "protection",
+                "activation": [
+                    "OpponentTryUseMoveTargeted",
+                    "OpponentDamageCalc"
+                ]
+            },
+            {
                 "type": "other",
-                "otherID": "protection",
+                "otherID": "end",
+                "activation": ["EndOfTurn"]
+            }
+        ],
+        "messages": "protection"
+    },
+
+    "kings_shield": {
+        "index": 20,
+        "id": "kings_shield",
+        "name": "King's Shield",
+        "similarConditions": [
+            "protect",
+            "spiky_shield",
+            "max_guard"
+        ],
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "protection",
+                "attacksOnly": true,
+                "activation": [
+                    "OpponentTryUseMoveTargeted",
+                    "OpponentDamageCalc"
+                ]
+            },
+            {
+                "type": "stat_change",
+                "stats": ["Atk"],
+                "stages": [-1],
+                "activation": ["ProtectContact"]
+            },
+            {
+                "type": "other",
+                "otherID": "end",
+                "activation": ["EndOfTurn"]
+            }
+        ],
+        "messages": "protection"
+    },
+
+    "spiky_shield": {
+        "index": 20,
+        "id": "spiky_shield",
+        "name": "Spiky Shield",
+        "similarConditions": [
+            "protect",
+            "kings_shield",
+            "max_guard"
+        ],
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "protection",
+                "activation": [
+                    "OpponentTryUseMoveTargeted",
+                    "OpponentDamageCalc"
+                ]
+            },
+            {
+                "type": "chip_damage",
+                "damageFraction": "1/8",
+                "activation": ["ProtectContact"]
+            },
+            {
+                "type": "other",
+                "otherID": "end",
+                "activation": ["EndOfTurn"]
+            }
+        ],
+        "messages": "protection"
+    },
+
+    "max_guard": {
+        "index": 20,
+        "id": "max_guard",
+        "name": "Max Guard",
+        "similarConditions": [
+            "protect",
+            "kings_shield",
+            "spiky_shield"
+        ],
+        "volatileCondition": true,
+        "effect": [
+            {
+                "type": "protection",
+                "maxGuard": true,
                 "activation": [
                     "OpponentTryUseMoveTargeted",
                     "OpponentDamageCalc"

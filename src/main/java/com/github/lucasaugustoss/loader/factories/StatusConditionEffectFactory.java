@@ -73,6 +73,10 @@ public class StatusConditionEffectFactory {
                 effect = buildLock(dto, statusConditionMap);
                 break;
 
+            case "protection":
+                effect = buildProtection(dto);
+                break;
+
             case "steal_move":
                 effect = buildStealMove(dto, typeMap);
                 break;
@@ -408,6 +412,65 @@ public class StatusConditionEffectFactory {
         };
     }
 
+    private static StatusConditionEffectFunction buildProtection(StatusConditionEffectDTO dto) {
+        final boolean attacksOnly = dto.attacksOnly;
+        final boolean maxGuard = dto.maxGuard;
+
+        return (thisCondition, pokemon, opponent, move, damage, hit, showMessages, activation) -> {
+            boolean affected = move != null && move.targetsOpponent(false);
+
+            if (affected && attacksOnly) {
+                affected = move.getCategory() != Category.Status;
+            }
+
+            if (activation == StatusActivation.OpponentTryUseMoveTargeted) {
+                if (!maxGuard &&
+                    opponent.getAbility().shouldActivate(AbilityActivation.OpponentTryProtect) &&
+                    !((boolean) opponent.getAbility().activate(opponent, pokemon, move, null, null, hit, null, null, null, 0, true, AbilityActivation.OpponentTryProtect))) {
+                    return new boolean[] {true, true};
+                }
+
+                if (affected &&
+                    !move.isZMove() &&
+                    (!move.hasInherentProperty(InherentProperty.IgnoresProtection) || maxGuard)) {
+                    if (showMessages) {
+                        MessageHandler.add(thisCondition.getMessages().getName(), "block move", Map.of(
+                            "Pokemon", pokemon.getName(true, false)
+                        ));
+                    }
+
+                    if (move.makesContact(false) &&
+                        Arrays.asList(thisCondition.getActivation()).contains(StatusActivation.ProtectContact)) {
+                        thisCondition.activate(opponent, pokemon, move, damage, hit, showMessages, StatusActivation.ProtectContact);
+                    }
+
+                    return new boolean[] {false, true};
+                }
+                if (move.hasInherentProperty(InherentProperty.BreaksProtection) && !maxGuard) {
+                    pokemon.endVolatileStatus(thisCondition, true);
+                    if (showMessages) {
+                        MessageHandler.add(move.getMessages().getName(), "break protect", Map.of(
+                            "Target", pokemon.getName(true, false)
+                        ));
+                    }
+                }
+                return new boolean[] {true, true};
+            }
+            if (activation == StatusActivation.OpponentDamageCalc) {
+                if (affected && move.isZMove()) {
+                    if (showMessages) {
+                        MessageHandler.add(thisCondition.getMessages().getName(), "fail part", Map.of(
+                            "Pokemon", pokemon.getName(true, false)
+                        ));
+                    }
+                    return 0.25;
+                }
+                return 1.0;
+            }
+            return null;
+        };
+    }
+
     private static StatusConditionEffectFunction buildStealMove(
         StatusConditionEffectDTO dto,
         Map<String, TypeTemplate> typeMap
@@ -562,9 +625,6 @@ public class StatusConditionEffectFactory {
 
             case "end_rampage":
                 return OtherStatusConditionEffects.end_rampage;
-
-            case "protection":
-                return OtherStatusConditionEffects.protection;
 
             case "substitute":
                 return OtherStatusConditionEffects.substitute;

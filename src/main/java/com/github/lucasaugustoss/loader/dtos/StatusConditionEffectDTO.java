@@ -3,10 +3,12 @@ package com.github.lucasaugustoss.loader.dtos;
 public class StatusConditionEffectDTO {
     public String type;
 
+    public boolean attacksOnly;
     public boolean confusionHit;
     public boolean damageIncreases;
     public boolean drain;
     public boolean fatigue;
+    public boolean maxGuard;
     public double doubleValue;
     public int intValue;
     public int[] stages;

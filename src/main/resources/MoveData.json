@@ -2567,7 +2567,7 @@
             {
                 "type": "status_condition",
                 "effectTarget": "User",
-                "statusConditions": ["protection"],
+                "statusConditions": ["protect"],
                 "activation": ["AfterMove"]
             },
             {
@@ -6669,7 +6669,7 @@
             {
                 "type": "status_condition",
                 "effectTarget": "User",
-                "statusConditions": ["protection"],
+                "statusConditions": ["kings_shield"],
                 "activation": ["AfterMove"]
             },
             {
@@ -9202,7 +9202,7 @@
             {
                 "type": "status_condition",
                 "effectTarget": "User",
-                "statusConditions": ["protection"],
+                "statusConditions": ["protect"],
                 "activation": ["AfterMove"]
             },
             {
@@ -11798,7 +11798,7 @@
             {
                 "type": "status_condition",
                 "effectTarget": "User",
-                "statusConditions": ["protection"],
+                "statusConditions": ["spiky_shield"],
                 "activation": ["AfterMove"]
             },
             {
@@ -15102,7 +15102,7 @@
             {
                 "type": "status_condition",
                 "effectTarget": "User",
-                "statusConditions": ["protection"],
+                "statusConditions": ["max_guard"],
                 "activation": ["AfterMove"]
             },
             {
