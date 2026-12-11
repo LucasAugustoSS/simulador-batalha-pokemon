@@ -118,7 +118,7 @@
 * Goliarak
   - Tipo Inseto/Sombrio.
   - Habilidades: Swarm, Intimidate, Merciless.
-  - 110 HP. 100 Ata. 90 Def. 70 AtS. 80 DeS. 50 Vel.
+  - 110 HP. 90 Ata. 95 Def. 70 AtS. 85 DeS. 50 Vel.
   - Evolução de Ariados.
 
 
